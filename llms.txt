@@ -1,21 +1,20 @@
 # Fiola Fan
 
-> Fiola Fan is a PMP-certified project professional in Auckland, New Zealand, with 14 years of experience delivering capital projects in data centre, semiconductor and manufacturing facilities (ex-Intel, ex-Goodyear). She is a Graduate Technical Operations Engineer at DCI Data Centers (AKL02, Rosedale, Auckland), working in a live data centre. She completed a Master of Civil Engineering at the University of Auckland in June 2026, with research on data centre development risk in New Zealand.
+> Fiola Fan is a PMP-certified project professional in Auckland, New Zealand, with 14 years of experience delivering capital projects in data centre, semiconductor and manufacturing facilities (ex-Intel, ex-Goodyear). She is a Graduate Technical Operations Engineer at DCI Data Centers, Auckland, working in a live data centre. She completed a Master of Civil Engineering at the University of Auckland in June 2026, with research on data centre development risk in New Zealand. That research was completed before she joined her current employer; the views on the research page are her own and do not represent any employer.
 
 Spelling note: pages use New Zealand spelling "data centre"; the same topic is also written "data center".
 
 ## Pages
 
 - [Fiola Fan - profile](https://fiolafan.com/): Project management and data centre construction and operations experience, projects, education and certifications.
-- [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: Auckland Council consent timeframes, notification status of consented data centres, Transpower's grid connection queue, and a critical-path model comparing grid connection with data centre delivery.
+- [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
 
-## Key figures from the research (see the page for sources and caveats)
+## Research in brief (high-level; see the page for caveats)
 
-- Auckland Council data-centre-related consents, 2021-2026: bundled consent averaged 191 days (range 106-398); land use consent 128 days (69-182); section 127 change of conditions 125 days (109-136); discharge consent 10 days.
-- 11 of 12 consented Auckland data centres were non-notified (one had no status file).
-- Transpower connection register (OIA #658, response dated 29 June 2026): waits from initial enquiry to formal investigation start ranged from 43 to 1,098 days for entries with a usable sequence of dates; 43 to 642 days for Auckland entries.
-- Critical-path model: grid connection about 5.6 years to COD and data centre build about 4.5 years, driven by long-lead power transformers (modelled at up to 1,260 days); with a smaller grid upgrade the data centre side is the critical path. Grid queue time (365 days) is a modelling assumption, not a prediction.
-- Context cited: Boston Consulting Group (2026) estimates up to NZ$70 billion of economic activity from data centres in New Zealand over the decade; New Zealand's grid is 85-88% renewable.
+- Planning and consenting: in publicly available Auckland consent records, bundled data centre consents typically took around six months, and most were processed non-notified.
+- Grid connection: in Transpower connection data obtained for the research, waits from first enquiry to the start of formal investigation ranged from weeks to around three years. The risk is often timing, not only whether capacity exists.
+- Critical path: long-lead electrical equipment and grid connection timing tend to matter more than consenting. A substantial grid upgrade can become the critical path, adding roughly a year compared with the data centre build alone.
+- Context: New Zealand has a highly renewable electricity grid and a cool climate, and investor interest in data centres is high; demand and renewables alone do not get a project built.
 
 ## How to cite
 
