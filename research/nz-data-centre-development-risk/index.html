@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Zealand Data Centre Development Risk: Consenting, Grid Connection and Timelines | Fiola Fan</title>
+    <meta name="description" content="What slows data centres in New Zealand: Auckland consent timeframes, Transpower&#x27;s connection queue and a grid-versus-build critical-path model. Master&#x27;s research by Fiola Fan, PMP.">
+    <meta name="keywords" content="New Zealand data centre development risk, data center development risk New Zealand, data centre consenting New Zealand, Auckland data centre consent timeframe, Transpower data centre connection queue, data centre grid connection New Zealand, NZ data centre planning risk, power transformer lead time, Fiola Fan">
+    <meta name="author" content="Fiola Fan">
+    <link rel="canonical" href="https://fiolafan.com/research/nz-data-centre-development-risk/">
+    <meta property="og:title" content="Data Centres&rsquo; Development Risk in New Zealand">
+    <meta property="og:description" content="What slows data centres in New Zealand: Auckland consent timeframes, Transpower&#x27;s connection queue and a grid-versus-build critical-path model. Master&#x27;s research by Fiola Fan, PMP.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://fiolafan.com/research/nz-data-centre-development-risk/">
+    <meta property="og:image" content="https://fiolafan.com/assets/fiola-fan.jpg">
+    <meta property="og:locale" content="en_NZ">
+    <meta property="article:author" content="https://fiolafan.com/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://fiolafan.com/research/nz-data-centre-development-risk/#article",
+      "headline": "Data Centres' Development Risk in New Zealand",
+      "name": "Data Centres' Development Risk in New Zealand: consenting, grid connection and critical path",
+      "description": "What slows data centres in New Zealand: Auckland consent timeframes, Transpower's connection queue and a grid-versus-build critical-path model. Master's research by Fiola Fan, PMP.",
+      "url": "https://fiolafan.com/research/nz-data-centre-development-risk/",
+      "mainEntityOfPage": "https://fiolafan.com/research/nz-data-centre-development-risk/",
+      "inLanguage": "en-NZ",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "isAccessibleForFree": true,
+      "image": "https://fiolafan.com/assets/fiola-fan.jpg",
+      "keywords": "New Zealand data centre development risk, data center development risk New Zealand, data centre consenting New Zealand, Auckland data centre consent timeframe, Transpower data centre connection queue, data centre grid connection New Zealand, NZ data centre planning risk, power transformer lead time, Fiola Fan",
+      "genre": "Master's research summary",
+      "author": {
+        "@type": "Person",
+        "@id": "https://fiolafan.com/#person",
+        "name": "Fiola Fan",
+        "url": "https://fiolafan.com/",
+        "sameAs": [
+          "https://www.linkedin.com/in/fiolafan/"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Auckland"
+        }
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://fiolafan.com/#person",
+        "name": "Fiola Fan",
+        "url": "https://fiolafan.com/"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Data centres in New Zealand"
+        },
+        {
+          "@type": "Thing",
+          "name": "Resource consenting for data centres in Auckland"
+        },
+        {
+          "@type": "Thing",
+          "name": "Transpower grid connection for data centres"
+        }
+      ],
+      "citation": [
+        "Boston Consulting Group (2026). NZ data centre report.",
+        "Auckland Council data centre consent data, 2021-2026.",
+        "Transpower, Official Information Act response OIA #658, 29 June 2026, Appendix A (connection queue)."
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Fiola Fan",
+        "url": "https://fiolafan.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Fiola Fan",
+          "item": "https://fiolafan.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Data Centres' Development Risk in New Zealand",
+          "item": "https://fiolafan.com/research/nz-data-centre-development-risk/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a data centre consent take in Auckland?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the Auckland Council data centre consents I reviewed (2021–2026), bundled consents averaged 191 days, with a range of 106 to 398 days. Land use consents averaged 128 days (69–182) and section 127 changes of conditions averaged 125 days (109–136). The discharge consent figure was 10 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are data centre consents publicly notified in New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the Auckland sample, 11 of the 12 consented data centres were non-notified; the twelfth had no status file in the data I had. Applications generally sought and received non-notified consent. Datagrid is the example that stood out: it was approved through a non-notified process despite significant public opposition and a petition of about 26,000 signatures."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the wait for a Transpower grid connection for a data centre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the connection register Transpower released, waits from the initial enquiry to the start of formal investigation ran from 43 to 1,098 days for entries with a usable sequence of dates. For Auckland entries the range was 43 to 642 days. The two 150 MW Auckland entries waited 548 and 573 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What decides the timeline for a grid-connected data centre in New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In my critical-path model it is long-lead equipment, mainly large power transformers, which I modelled at up to 1,260 days. On that basis grid connection reaches commercial operation (COD) in about 5.6 years and the data centre build in about 4.5 years. If the grid upgrade is smaller and its procurement is closer to 730 days, the data-centre side becomes the critical path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Transpower prioritise data centres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the priority framework in the proposed process, decarbonisation ranks above data centres whenever Transpower's engineering resources are constrained. Before 2026 there was no formal process and no fee; the 2026 proposal introduces a formal application, a fee and a readiness assessment."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Saira+Extra+Condensed:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary-color: #00796B;      /* Teal - 专业且友好 */
+            --secondary-color: #26A69A;    /* Light Teal */
+            --accent-color: #FF6F00;       /* Orange - 活力 */
+            --text-dark: #263238;
+            --text-light: #546E7A;
+            --bg-color: #ECEFF1;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-color);
+        }
+
+        /* === 侧边栏设计 === */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--primary-color) 0%, #004D40 100%);
+            color: var(--white);
+            overflow-y: auto;
+            z-index: 1000;
+            padding: 40px 30px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5),
+                        0 6px 20px rgba(0,0,0,0.4);
+            animation: soft-pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes soft-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5),
+                            0 6px 20px rgba(0,0,0,0.4);
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0),
+                            0 6px 20px rgba(0,0,0,0.4);
+                border-color: rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        .profile-name {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .profile-title {
+            font-size: 0.95em;
+            font-weight: 300;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* === 侧边栏联系信息 === */
+        .sidebar-section {
+            margin-bottom: 35px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .contact-icon {
+            margin-right: 12px;
+            font-size: 1.2em;
+            min-width: 20px;
+        }
+
+        .contact-item a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255,255,255,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--white);
+            border-bottom: 1px solid var(--white);
+        }
+
+        /* === 技能标签（侧边栏） === */
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(5px);
+        }
+
+        /* === 主内容区域 === */
+        .main-content {
+            margin-left: 280px;
+            padding: 60px 80px;
+            max-width: 1200px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-family: 'Saira Extra Condensed', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        /* === About Me === */
+        .about-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* === 工作经历 === */
+        .experience-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 15px;
+            height: 15px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+
+        .experience-date {
+            min-width: 140px;
+            font-size: 0.9em;
+            color: var(--text-light);
+            font-weight: 500;
+            padding-right: 20px;
+        }
+
+        .experience-content {
+            flex: 1;
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .company {
+            font-size: 1em;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .experience-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-content li {
+            padding-left: 25px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .experience-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+
+        /* === Selected Projects === */
+        .section-intro {
+            font-size: 1em;
+            color: var(--text-light);
+            margin-top: -15px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            padding: 25px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 121, 107, 0.12);
+            border-top: 3px solid var(--secondary-color);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-title {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .project-meta {
+            font-size: 0.9em;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-body {
+            font-size: 0.95em;
+            line-height: 1.7;
+            color: var(--text-dark);
+            flex: 1;
+            margin-bottom: 15px;
+        }
+
+        .project-outcome {
+            font-size: 0.9em;
+            line-height: 1.6;
+            color: var(--text-light);
+            padding-top: 12px;
+            border-top: 1px solid #E0E0E0;
+        }
+
+        .project-outcome strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* === 教育背景 === */
+        .education-item {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .degree {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .education-date {
+            font-size: 0.9em;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .school {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* === 页脚 === */
+        footer {
+            margin-left: 280px;
+            padding: 30px 80px;
+            background: var(--white);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9em;
+            border-top: 1px solid #E0E0E0;
+        }
+
+        /* === 响应式设计 === */
+        @media (max-width: 992px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                padding: 40px 30px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 40px 30px;
+            }
+
+            footer {
+                margin-left: 0;
+                padding: 30px;
+            }
+
+            .experience-item {
+                flex-direction: column;
+            }
+
+            .experience-date {
+                margin-bottom: 10px;
+            }
+
+            .education-header {
+                flex-direction: column;
+            }
+
+            .education-date {
+                margin-top: 5px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .profile-name {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+        }
+
+        /* === 打印样式 === */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                background: var(--primary-color);
+                page-break-after: avoid;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .status-badge {
+                animation: none;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .project-card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+    
+        /* === Research page additions === */
+        .eyebrow { font-size: 0.85em; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-light); font-weight: 500; margin-bottom: 12px; }
+        h1.page-title { font-family: 'Saira Extra Condensed', sans-serif; font-size: 3em; line-height: 1.1; font-weight: 700; color: var(--primary-color); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; }
+        .lede { font-size: 1.2em; line-height: 1.75; color: var(--text-dark); margin-bottom: 14px; }
+        .byline { color: var(--text-light); font-size: 0.95em; margin-bottom: 36px; }
+        .byline a { color: var(--primary-color); }
+        .summary-box { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); border-left: 5px solid var(--accent-color); padding: 26px 30px; margin-bottom: 50px; }
+        .summary-box h2 { font-size: 1.4em; margin-bottom: 16px; padding-bottom: 10px; }
+        .summary-box ol { margin-left: 20px; }
+        .summary-box li { margin-bottom: 12px; line-height: 1.65; }
+        h3.sub { font-size: 1.15em; color: var(--primary-color); margin: 28px 0 10px; }
+        .prose p { font-size: 1.05em; line-height: 1.8; margin-bottom: 16px; }
+        .prose ul { margin: 0 0 16px 22px; }
+        .prose li { line-height: 1.7; margin-bottom: 6px; }
+        .prose a, .about-text a, .school-link a { color: var(--primary-color); font-weight: 500; }
+        .note { font-size: 0.92em; color: var(--text-light); line-height: 1.6; margin: 10px 0 18px; }
+        .chart-card { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 22px 26px; margin: 20px 0 26px; border-top: 3px solid var(--secondary-color); }
+        .chart-card h3 { font-size: 1.02em; margin-bottom: 4px; color: var(--text-dark); }
+        .chart-card .cap { font-size: 0.88em; color: var(--text-light); margin-bottom: 16px; }
+        .bar-row { display: grid; grid-template-columns: 230px 1fr; gap: 14px; align-items: center; margin-bottom: 9px; font-size: 0.93em; }
+        .bar-label { color: var(--text-dark); line-height: 1.35; }
+        .bar-track { position: relative; background: #ECEFF1; border-radius: 4px; height: 26px; }
+        .bar-fill { height: 100%; border-radius: 4px; background: var(--secondary-color); min-width: 3px; }
+        .bar-fill.warm { background: var(--accent-color); }
+        .bar-fill.dark { background: #546E7A; }
+        .bar-val { position: absolute; left: 10px; top: 0; line-height: 26px; font-size: 0.85em; font-weight: 500; color: #0b2e2a; white-space: nowrap; }
+        .bar-val.lt { color: #fff; }
+        .bar-val.out { color: var(--text-dark); }
+        table.data { width: 100%; border-collapse: collapse; font-size: 0.93em; background: var(--white); margin: 12px 0 8px; }
+        table.data th, table.data td { padding: 9px 12px; text-align: left; border-bottom: 1px solid #E0E6E9; vertical-align: top; }
+        table.data th { background: #E0F2F1; color: #004D40; font-weight: 700; font-size: 0.88em; }
+        table.data td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .table-wrap { overflow-x: auto; }
+        .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 20px 0 8px; }
+        .stat { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 18px 20px; border-top: 3px solid var(--accent-color); }
+        .stat .big { font-family: 'Saira Extra Condensed', sans-serif; font-size: 2.4em; font-weight: 700; color: var(--primary-color); line-height: 1; }
+        .stat .lbl { font-size: 0.9em; color: var(--text-light); margin-top: 6px; line-height: 1.45; }
+        .faq details { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 22px; margin-bottom: 12px; border-left: 3px solid var(--secondary-color); }
+        .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02em; color: var(--text-dark); }
+        .faq details p { margin-top: 10px; line-height: 1.7; }
+        .author-box { display: flex; gap: 22px; align-items: flex-start; background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 24px 28px; }
+        .author-box img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; }
+        .author-box p { line-height: 1.7; margin-bottom: 8px; }
+        .cite { font-size: 0.92em; color: var(--text-light); background: #E0F2F1; border-radius: 6px; padding: 14px 18px; line-height: 1.6; margin-top: 18px; }
+        .back-link { display: inline-block; margin-top: 8px; font-size: 0.9em; }
+        .back-link a { color: rgba(255,255,255,0.95); text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,0.5); }
+        @media (max-width: 992px) { .stat-row { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 1fr; gap: 4px; } h1.page-title { font-size: 2.3em; } .author-box { flex-direction: column; } }
+
+    </style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only'});
+</script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="profile-section">
+            <img src="/assets/fiola-fan.jpg" alt="Fiola Fan" class="profile-image">
+            <p class="profile-name">Fiola Fan</p>
+            <p class="profile-title">Project Manager (PMP)<br>Data centre construction and operations</p>
+            <div class="status-badge">Graduate Technical Operations Engineer · DCI Data Centers, Auckland</div>
+            <p class="back-link"><a href="/">&larr; Back to Fiola&rsquo;s profile</a></p>
+        </div>
+        <div class="sidebar-section">
+            <h3>On this page</h3>
+            <ul class="skill-list">
+                <li class="skill-item"><a href="#why" style="color:inherit;text-decoration:none">Why this question</a></li>
+                <li class="skill-item"><a href="#consenting" style="color:inherit;text-decoration:none">Consenting</a></li>
+                <li class="skill-item"><a href="#grid" style="color:inherit;text-decoration:none">Grid connection</a></li>
+                <li class="skill-item"><a href="#critical-path" style="color:inherit;text-decoration:none">Critical path</a></li>
+                <li class="skill-item"><a href="#implications" style="color:inherit;text-decoration:none">Implications</a></li>
+                <li class="skill-item"><a href="#faq" style="color:inherit;text-decoration:none">Questions</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <h3>Contact</h3>
+            <div class="contact-item"><span class="contact-icon">📍</span><span>Belmont, Auckland, New Zealand</span></div>
+            <div class="contact-item"><span class="contact-icon">📧</span><a href="mailto:fiolafan83@gmail.com">fiolafan83@gmail.com</a></div>
+            <div class="contact-item"><span class="contact-icon">🔗</span><a href="https://www.linkedin.com/in/fiolafan/" target="_blank" rel="noopener">LinkedIn Profile</a></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <article>
+        <header>
+            <p class="eyebrow">Master&rsquo;s research &middot; University of Auckland &middot; 2026</p>
+            <h1 class="page-title">Data Centres&rsquo; Development Risk in New Zealand</h1>
+            <p class="lede">New Zealand has a largely renewable grid, a cool climate and a lot of investor interest in data centres. My research asked a narrower question: what actually stands between that vision and a facility that is built and energised? I looked at consenting in Auckland and at grid connection through Transpower, then modelled the two timelines side by side.</p>
+            <p class="byline">By <a href="/">Fiola Fan</a>, PMP &middot; Master of Civil Engineering, University of Auckland (June 2026)</p>
+        </header>
+
+        <div class="summary-box" id="summary">
+            <h2>The short version</h2>
+            <ol>
+                <li><strong>Consenting is measurable, and short next to equipment lead times.</strong> In the Auckland Council data centre consents I reviewed (2021&ndash;2026), bundled consents averaged 191 days. In my model, large power transformers alone take up to 1,260 days.</li>
+                <li><strong>Community opposition showed up less in the consenting process than I expected.</strong> 11 of the 12 consented Auckland data centres were non-notified, including Datagrid, which was approved despite significant public opposition.</li>
+                <li><strong>On the grid side the risk is timing, not whether capacity exists.</strong> In Transpower&rsquo;s released connection register, waits from enquiry to the start of formal investigation ran from 43 to 1,098 days.</li>
+                <li><strong>The critical path depends on the size of the grid upgrade.</strong> In the model, grid connection reaches COD in about 5.6 years and the data centre build in about 4.5. With a smaller grid upgrade, the data centre side becomes the critical path.</li>
+            </ol>
+        </div>
+
+        <section id="why" class="prose">
+            <h2>Why this question</h2>
+            <p>Boston Consulting Group (2026) puts the opportunity at up to <strong>NZ$70 billion</strong> of economic activity over the decade. The case for New Zealand is easy to make: an 85&ndash;88% renewable electricity grid, a stable political and legal environment, and a cool climate that reduces cooling costs. Microsoft, Amazon, CDC, DCI, Sparks, 2 Degrees and Vocus are among those investing.</p>
+            <p>But demand and renewable energy alone do not get a project built. Internationally, three risk categories keep coming up:</p>
+            <ul>
+                <li><strong>Community opposition</strong> &ndash; local resistance to infrastructure that brings few local jobs.</li>
+                <li><strong>Planning and regulatory risk</strong> &ndash; approval delays and the compliance burden under the Resource Management Act (RMA).</li>
+                <li><strong>Power infrastructure</strong> &ndash; grid connection timelines and capacity constraints.</li>
+            </ul>
+            <p>The question I set out to answer: <em>do these international risks apply the same way in New Zealand?</em></p>
+
+            <h3 class="sub">What I looked at</h3>
+            <ul>
+                <li>Auckland Council data centre consent data for 2021&ndash;2026, including the notification status of 12 consented data centres.</li>
+                <li>The data centre connection register that Transpower released under the Official Information Act (OIA #658, response dated 29 June 2026, Appendix A).</li>
+                <li>A critical-path model that puts grid connection and data centre delivery on the same timeline, with the assumptions and their sources set out below.</li>
+            </ul>
+        </section>
+
+        <section id="consenting" class="prose">
+            <h2>Planning and consenting in Auckland</h2>
+            <p>I started with how long data-centre-related consents actually take at Auckland Council.</p>
+            <div class="chart-card">
+                <h3>Data centre related consent timeframes (days)</h3>
+                <p class="cap">Auckland Council, 2021&ndash;2026. Bar = average; range shown beside it.</p>
+                <div class="bar-row"><div class="bar-label">Bundled consent</div><div class="bar-track"><div class="bar-fill " style="width:47.8%"></div><span class="bar-val" style="">avg 191 days (range 106–398)</span></div></div>
+<div class="bar-row"><div class="bar-label">Land use consent</div><div class="bar-track"><div class="bar-fill " style="width:32.0%"></div><span class="bar-val" style="">avg 128 days (range 69–182)</span></div></div>
+<div class="bar-row"><div class="bar-label">Change of conditions (s127)</div><div class="bar-track"><div class="bar-fill " style="width:31.2%"></div><span class="bar-val" style="">avg 125 days (range 109–136)</span></div></div>
+<div class="bar-row"><div class="bar-label">Discharge consent</div><div class="bar-track"><div class="bar-fill " style="width:2.5%"></div><span class="bar-val out" style="left: calc(2.5% + 10px);">10 days</span></div></div>
+            </div>
+            <div class="table-wrap"><table class="data">
+                <thead><tr><th>Consent type</th><th>Average (days)</th><th>Minimum</th><th>Maximum</th></tr></thead>
+                <tbody>
+                <tr><td>Bundled consent</td><td class="num">191</td><td class="num">106</td><td class="num">398</td></tr>
+                <tr><td>Land use consent</td><td class="num">128</td><td class="num">69</td><td class="num">182</td></tr>
+                <tr><td>Change of conditions (s127)</td><td class="num">125</td><td class="num">109</td><td class="num">136</td></tr>
+                <tr><td>Discharge consent</td><td class="num">10</td><td class="num">10</td><td class="num">10</td></tr>
+                </tbody>
+            </table></div>
+
+            <h3 class="sub">Community opposition: lower than expected at process level</h3>
+            <div class="stat-row">
+                <div class="stat"><div class="big">11 of 12</div><div class="lbl">consented Auckland data centres were non-notified; the twelfth had no status file</div></div>
+                <div class="stat"><div class="big">11 of 12</div><div class="lbl">sit in the Business &ndash; Light Industry Zone (the other is in a Business Park Zone)</div></div>
+                <div class="stat"><div class="big">26,000</div><div class="lbl">signatures against Datagrid, which was still approved through a non-notified process</div></div>
+            </div>
+            <p>Applications generally sought and received non-notified consent. At process level, community opposition was lower than expected. Datagrid shows that opposition can still be loud even when the consenting route gives it few formal openings.</p>
+
+            <h3 class="sub">Risk coupling: one facility, many reviews</h3>
+            <p>A single data centre application can pull in several specialist reviews at once. The ones that came up were:</p>
+            <ul>
+                <li><strong>Traffic</strong> &ndash; vehicle crossing widths, parking and loading bays, end-of-trip facilities, pedestrian access.</li>
+                <li><strong>Stormwater</strong> &ndash; overland flow path diversion, freeboard and biofiltration, storm filter sizing, retaining wall drains.</li>
+                <li><strong>Industrial trade activities</strong> &ndash; generator and transformer runoff, oil interceptor sizing, secondary containment, condensate from chillers.</li>
+                <li><strong>Hazardous substances</strong> &ndash; diesel, coolant and oil quantities, HSNO classes, EMP/ERMP, spill containment, proximity to sensitive zones.</li>
+            </ul>
+        </section>
+
+        <section id="grid" class="prose">
+            <h2>Electricity: grid connection through Transpower</h2>
+            <h3 class="sub">The rules are changing</h3>
+            <ul>
+                <li><strong>Before 2026:</strong> no formal process and no fee. Allocation was decided by internal assessment of strategic importance.</li>
+                <li><strong>2026 proposal:</strong> a formal application plus a fee, with a readiness assessment modelled on the generation-side connection framework (CMF).</li>
+                <li><strong>Priority framework:</strong> decarbonisation ranked above data centres, applying whenever Transpower&rsquo;s engineering resources are constrained.</li>
+            </ul>
+            <p><strong>The key risk is not whether capacity exists, but when it can be secured.</strong></p>
+
+            <h3 class="sub">What Transpower&rsquo;s connection register shows</h3>
+            <p>The register Transpower released lists 32 data centre connection applications, 16 of them in Auckland. Where the register gives both an initial enquiry date and a formal investigation start date, I measured the wait between the two.</p>
+            <div class="chart-card">
+                <h3>Wait from initial enquiry to formal investigation start (days)</h3>
+                <p class="cap">Entries with a usable sequence of dates, with maximum requested connection capacity. Source: Transpower OIA #658, Appendix A.</p>
+                <div class="bar-row"><div class="bar-label">Otago-Southland · 300 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:99.8%"></div><span class="bar-val" style="">1,098 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 30 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:58.4%"></div><span class="bar-val" style="">642 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 150 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:52.1%"></div><span class="bar-val" style="">573 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 150 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:49.8%"></div><span class="bar-val" style="">548 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 30 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:34.0%"></div><span class="bar-val" style="">374 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 20 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:25.6%"></div><span class="bar-val out" style="left: calc(25.6% + 10px);">282 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 30 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:24.5%"></div><span class="bar-val out" style="left: calc(24.5% + 10px);">269 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 30 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:23.3%"></div><span class="bar-val out" style="left: calc(23.3% + 10px);">256 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 20 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:12.0%"></div><span class="bar-val out" style="left: calc(12.0% + 10px);">132 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 30 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:8.7%"></div><span class="bar-val out" style="left: calc(8.7% + 10px);">96 days</span></div></div>
+<div class="bar-row"><div class="bar-label">Auckland · 40 MW</div><div class="bar-track"><div class="bar-fill warm" style="width:3.9%"></div><span class="bar-val out" style="left: calc(3.9% + 10px);">43 days</span></div></div>
+            </div>
+            <p class="note">Two further Auckland entries (30 MW each) show a formal investigation date earlier than the enquiry date in the register. I have left them out of the range quoted here; they appear as negative values in the underlying chart. Blank values in the register are left blank, not filled in.</p>
+            <p>Across these entries the wait ran from 43 to 1,098 days. For Auckland alone it was 43 to 642 days. Both of the 150 MW Auckland entries waited about a year and a half (548 and 573 days). The longest wait, 1,098 days, was a 300 MW entry in Otago-Southland.</p>
+        </section>
+
+        <section id="critical-path" class="prose">
+            <h2>Critical path: grid versus build</h2>
+            <p>To see how consenting and grid connection combine, I modelled the two critical paths with the durations below. The model is a way to compare scenarios, not a forecast of any single project.</p>
+            <div class="chart-card">
+                <h3>Grid connection critical path &ndash; about 5.6 years to COD</h3>
+                <p class="cap">Bar length is proportional to duration in days.</p>
+                <div class="bar-row"><div class="bar-label">Grid concept assessment</div><div class="bar-track"><div class="bar-fill warm" style="width:3.6%"></div><span class="bar-val out" style="left: calc(3.6% + 10px);">45 d</span></div></div>
+<div class="bar-row"><div class="bar-label">Grid queue (representative assumption)</div><div class="bar-track"><div class="bar-fill warm" style="width:29.0%"></div><span class="bar-val" style="">365 d</span></div></div>
+<div class="bar-row"><div class="bar-label">Long-lead transformer sourcing</div><div class="bar-track"><div class="bar-fill warm" style="width:100.0%"></div><span class="bar-val" style="">1,260 d</span></div></div>
+<div class="bar-row"><div class="bar-label">Long-lead parts installation</div><div class="bar-track"><div class="bar-fill warm" style="width:14.3%"></div><span class="bar-val out" style="left: calc(14.3% + 10px);">180 d</span></div></div>
+<div class="bar-row"><div class="bar-label">Commissioning and tie-in</div><div class="bar-track"><div class="bar-fill warm" style="width:14.3%"></div><span class="bar-val out" style="left: calc(14.3% + 10px);">180 d</span></div></div>
+            </div>
+            <div class="chart-card">
+                <h3>Data centre design and build &ndash; about 4.5 years to COD</h3>
+                <p class="cap">Selected components shown, bar length proportional to duration in days; the total is as modelled.</p>
+                <div class="bar-row"><div class="bar-label">Bundled consent application</div><div class="bar-track"><div class="bar-fill dark" style="width:15.2%"></div><span class="bar-val out" style="left: calc(15.2% + 10px);">191 d</span></div></div>
+<div class="bar-row"><div class="bar-label">DC-side long-lead sourcing</div><div class="bar-track"><div class="bar-fill dark" style="width:100.0%"></div><span class="bar-val lt" style="">1,260 d</span></div></div>
+<div class="bar-row"><div class="bar-label">Construction (about 24 months)</div><div class="bar-track"><div class="bar-fill dark" style="width:57.9%"></div><span class="bar-val lt" style="">730 d</span></div></div>
+<div class="bar-row"><div class="bar-label">Long-lead parts installation</div><div class="bar-track"><div class="bar-fill dark" style="width:14.3%"></div><span class="bar-val out" style="left: calc(14.3% + 10px);">180 d</span></div></div>
+            </div>
+            <p>With a large grid upgrade, long-lead transformer sourcing dominates the grid-side path. <strong>When the grid upgrade scope is smaller, the data centre side is the critical path.</strong> I tested that with a second scenario in which grid-side long-lead procurement is 730 days instead of 1,260.</p>
+
+            <h3 class="sub">Assumptions and where they come from</h3>
+            <div class="table-wrap"><table class="data">
+                <thead><tr><th>Parameter</th><th>Value</th><th>Source / note</th></tr></thead>
+                <tbody>
+                <tr><td>Pipeline waiting time (grid queue)</td><td class="num">365 days</td><td>Representative modelling assumption. Not a prediction of actual waiting days.</td></tr>
+                <tr><td>Data-centre-side long-lead procurement</td><td class="num">1,260 days</td><td>IEA (2025); INNO (2026). Estimated upper bound of current lead time for large power transformers.</td></tr>
+                <tr><td>Grid-side long-lead procurement, scenario 1</td><td class="num">1,260 days</td><td>New grid exit point (GXP) scenario, based on the data-centre-side transformer lead time.</td></tr>
+                <tr><td>Grid-side long-lead procurement, scenario 2</td><td class="num">730 days</td><td>Estimate from publicly available supply-chain data; smaller-scale grid upgrade.</td></tr>
+                <tr><td>Data centre bundled consent</td><td class="num">191 days</td><td>Mean of the Auckland Council data centre consent sample above.</td></tr>
+                <tr><td>Grid-side RMA consent</td><td class="num">133 days</td><td>Mean of Auckland Council grid-related consents, 2021&ndash;2026.</td></tr>
+                <tr><td>Data centre construction</td><td class="num">730 days (about 24 months)</td><td>JLL (2026); BCG (2026). Typically 18&ndash;24 months (2&ndash;3 years); runs in parallel with long-lead procurement.</td></tr>
+                <tr><td>Grid construction</td><td class="num">365 days</td><td>DSJ Energy (n.d.). Substation build about 12 months.</td></tr>
+                <tr><td>Long-lead parts installation</td><td class="num">180 days</td><td>Transpower (n.d.); industry estimate.</td></tr>
+                <tr><td>Commissioning and tie-in</td><td class="num">180 days</td><td>Transpower (n.d.); industry estimate.</td></tr>
+                </tbody>
+            </table></div>
+        </section>
+
+        <section id="implications" class="prose">
+            <h2>Implications</h2>
+            <h3 class="sub">Policy considerations</h3>
+            <p>These are not recommendations. They are three areas where intervention may warrant attention:</p>
+            <ol style="margin: 0 0 16px 22px;">
+                <li><strong>Publish capacity and timeframes</strong> &ndash; clearer information on connection capacity and indicative connection timeframes.</li>
+                <li><strong>Clarify where data centres sit</strong> &ndash; priority criteria for data centres that meet efficiency or strategic tests.</li>
+                <li><strong>Issue dedicated consent guidance</strong> &ndash; councils to pre-set assessment criteria.</li>
+            </ol>
+            <h3 class="sub">What it means for developers and operators (my reading)</h3>
+            <ul>
+                <li>On a large grid-connected project, the programme is driven by equipment lead time more than by consenting. In the model, transformer sourcing (1,260 days) is several times longer than the average bundled consent (191 days).</li>
+                <li>Because the risk on the grid side is when capacity can be secured, the sequence matters: early enquiry, early procurement decisions, and a clear view of where the project sits in Transpower&rsquo;s process.</li>
+                <li>A bundled consent is a multi-discipline exercise. Traffic, stormwater, trade activities and hazardous substances are separate reviews on one site, so the design team needs those answers ready together.</li>
+            </ul>
+            <h3 class="sub">Limits of this work</h3>
+            <ul>
+                <li>The consent evidence is Auckland Council only, and the notification sample is 12 data centres.</li>
+                <li>The connection register has gaps and a few inconsistent dates; I used only what it states.</li>
+                <li>The grid queue time and the transformer lead time in the model are assumptions with stated sources, not measured outcomes for any specific project.</li>
+            </ul>
+        </section>
+
+        <section id="faq" class="faq">
+            <h2>Questions people ask</h2>
+            <details><summary>How long does a data centre consent take in Auckland?</summary><p>In the Auckland Council data centre consents I reviewed (2021–2026), bundled consents averaged 191 days, with a range of 106 to 398 days. Land use consents averaged 128 days (69–182) and section 127 changes of conditions averaged 125 days (109–136). The discharge consent figure was 10 days.</p></details>
+<details><summary>Are data centre consents publicly notified in New Zealand?</summary><p>In the Auckland sample, 11 of the 12 consented data centres were non-notified; the twelfth had no status file in the data I had. Applications generally sought and received non-notified consent. Datagrid is the example that stood out: it was approved through a non-notified process despite significant public opposition and a petition of about 26,000 signatures.</p></details>
+<details><summary>How long is the wait for a Transpower grid connection for a data centre?</summary><p>In the connection register Transpower released, waits from the initial enquiry to the start of formal investigation ran from 43 to 1,098 days for entries with a usable sequence of dates. For Auckland entries the range was 43 to 642 days. The two 150 MW Auckland entries waited 548 and 573 days.</p></details>
+<details><summary>What decides the timeline for a grid-connected data centre in New Zealand?</summary><p>In my critical-path model it is long-lead equipment, mainly large power transformers, which I modelled at up to 1,260 days. On that basis grid connection reaches commercial operation (COD) in about 5.6 years and the data centre build in about 4.5 years. If the grid upgrade is smaller and its procurement is closer to 730 days, the data-centre side becomes the critical path.</p></details>
+<details><summary>Does Transpower prioritise data centres?</summary><p>Under the priority framework in the proposed process, decarbonisation ranks above data centres whenever Transpower&#x27;s engineering resources are constrained. Before 2026 there was no formal process and no fee; the 2026 proposal introduces a formal application, a fee and a readiness assessment.</p></details>
+        </section>
+
+        <section id="author">
+            <h2>About the author</h2>
+            <div class="author-box">
+                <img src="/assets/fiola-fan.jpg" alt="Fiola Fan" width="84" height="84">
+                <div>
+                    <p><strong><a href="/" style="color: var(--primary-color);">Fiola Fan</a></strong>, PMP, has 14 years of experience in capital projects, including cooling upgrades, electrical tie-ins and cutovers in live plants at Intel in Dalian. She completed a Master of Civil Engineering at the University of Auckland in June 2026 and now works as a Graduate Technical Operations Engineer at DCI Data Centers in Auckland, in a live data centre.</p>
+                    <p><a href="/" style="color: var(--primary-color);">Back to the full profile</a> &middot; <a href="https://www.linkedin.com/in/fiolafan/" style="color: var(--primary-color);" rel="noopener">LinkedIn</a></p>
+                </div>
+            </div>
+            <p class="cite"><strong>Cite as:</strong> Fan, F. (2026). <em>Data Centres&rsquo; Development Risk in New Zealand.</em> Master of Civil Engineering research summary, University of Auckland. https://fiolafan.com/research/nz-data-centre-development-risk/<br>
+            <strong>Sources named in the work:</strong> Boston Consulting Group (2026) NZ data centre report; Auckland Council data centre consent data (2021&ndash;2026); Transpower OIA #658 response, 29 June 2026; IEA (2025); INNO (2026); JLL (2026); DSJ Energy (n.d.); Transpower (n.d.).</p>
+        </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Fiola Fan &bull; Belmont, Auckland, New Zealand &bull; <a href="/" style="color: var(--primary-color);">Home</a></p>
+    </footer>
+</body>
+</html>
