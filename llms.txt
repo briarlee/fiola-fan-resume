@@ -1,12 +1,14 @@
 # Fiola Fan
 
-> Fiola Fan is a PMP-certified project professional in Auckland, New Zealand, with 14 years of experience delivering capital projects in data centre, semiconductor and manufacturing facilities (ex-Intel, ex-Goodyear). She is a Graduate Technical Operations Engineer at DCI Data Centers, Auckland, working in a live data centre. She completed a Master of Civil Engineering at the University of Auckland in June 2026, with research on data centre development risk in New Zealand. That research was completed before she joined her current employer; the views on the research page are her own and do not represent any employer.
+> Fiola Fan is a Graduate Technical Operations Engineer at DCI Data Centers in Auckland, New Zealand, working in a live data centre. She completed a Master of Civil Engineering at the University of Auckland in June 2026 and holds a PMP (issued February 2026). Her earlier career includes 14 years of capital-project work in data centre, semiconductor and manufacturing facilities (including Intel and Goodyear). She also teaches project management at the University of Auckland as a Graduate Teaching Assistant and serves on the PMI New Zealand committee.
+
+The Master's research summarised on this site was completed before she joined her current employer. The views on the research page are her own and do not represent any employer.
 
 Spelling note: pages use New Zealand spelling "data centre"; the same topic is also written "data center".
 
 ## Pages
 
-- [Fiola Fan - profile](https://fiolafan.com/): Project management and data centre construction and operations experience, projects, education and certifications.
+- [Fiola Fan - profile](https://fiolafan.com/): Current role in data centre operations at DCI Data Centers, Auckland; education and certifications; earlier project work.
 - [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
 
 ## Research in brief (high-level; see the page for caveats)
