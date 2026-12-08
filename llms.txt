@@ -10,6 +10,7 @@ Spelling note: pages use New Zealand spelling "data centre"; the same topic is a
 
 - [Fiola Fan - profile](https://fiolafan.com/): Current role in data centre operations at a data centre operator in Auckland; education and certifications; earlier project work.
 - [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
+- [New Zealand Data Centres: projects and news tracker](https://fiolafan.com/nz-data-centres/): Tracker of publicly announced New Zealand data centre projects (new builds and expansions), with capacity, status, last update and a source link for each, plus recent NZ data centre news.
 
 ## Research in brief (high-level; see the page for caveats)
 
