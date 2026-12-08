@@ -2,7 +2,8 @@
   "meta": {
     "title": "New Zealand Data Centre Tracker",
     "last_updated": "2026-12-08",
-    "capacity_note": "Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total."
+    "capacity_note": "Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total.",
+    "site_url": "https://fiolafan.com/nz-data-centres/"
   },
   "statuses": [
     {
@@ -32,13 +33,119 @@
       "type": "New build",
       "capacity_mw": 300,
       "capacity_label": "300 MW",
-      "capacity_note": "Design capacity in Datagrid's November 2026 release; earlier releases said 280 MW. Grid exit point designed for up to 360 MVA.",
+      "capacity_note": "Design capacity in Datagrid's November 2026 release; earlier releases said 280 MW, and the council consent summary says up to 240 MW of IT capacity. Grid substation equipment is rated 360 MVA.",
       "status": "under_construction",
       "status_note": "Horizontal works began 18 August 2026. Consented March 2026; full build still subject to a final investment decision.",
       "target": "First phase targeted for 2028",
       "last_update": "2026-11-26",
       "source_name": "Datagrid",
-      "source_url": "https://www.datagrid.nz/pr1-rc"
+      "source_url": "https://www.datagrid.nz/pr1-rc",
+      "region": "southland",
+      "h1": "Datagrid Makarewa data centre (Southland): capacity, consent and construction status",
+      "seo_title": "Datagrid Makarewa Data Centre: Capacity, Status and Construction",
+      "summary": "Datagrid is developing an AI-focused hyperscale data centre campus on a 49-hectare site at Flora Road East, Makarewa, north of Invercargill. It holds resource consent and site works started in August 2026, but the full build is still subject to a final investment decision.",
+      "sources": [
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        },
+        {
+          "name": "Datagrid: Horizontal works begin at Makarewa (18 Aug 2026)",
+          "url": "https://www.datagrid.nz/pr1-rc/horizontal-works-begin-on-datagrids-ai-data-centre-campus-in-makarewa"
+        },
+        {
+          "name": "Southland District Council: Datagrid resource consent",
+          "url": "https://www.southlanddc.govt.nz/home-and-property/resource-consents/proposals-of-public-interest/"
+        },
+        {
+          "name": "Southland District Council: Stage 2 Construction Management Plan (approved 4 Sep 2026, PDF)",
+          "url": "https://www.southlanddc.govt.nz/assets/Planning-Resource-Consent/datagrid/05-Compliance/Stage-2/Construction-Management-Plan-Stage-2-Approved-04092026.PDF"
+        },
+        {
+          "name": "W.Media: Datagrid substation equipment deal (12 Aug 2026)",
+          "url": "https://w.media/datagrid-inks-equipment-supply-deal-for-360mva-substation-to-power-new-zealands-largest-ai-data-center/"
+        },
+        {
+          "name": "1News: Govt wants 'common-sense' rules around big data centres (27 Jul 2026)",
+          "url": "https://www.1news.co.nz/2026/07/27/govt-wants-common-sense-rules-around-big-data-centres-pm/"
+        }
+      ],
+      "owner": "Datagrid Holding Group NZ Ltd. Mercury bought a 12.7% stake for US$30 million in July 2026, and Meridian Energy bought 11.27% for US$30 million in November 2026. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Design capacity (Datagrid, Nov 2026)",
+          "value": "300 MW [1]"
+        },
+        {
+          "stage": "Power use stated at consent (Mar 2026)",
+          "value": "280 MW [1]"
+        },
+        {
+          "stage": "Consented IT capacity (council summary)",
+          "value": "Up to 240 MW IT [3]"
+        },
+        {
+          "stage": "Mercury investment release (Jul 2026)",
+          "value": "Described as a 360 MW project [1]"
+        },
+        {
+          "stage": "Grid substation rating",
+          "value": "360 MVA [5]"
+        }
+      ],
+      "consent": "Consents were granted in March 2026 by three authorities. Southland District Council granted land use consent for the data centre, the Grid Exit Point substation, two support towers and hazardous substance storage. Environment Southland granted consents for generator air discharges, groundwater take, construction dewatering, wastewater, wetland works and the coastal cable. Invercargill City Council consented telecommunications works in a road corridor. [3] An independent commissioner decided the application, and it was not publicly notified because written approvals were obtained from the affected parties. [3] The council consent number is RMA/2025/53212. [4]",
+      "contractor": "HEB Construction, a VINCI Construction subsidiary, is delivering the horizontal works. These cover a new access road to State Highway 98, roading upgrades and a six-metre topsoil bund. [2] HEB also writes the method statements under the council-approved Stage 2 construction management plan. [4] No main contractor for the data hall buildings has been announced.",
+      "power": "An on-site Grid Exit Point substation will connect to Transpower's existing 220 kV lines between Manapōuri Power Station and Tiwai Point. Datagrid signed a pre-purchase agreement with Transpower for 360 MVA of substation equipment, including four transformers from Elsewedy Electric, with commissioning targeted for late 2027. [5] Mercury and Meridian have each signed a 140 MW power purchase option agreement. [1] The Prime Minister has said large data centres will need to show 'additionality' to the electricity system. [6]",
+      "timeline": [
+        {
+          "date": "2026-03-11",
+          "text": "Resource consents granted by Southland District Council, Environment Southland and Invercargill City Council. [1][3]"
+        },
+        {
+          "date": "2026-07",
+          "text": "Mercury invests US$30 million for a 12.7% stake. [1]"
+        },
+        {
+          "date": "2026-07-28",
+          "text": "Stage 1 notice of commencement of work approved (council compliance records). [3]"
+        },
+        {
+          "date": "2026-07-30",
+          "text": "Supply and installation contract signed with ASN and OMS for the Tasman Ring Network subsea cable. [1]"
+        },
+        {
+          "date": "2026-08-12",
+          "text": "Pre-purchase agreement with Transpower for 360 MVA substation equipment reported. [5]"
+        },
+        {
+          "date": "2026-08-18",
+          "text": "Horizontal works begin, delivered by HEB Construction. [2]"
+        },
+        {
+          "date": "2026-09-04",
+          "text": "Stage 2 construction management plan approved by Southland District Council. [3][4]"
+        },
+        {
+          "date": "2026-11-26",
+          "text": "Meridian Energy invests US$30 million for an 11.27% stake. [1]"
+        },
+        {
+          "date": "2027",
+          "text": "Substation commissioning targeted for late 2027. [5]"
+        },
+        {
+          "date": "2028",
+          "text": "Full project delivery targeted for 2028, subject to a final investment decision. [1]"
+        }
+      ],
+      "related_faqs": [
+        "datagrid-makarewa-status",
+        "largest-data-centre-in-new-zealand",
+        "data-centre-power-grid-connection-nz",
+        "data-centres-south-island"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "microsoft-westgate-second",
@@ -55,7 +162,60 @@
       "target": "Completion due 2028",
       "last_update": "2026-11-25",
       "source_name": "NZ Herald",
-      "source_url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+      "source_url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/",
+      "region": "auckland",
+      "h1": "Microsoft's second Westgate data centre in Auckland: construction, builder and status",
+      "seo_title": "Microsoft Westgate Data Centre 2 (Auckland): Builder and Status",
+      "summary": "Microsoft began building a second data centre at 7 Kakano Road, Westgate, in north-west Auckland in September 2026. It sits in front of the first building and expands Microsoft's New Zealand North cloud region. Completion is due in 2028.",
+      "sources": [
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        },
+        {
+          "name": "Microsoft: Westgate datacentre project overview",
+          "url": "https://local.microsoft.com/blog/westgate-datacentre-project-overview/"
+        },
+        {
+          "name": "B2B News: Microsoft's second Westgate data centre (25 Nov 2026)",
+          "url": "https://b2bnews.co.nz/news/microsofts-second-1bn-westgate-data-centre-who-plans/"
+        }
+      ],
+      "owner": "Microsoft. The building expands its New Zealand North datacentre region. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Power capacity",
+          "value": "Not publicly disclosed [1]"
+        },
+        {
+          "stage": "Floor area (consent documents)",
+          "value": "10,879.8 m² over two storeys [1]"
+        }
+      ],
+      "consent": "Auckland Council granted consent without public notification. The council said it assessed the application against the Resource Management Act and the Auckland Unitary Plan rules that decide whether notification is needed. [1]",
+      "contractor": "Icon Construction is building the facility, according to the NZ Herald and B2B News. [1][3] Microsoft's construction page gives an Icon email address for community questions. [2]",
+      "power": "Microsoft has not published a power figure. The NZ Herald reports that the building will have its own power supply and backup, separate from the first data centre, for failover and redundancy. [1]",
+      "timeline": [
+        {
+          "date": "2026-09",
+          "text": "Construction starts. Works include site establishment, piling, earthworks, excavation, concrete and crane work. [2]"
+        },
+        {
+          "date": "2026-11-24",
+          "text": "The NZ Herald reports the build and Microsoft's statement: up to 500 jobs at peak construction and about 40 permanent roles. [1]"
+        },
+        {
+          "date": "2028",
+          "text": "Completion due. [1]"
+        }
+      ],
+      "related_faqs": [
+        "microsoft-data-centre-new-zealand-location",
+        "data-centre-construction-auckland",
+        "data-centre-resource-consent-nz"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "cdc-contact-stratford",
@@ -68,11 +228,64 @@
       "capacity_label": "250 MW",
       "capacity_note": "Proposed project scale.",
       "status": "consenting",
-      "status_note": "Resource consent application lodged with Stratford District Council in November 2026.",
+      "status_note": "Resource consent application lodged with Stratford District Council on 9 November 2026; independent commissioner appointed.",
       "target": "Final investment decision targeted for mid-to-late 2027",
       "last_update": "2026-11-26",
-      "source_name": "NZ Herald",
-      "source_url": "https://www.nzherald.co.nz/business/taranaki-data-centre-plan-seeks-consent-opponents-call-for-halt/6NNBREKYYZFSZL7LNKRFEKRYIE/"
+      "source_name": "Stratford District Council",
+      "source_url": "https://www.stratford.govt.nz/our-services/resource-consents",
+      "region": "taranaki",
+      "h1": "Stratford data centre (CDC and Contact Energy): 250 MW plan, consent and timeline",
+      "seo_title": "Stratford Data Centre (CDC and Contact Energy): 250 MW Consent Status",
+      "summary": "CDC Data Centres and Contact Energy propose a 250 MW data centre at Stratford in Taranaki, beside Contact's retired Taranaki Combined Cycle gas power station. The resource consent application was lodged with Stratford District Council on 9 November 2026, and a final investment decision is targeted for mid-to-late 2027.",
+      "sources": [
+        {
+          "name": "Stratford District Council: Resource consents (data centre application)",
+          "url": "https://www.stratford.govt.nz/our-services/resource-consents"
+        },
+        {
+          "name": "The Post / Taranaki Daily News: Consent lodged for Stratford data centre (23 Nov 2026)",
+          "url": "https://www.thepost.co.nz/nz-news/361121336/consent-lodged-multibillion-dollar-stratford-data-centre"
+        },
+        {
+          "name": "RNZ: Call to halt Taranaki data centre plan (25 Nov 2026)",
+          "url": "https://www.rnz.co.nz/news/regions/2771548/call-to-halt-taranaki-data-centre-plan"
+        }
+      ],
+      "owner": "A proposed joint development of Contact Energy and CDC Data Centres. CDC is part-owned by Infratil. [3]",
+      "capacity_stages": [
+        {
+          "stage": "Proposed",
+          "value": "250 MW [2]"
+        }
+      ],
+      "consent": "Stratford District Council received the application on 9 November 2026. [1] The proposal needs land use and subdivision consents. An independent commissioner has been appointed, and no decision on public notification had been made when the council last updated its page. [1][2] The council has published the assessment of environmental effects and its appendices. These include written approvals from Transpower, PowerCo and NZTA, plus civil, flood, traffic, acoustic and ecological reports. [1] Energy Watch Taranaki and Climate Justice Taranaki have asked the district and regional councils to notify the applications publicly. [3]",
+      "contractor": "Not publicly disclosed. Contact says the build could create about 600 construction jobs at peak. [2]",
+      "power": "The site is next to Contact's existing grid connection at the retired TCC plant. Contact also has 500 MW of consented grid-scale batteries there and a proposed solar farm. [3] A closed-loop water cooling system is proposed. [2][3]",
+      "timeline": [
+        {
+          "date": "2026-11-09",
+          "text": "Resource consent application lodged with Stratford District Council. [1]"
+        },
+        {
+          "date": "2026-11-23",
+          "text": "Independent commissioner appointed; Contact confirms the 250 MW application. [2]"
+        },
+        {
+          "date": "2027",
+          "text": "Final investment decision targeted for mid-to-late 2027. [2]"
+        },
+        {
+          "date": "2028",
+          "text": "Initial operations possible by the end of 2028, if the project proceeds. [2]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-resource-consent-nz",
+        "data-centre-power-grid-connection-nz",
+        "largest-data-centre-in-new-zealand"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "cdc-silverdale-expansion",
@@ -89,7 +302,55 @@
       "target": "",
       "last_update": null,
       "source_name": "CDC Data Centres",
-      "source_url": "https://cdc.com/locations/new-zealand/"
+      "source_url": "https://cdc.com/locations/new-zealand/",
+      "region": "auckland",
+      "h1": "CDC Silverdale Campus One data centre: capacity, status and expansion",
+      "seo_title": "CDC Silverdale Data Centre: 22 MW Now, 60 MW+ Planned",
+      "summary": "CDC's Silverdale Campus One, north of Auckland, provides 22 MW of operating capacity, and CDC expects it to grow to 60 MW or more. No construction start for the expansion has been publicly confirmed.",
+      "sources": [
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "NZ Strong: Data Centres – Auckland",
+          "url": "https://www.nzstrong.co.nz/project/data-centres-auckland/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ],
+      "owner": "CDC Data Centres. In early 2025 Infratil agreed to lift its stake in CDC from 48.2% to 49.8%. [3]",
+      "capacity_stages": [
+        {
+          "stage": "Operating",
+          "value": "22 MW [1]"
+        },
+        {
+          "stage": "Expected campus total",
+          "value": "60 MW+ [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": "NZ Strong says it was main contractor for two Auckland hyperscale data centre campuses, completed in 2022. Its award entries name Data Centre Silverdale and Data Centre Hobsonville, but the client is listed as confidential. [2] No contractor has been announced for the expansion.",
+      "power": null,
+      "timeline": [
+        {
+          "date": "2022",
+          "text": "First Silverdale campus completed (NZ Strong project page). [2]"
+        },
+        {
+          "date": "2026",
+          "text": "CDC states 22 MW operating, expected to grow to 60 MW+. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland",
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "dci-akl02",
@@ -106,7 +367,51 @@
       "target": "",
       "last_update": null,
       "source_name": "RDT Pacific",
-      "source_url": "https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/"
+      "source_url": "https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/",
+      "region": "auckland",
+      "h1": "DCI AKL02 data centre, Albany (Auckland): capacity and build status",
+      "seo_title": "DCI AKL02 Data Centre, Albany: 40 MW Design, Stage 1 Built",
+      "summary": "AKL02 is DCI Data Centers' second Auckland facility, on a 7-hectare site in Albany on the North Shore. The first stage, with 10 MW of data hall capacity (5 MW fitted out), was completed in 2025, and the site is designed for 40 MW in total.",
+      "sources": [
+        {
+          "name": "RDT Pacific: DCI Data Centers – AKL02",
+          "url": "https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/"
+        },
+        {
+          "name": "DCI Data Centers: AKL01 completed (Apr 2023)",
+          "url": "https://dcidatacenters.com/news/akl01-completed/"
+        }
+      ],
+      "owner": "DCI Data Centers, a portfolio company of Brookfield. [2]",
+      "capacity_stages": [
+        {
+          "stage": "First stage (data halls)",
+          "value": "10 MW, of which 5 MW fitted out [1]"
+        },
+        {
+          "stage": "Ultimate design",
+          "value": "40 MW [1]"
+        }
+      ],
+      "consent": "RDT Pacific ran the consenting strategy, covering resource consents, building consents and engineering approvals. The consent documents themselves have not been published. [1]",
+      "contractor": "RDT Pacific provided project management and engineer-to-the-contract services, from site investigation to handover. [1] The RDT Pacific page does not name the main contractor.",
+      "power": "The project procured dedicated 33 kV supplies from a Transpower grid exit point. [1]",
+      "timeline": [
+        {
+          "date": "2023-04",
+          "text": "DCI completes AKL01 and names a second Auckland site in Albany, AKL02. [2]"
+        },
+        {
+          "date": "2025",
+          "text": "First stage of AKL02 completed. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland",
+        "data-centre-power-grid-connection-nz"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "tenpeaks-south-takanini",
@@ -123,7 +428,59 @@
       "target": "",
       "last_update": null,
       "source_name": "TenPeaks Data Centres",
-      "source_url": "https://tenpeaks.co.nz/data-centres/south"
+      "source_url": "https://tenpeaks.co.nz/data-centres/south",
+      "region": "auckland",
+      "h1": "TenPeaks South (Takanini) data centre: capacity, Pod 3 and expansion plans",
+      "seo_title": "TenPeaks Takanini Data Centre: 12.3 MW Now, Pod 3 Consented",
+      "summary": "TenPeaks' South campus at Takanini, about 24 km from Auckland's CBD, runs 12.3 MW across two pods. A third pod adding 15 MW is consented, and Pods 4 and 5 are planned at 50 MW or more.",
+      "sources": [
+        {
+          "name": "TenPeaks: South Data Centre Campus",
+          "url": "https://tenpeaks.co.nz/data-centres/south"
+        },
+        {
+          "name": "TenPeaks: Data Centres",
+          "url": "https://tenpeaks.co.nz/data-centres"
+        },
+        {
+          "name": "DCD: Spark completes sale of data centre business, renamed TenPeaks (26 Feb 2026)",
+          "url": "https://www.datacenterdynamics.com/en/news/spark-nz-completes-sale-of-data-center-business-unit-renamed-to-tenpeaks/"
+        }
+      ],
+      "owner": "TenPeaks Data Centres, the former Spark data centre business. Its sale to Pacific Equity Partners was completed in February 2026. [3]",
+      "capacity_stages": [
+        {
+          "stage": "Operating",
+          "value": "12.3 MW across two pods [1]"
+        },
+        {
+          "stage": "Pod 3 (consented)",
+          "value": "15 MW [1]"
+        },
+        {
+          "stage": "Pods 4 and 5 (planned)",
+          "value": "50 MW+ [1]"
+        },
+        {
+          "stage": "Total potential",
+          "value": "The same TenPeaks page gives both ~67 MW and more than 75 MW [1]"
+        }
+      ],
+      "consent": "Pod 3 is consented. TenPeaks says the campus already has the land and resource consents for further growth. [1][2]",
+      "contractor": null,
+      "power": null,
+      "timeline": [
+        {
+          "date": "2026-02",
+          "text": "Spark completes the sale of its data centre business, which becomes TenPeaks. [3]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland",
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "tenpeaks-central-aotea",
@@ -140,7 +497,46 @@
       "target": "",
       "last_update": null,
       "source_name": "TenPeaks Data Centres",
-      "source_url": "https://tenpeaks.co.nz/data-centres/central"
+      "source_url": "https://tenpeaks.co.nz/data-centres/central",
+      "region": "auckland",
+      "h1": "TenPeaks Central (Aotea) data centre, Auckland CBD: 15 MW expansion plan",
+      "seo_title": "TenPeaks Central Auckland CBD Data Centre: 15 MW Expansion",
+      "summary": "TenPeaks' Central campus in Auckland's CBD is made up of its Mayoral Drive and Airedale Exchange buildings. A new multi-level data centre there would add about 15 MW, and design and site planning are under way.",
+      "sources": [
+        {
+          "name": "TenPeaks: Central Data Centre Campus",
+          "url": "https://tenpeaks.co.nz/data-centres/central"
+        },
+        {
+          "name": "TenPeaks: Data Centres",
+          "url": "https://tenpeaks.co.nz/data-centres"
+        }
+      ],
+      "owner": "TenPeaks Data Centres. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Proposed new building",
+          "value": "15 MW [1]"
+        },
+        {
+          "stage": "Campus potential",
+          "value": "~19 MW [1]"
+        }
+      ],
+      "consent": "TenPeaks describes its artist's impression as the design at the time of the consent application. It has not published a consent decision. [2]",
+      "contractor": null,
+      "power": null,
+      "timeline": [
+        {
+          "date": "2026",
+          "text": "Design and site planning in progress for the new building. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "tenpeaks-north-dairy-flat",
@@ -150,14 +546,82 @@
       "location": "Dairy Flat, Auckland",
       "type": "New build",
       "capacity_mw": 40,
-      "capacity_label": "40 MW initial",
-      "capacity_note": "Initial 40 MW, with potential expansion to 80 MW+. A separate Stage 2 fast-track application proposes a hyperscale AI data centre of unpublished size.",
+      "capacity_label": "Up to 40 MW (consented, staged)",
+      "capacity_note": "Consented facility to be built in stages up to 40 MW. A separate Stage 2 fast-track application proposes a hyperscale AI data centre of unpublished size.",
       "status": "planned",
-      "status_note": "Resource consent approved June 2024. TenPeaks said in May 2026 it could not yet confirm a construction start date.",
+      "status_note": "Data centre, surf park and solar farm consented June 2024. Stage 2 hyperscale proposal is before a fast-track expert panel; no data centre construction start announced.",
       "target": "",
       "last_update": "2026-11-27",
       "source_name": "Shorelines Magazine",
-      "source_url": "https://shorelines.co.nz/2026/11/27/surfers-servers-the-data-centre-warming-the-wave-pool/"
+      "source_url": "https://shorelines.co.nz/2026/11/27/surfers-servers-the-data-centre-warming-the-wave-pool/",
+      "region": "auckland",
+      "h1": "TenPeaks North data centre at Dairy Flat (Auckland Surf Park): consent and status",
+      "seo_title": "Dairy Flat Data Centre (TenPeaks, Surf Park): Consent and Status",
+      "summary": "TenPeaks plans a data centre beside the Auckland Surf Park at Dairy Flat, with waste heat piped to warm the surf lagoon. The Stage 1 data centre was consented in June 2024 for staged growth up to 40 MW. A separate Stage 2 fast-track application proposes a hyperscale AI data centre.",
+      "sources": [
+        {
+          "name": "Shorelines Magazine: Surfers & Servers (27 Nov 2026)",
+          "url": "https://shorelines.co.nz/2026/11/27/surfers-servers-the-data-centre-warming-the-wave-pool/"
+        },
+        {
+          "name": "Fast-track: Auckland Surf Park Community Stage 2",
+          "url": "https://www.fasttrack.govt.nz/projects/auckland-surf-park-community-stage-2"
+        },
+        {
+          "name": "TenPeaks: Data Centres",
+          "url": "https://tenpeaks.co.nz/data-centres"
+        }
+      ],
+      "owner": "TenPeaks would run the data centre. The surf park is led by US developer Aventuur with local partners. [1] The Stage 2 fast-track applicant is AW Holdings 2021 Limited. [2]",
+      "capacity_stages": [
+        {
+          "stage": "Consented (Stage 1)",
+          "value": "Up to 40 MW, built in stages [1]"
+        },
+        {
+          "stage": "Stage 2 hyperscale AI data centre",
+          "value": "Size not published [1]"
+        },
+        {
+          "stage": "On-site solar farm",
+          "value": "5–8 MW expected [1]"
+        }
+      ],
+      "consent": "The surf park, data centre and solar farm were consented in June 2024 under the COVID-19 Recovery (Fast-track Consenting) Act 2020. [1][2] Stage 2 adds a hyperscale AI data centre, housing and a village centre. Its third substantive application was found complete on 9 July 2026, and an expert panel was appointed on 21 August 2026. No decision has been published. [2] The fast-track page puts the housing at about 400 units; Shorelines reports 486 homes. [1][2]",
+      "contractor": "Not publicly disclosed for the data centre. Aventuur broke ground on the surf park in February 2025. [1]",
+      "power": "TenPeaks says land, resource consent and power are secured for the North campus. [3] The 7-hectare solar farm is expected to produce 5–8 MW, which is less than the consented data centre would draw at full size. [1]",
+      "timeline": [
+        {
+          "date": "2024-06",
+          "text": "Surf park, data centre and solar farm consented (Stage 1). [1]"
+        },
+        {
+          "date": "2025-02",
+          "text": "Ground broken on the surf park. [1]"
+        },
+        {
+          "date": "2025-06-24",
+          "text": "Stage 2 referred to the fast-track process. [2]"
+        },
+        {
+          "date": "2026-07-09",
+          "text": "Stage 2 (third substantive application) found complete. [2]"
+        },
+        {
+          "date": "2026-08-21",
+          "text": "Expert panel appointed. [2]"
+        },
+        {
+          "date": "2028",
+          "text": "Surf park due to open. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-resource-consent-nz",
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "goodman-penrose",
@@ -174,7 +638,60 @@
       "target": "On-site power connection expected in the first half of 2028",
       "last_update": "2026-11-12",
       "source_name": "BusinessDesk",
-      "source_url": "https://www.businessdesk.co.nz/infrastructure/goodman-nz-eyes-data-centre-opportunity-at-penrose/LOXPXMMCWFGTTIBK5M7PNWIDFY/"
+      "source_url": "https://www.businessdesk.co.nz/infrastructure/goodman-nz-eyes-data-centre-opportunity-at-penrose/LOXPXMMCWFGTTIBK5M7PNWIDFY/",
+      "region": "auckland",
+      "h1": "Goodman Penrose data centre site, Auckland: consent, 32 MVA power and status",
+      "seo_title": "Goodman Penrose Data Centre (Auckland): Consent and Power",
+      "summary": "Goodman NZ holds resource consent for a two-storey data centre in its Penrose Industrial Estate in Auckland. It is preparing the site as a development-ready, power-enabled data centre site, but has not committed to building the data centre itself.",
+      "sources": [
+        {
+          "name": "BusinessDesk: Goodman NZ eyes data centre opportunity at Penrose (11 Nov 2026)",
+          "url": "https://www.businessdesk.co.nz/infrastructure/goodman-nz-eyes-data-centre-opportunity-at-penrose/LOXPXMMCWFGTTIBK5M7PNWIDFY/"
+        },
+        {
+          "name": "Goodman NZ: Annual Meeting address, NZX release (27 Jul 2026, PDF)",
+          "url": "https://media.businessdesk.co.nz/file/x2Qq2otv.pdf"
+        }
+      ],
+      "owner": "Goodman NZ, the NZX-listed property group. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Design IT load (consent documents, as reported)",
+          "value": "24 MW [1]"
+        },
+        {
+          "stage": "Power connection",
+          "value": "32 MVA works agreement signed [2]"
+        },
+        {
+          "stage": "Floor area",
+          "value": "9,592 m² gross, including a 6,856 m² data hall [1]"
+        }
+      ],
+      "consent": "Goodman NZ says it holds an approved data centre resource consent. [2] BusinessDesk reports the consent was granted on 11 February 2026. Under the assessment of environmental effects, existing buildings would be demolished to make way for a two-storey data centre. [1]",
+      "contractor": "Not publicly disclosed. Goodman has committed to preliminary design and infrastructure works. [2]",
+      "power": "A works agreement for a 32 MVA power connection is signed, and Goodman expects on-site power in the first half of 2028. [2]",
+      "timeline": [
+        {
+          "date": "2026-02-11",
+          "text": "Resource consent granted (as reported by BusinessDesk). [1]"
+        },
+        {
+          "date": "2026-07-27",
+          "text": "Goodman's annual meeting: preliminary design and infrastructure works committed, and the 32 MVA works agreement signed. [2]"
+        },
+        {
+          "date": "2028",
+          "text": "On-site power connection expected in the first half of 2028. [2]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-power-grid-connection-nz",
+        "data-centre-construction-auckland",
+        "data-centre-resource-consent-nz"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "rp-financial-wynyard",
@@ -185,13 +702,78 @@
       "type": "New build",
       "capacity_mw": 15,
       "capacity_label": "15 MW IT capacity",
-      "capacity_note": "Standalone data centre (Building 2) in a mixed office and data centre fast-track proposal; scaled back from an earlier 35–88 MW concept.",
+      "capacity_note": "Standalone data centre (Building 2) in a mixed office and data centre fast-track proposal.",
       "status": "consenting",
-      "status_note": "Substantive application lodged under the Fast-track Approvals Act.",
+      "status_note": "Substantive fast-track application found complete on 13 November 2026 and passed to the panel convener.",
       "target": "Buildings 1–3 programmed for 2028–2030",
       "last_update": "2026-11-27",
-      "source_name": "Fast-track (EPA) application documents",
-      "source_url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0027/39807/Appendix-39-Corporate-Statement.pdf"
+      "source_name": "Fast-track (EPA)",
+      "source_url": "https://www.fasttrack.govt.nz/projects/100-halsey-street",
+      "region": "auckland",
+      "h1": "Wynyard Quarter data centre at 100 Halsey Street: 15 MW fast-track proposal",
+      "seo_title": "100 Halsey Street Wynyard Quarter Data Centre: Fast-track Status",
+      "summary": "A proposed 15 MW data centre, called Breakwater or Building 2, is part of a five-building office precinct at 100 Halsey Street in Auckland's Wynyard Quarter. The substantive fast-track application was found complete on 13 November 2026 and has gone to the panel convener.",
+      "sources": [
+        {
+          "name": "Fast-track: 100 Halsey Street",
+          "url": "https://www.fasttrack.govt.nz/projects/100-halsey-street"
+        },
+        {
+          "name": "Fast-track application, Appendix 39: Corporate Statement (PDF)",
+          "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0027/39807/Appendix-39-Corporate-Statement.pdf"
+        },
+        {
+          "name": "BusinessDesk: Wynyard Quarter developer submits fast-track application (4 Nov 2026)",
+          "url": "https://www.businessdesk.co.nz/infrastructure/wynyard-quarter-developer-submits-fast-track-application-for-office-data-centre-development/ZF4KS2MINNHWBDCJQJ5THYNINA/"
+        }
+      ],
+      "owner": "The applicant is NZ CRE 100 Halsey Limited. [1] BusinessDesk names the developer as Singapore fund manager RP Financial, which bought the 1.7-hectare leasehold site for $55 million. [3]",
+      "capacity_stages": [
+        {
+          "stage": "IT capacity (Building 2)",
+          "value": "About 15 MW across two data halls [2]"
+        },
+        {
+          "stage": "Building size",
+          "value": "About 12,700 m² gross [2]"
+        }
+      ],
+      "consent": "The project is going through the Fast-track Approvals Act 2024. In Option B, a substation and data centre replace one of the commercial buildings. [1] If the data centre proves commercially unworkable, the space would be built as offices instead. [3] The substantive application was lodged on 22 October 2026 and found complete on 13 November 2026. On 27 November 2026 it was found to have no competing applications, and it has been passed to the panel convener. [1] The applicant is asking for a 10-year consent lapse period. [2]",
+      "contractor": "No main contractor has been announced. The applicant's named team includes Neoscape (project and development manager), Peddle Thorp (architect), Holmes (structural), NDY (building services), Black & White Engineering (data centre engineering) and LT McGuinness (construction planning). [2]",
+      "power": "Vector has confirmed it has spare network capacity to supply the data centre from its Hobson Street grid exit point, through two new dedicated 22 kV feeders. The connection has a lead time of about three years from commitment. [2]",
+      "timeline": [
+        {
+          "date": "2026-04-08",
+          "text": "Referral application lodged. [1]"
+        },
+        {
+          "date": "2026-06-27",
+          "text": "Minister for Infrastructure refers the project to fast-track. [1]"
+        },
+        {
+          "date": "2026-10-22",
+          "text": "Substantive application lodged. [1]"
+        },
+        {
+          "date": "2026-11-13",
+          "text": "Application found complete. [1]"
+        },
+        {
+          "date": "2026-11-27",
+          "text": "No competing applications found; passed to the panel convener. [1]"
+        },
+        {
+          "date": "2028",
+          "text": "Buildings 1 to 3, including the data centre, programmed for 2028 to 2030. [2]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-resource-consent-nz",
+        "data-centre-power-grid-connection-nz",
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "nextdc-ak1",
@@ -202,13 +784,57 @@
       "type": "New build",
       "capacity_mw": 15,
       "capacity_label": "15 MW",
-      "capacity_note": "Planned total power of about 15 MW, with an initial 1.7 MW.",
+      "capacity_note": "Planned total of about 15 MW.",
       "status": "planned",
       "status_note": "On hold. Consent application withdrawn in October 2026; NEXTDC has paused uncontracted development projects.",
       "target": "",
       "last_update": "2026-10-29",
       "source_name": "BusinessDesk",
-      "source_url": "https://www.businessdesk.co.nz/infrastructure/nextdc-puts-auckland-data-centre-on-hold-amid-capital-review/3S7W3OWBCRE45BF3I4AD7TBVMY/"
+      "source_url": "https://www.businessdesk.co.nz/infrastructure/nextdc-puts-auckland-data-centre-on-hold-amid-capital-review/3S7W3OWBCRE45BF3I4AD7TBVMY/",
+      "region": "auckland",
+      "h1": "NEXTDC AK1 Auckland data centre: 15 MW plan, consent withdrawn, on hold",
+      "seo_title": "NEXTDC AK1 Auckland Data Centre: Status (On Hold)",
+      "summary": "NEXTDC planned AK1, its first New Zealand data centre, on disused land between Nelson and Hobson Streets in central Auckland. It withdrew the resource consent application in October 2026 and has put new development projects on hold.",
+      "sources": [
+        {
+          "name": "BusinessDesk: NextDC pulls consent application for Auckland data centre (20 Oct 2026)",
+          "url": "https://www.businessdesk.co.nz/technology/nextdc-pulls-consent-application-for-auckland-data-centre/XYXLS7Y6RBB4NPUMXPLVO5NT2Y/"
+        },
+        {
+          "name": "BusinessDesk: NextDC puts Auckland data centre on hold (28 Oct 2026)",
+          "url": "https://www.businessdesk.co.nz/infrastructure/nextdc-puts-auckland-data-centre-on-hold-amid-capital-review/3S7W3OWBCRE45BF3I4AD7TBVMY/"
+        }
+      ],
+      "owner": "NEXTDC, listed on the ASX. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Planned",
+          "value": "15 MW [1]"
+        }
+      ],
+      "consent": "NEXTDC lodged a resource consent application with Auckland Council on 17 July 2026 and withdrew it in October 2026. [1]",
+      "contractor": null,
+      "power": null,
+      "timeline": [
+        {
+          "date": "2026-07-17",
+          "text": "Resource consent application lodged with Auckland Council. [1]"
+        },
+        {
+          "date": "2026-10-20",
+          "text": "Consent application withdrawn (reported). [1]"
+        },
+        {
+          "date": "2026-10-21",
+          "text": "NEXTDC market update puts all new development projects and land acquisitions on hold. [2]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-resource-consent-nz",
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "data-vault-north-shore",
@@ -225,7 +851,46 @@
       "target": "First stage due in the second half of 2027",
       "last_update": "2026-10-20",
       "source_name": "Reseller News",
-      "source_url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+      "source_url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html",
+      "region": "auckland",
+      "h1": "Data Vault North Shore data centre (Auckland): 3 MW, opening 2027",
+      "seo_title": "Data Vault North Shore Data Centre: 3 MW, Due 2027",
+      "summary": "Data Vault, a New Zealand-owned colocation operator, has secured a building on Auckland's North Shore for a 3 MW data centre. Fit-out is scheduled to start in 2027, with the first stage due to open in the second half of that year.",
+      "sources": [
+        {
+          "name": "Reseller News: Data Vault to build North Shore data centre (20 Oct 2026)",
+          "url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+        }
+      ],
+      "owner": "Data Vault. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Planned",
+          "value": "3 MW [1]"
+        },
+        {
+          "stage": "Wider expansion programme",
+          "value": "About 6 MW across Auckland, Hamilton and Wellington, 5.3 MW identified [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Not publicly disclosed. Data Vault plans large-scale rooftop solar, including at the North Shore site. [1]",
+      "timeline": [
+        {
+          "date": "2026-10-20",
+          "text": "Plan announced with 11 launch partners, including Megaport, Vital and Mercury. [1]"
+        },
+        {
+          "date": "2027",
+          "text": "Fit-out begins; first stage due to be operational in the second half of 2027. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     },
     {
       "id": "data-igloo-karioi",
@@ -238,11 +903,46 @@
       "capacity_label": "n/a",
       "capacity_note": "No capacity published. The site has an existing grid connection (two Transpower transformers, 120 MVA in total).",
       "status": "planned",
-      "status_note": "Planning stage. Data Igloo has bought the site; a data centre consent had not yet been lodged as of 31 October 2026.",
+      "status_note": "Site bought for a planned data centre campus; no data centre consent application has been reported.",
       "target": "",
       "last_update": "2026-10-31",
       "source_name": "NZ Herald",
-      "source_url": "https://www.nzherald.co.nz/whanganui-chronicle/news/data-igloo-buys-karioi-mill-site-for-data-centre-and-wood-pellet-factory/5QVRZL3KNFDSNOVZU3DSGNRXGE/"
+      "source_url": "https://www.nzherald.co.nz/whanganui-chronicle/news/data-igloo-buys-karioi-mill-site-for-data-centre-and-wood-pellet-factory/5QVRZL3KNFDSNOVZU3DSGNRXGE/",
+      "region": "manawatu-whanganui",
+      "h1": "Data Igloo Karioi data centre (Ruapehu): former pulp mill site plan",
+      "seo_title": "Data Igloo Karioi Data Centre (Ruapehu): Plan and Status",
+      "summary": "Data Igloo has bought the closed Karioi pulp mill site in Ruapehu District for a planned data centre campus. It plans to keep low-energy storage separate from intensive processing and use the area's cool climate to save energy.",
+      "sources": [
+        {
+          "name": "NZ Herald / Whanganui Chronicle: Data Igloo buys Karioi Mill site (30 Oct 2026)",
+          "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/data-igloo-buys-karioi-mill-site-for-data-centre-and-wood-pellet-factory/5QVRZL3KNFDSNOVZU3DSGNRXGE/"
+        }
+      ],
+      "owner": "Data Igloo, a New Zealand company. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Capacity",
+          "value": "Not publicly disclosed [1]"
+        }
+      ],
+      "consent": "No data centre consent application has been reported. The only consent activity reported at the site is a revised application to Horizons Regional Council by the former owner, Winstone Pulp International, for a wood processing (torrefaction) operation. [1]",
+      "contractor": null,
+      "power": "The existing grid connection at the former mill (two Transpower transformers, 120 MVA in total) was reported at the time of purchase. [1]",
+      "timeline": [
+        {
+          "date": "2024-10",
+          "text": "Winstone Pulp International closes the Karioi mill. [1]"
+        },
+        {
+          "date": "2026-10-30",
+          "text": "Data Igloo's purchase of the site reported. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-power-grid-connection-nz"
+      ],
+      "record_type": "project",
+      "last_checked": "2026-12-08"
     }
   ],
   "news": [
@@ -373,6 +1073,1667 @@
       "summary": "Newly formed TenPeaks, spun out of Spark, said it operates 23 MW across 11 facilities and has a development pipeline of more than 130 MW on owned land.",
       "url": "https://www.reseller.co.nz/article/4137537/tenpeaks-reveals-investment-plans-following-spark-spinoff.html",
       "tag": "Investment"
+    }
+  ],
+  "facilities": [
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "",
+      "id": "cdc-hobsonville-campus-one",
+      "name": "Hobsonville Campus One",
+      "operator": "CDC Data Centres",
+      "operator_group": "CDC Data Centres",
+      "location": "Hobsonville, Auckland",
+      "region": "auckland",
+      "type": "Hyperscale colocation",
+      "capacity_mw": 22,
+      "capacity_label": "22 MW operating",
+      "status_note": "Operating campus.",
+      "source_name": "CDC Data Centres",
+      "source_url": "https://cdc.com/locations/new-zealand/",
+      "h1": "CDC Hobsonville Campus One data centre, Auckland: capacity and builder",
+      "seo_title": "CDC Hobsonville Campus One Data Centre: 22 MW",
+      "summary": "Hobsonville Campus One is one of CDC Data Centres' three Auckland campuses. CDC lists it at 22 MW of operating capacity, and CDC describes its Auckland campuses as New Zealand's first hyperscale data centres.",
+      "sources": [
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "NZ Strong: Data Centres – Auckland",
+          "url": "https://www.nzstrong.co.nz/project/data-centres-auckland/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ],
+      "owner": "CDC Data Centres. In early 2025 Infratil agreed to lift its stake in CDC from 48.2% to 49.8%. [3]",
+      "capacity_stages": [
+        {
+          "stage": "Operating",
+          "value": "22 MW [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": "NZ Strong says it was main contractor for two Auckland hyperscale campuses completed in 2022. One of its award entries is for Data Centre Hobsonville, and the client is listed as confidential. [2]",
+      "power": null,
+      "timeline": [
+        {
+          "date": "2022",
+          "text": "Construction completed (NZ Strong project page). [2]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland",
+        "largest-data-centre-in-new-zealand"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "",
+      "id": "cdc-hobsonville-campus-two",
+      "name": "Hobsonville Campus Two",
+      "operator": "CDC Data Centres",
+      "operator_group": "CDC Data Centres",
+      "location": "Hobsonville, Auckland",
+      "region": "auckland",
+      "type": "Hyperscale colocation",
+      "capacity_mw": 54,
+      "capacity_label": "54 MW operating",
+      "status_note": "Operating campus; CDC's largest published New Zealand campus.",
+      "source_name": "CDC Data Centres",
+      "source_url": "https://cdc.com/locations/new-zealand/",
+      "h1": "CDC Hobsonville Campus Two data centre, Auckland: 54 MW operating",
+      "seo_title": "CDC Hobsonville Campus Two Data Centre: 54 MW",
+      "summary": "Hobsonville Campus Two is CDC Data Centres' second campus in the Hobsonville precinct in north-west Auckland. At 54 MW of operating capacity, it is the largest operating figure any New Zealand operator publishes for a single campus.",
+      "sources": [
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ],
+      "owner": "CDC Data Centres, part-owned by Infratil (49.8% after a 2025 agreement). [2]",
+      "capacity_stages": [
+        {
+          "stage": "Operating",
+          "value": "54 MW [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": null,
+      "timeline": [],
+      "related_faqs": [
+        "largest-data-centre-in-new-zealand",
+        "new-zealand-data-centre-capacity-mw"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2024-12-12",
+      "capacity_note": "",
+      "id": "microsoft-new-zealand-north-westgate",
+      "name": "New Zealand North cloud region (first Westgate data centre)",
+      "operator": "Microsoft",
+      "operator_group": "Microsoft",
+      "location": "Westgate, Auckland",
+      "region": "auckland",
+      "type": "Hyperscale cloud region",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed",
+      "status_note": "Opened December 2024 as Microsoft's first New Zealand cloud region.",
+      "source_name": "Microsoft NZ News Centre",
+      "source_url": "https://news.microsoft.com/en-nz/2024/12/12/new-zealands-first-hyperscale-cloud-is-open-for-business/",
+      "h1": "Microsoft New Zealand North data centre region (Westgate, Auckland)",
+      "seo_title": "Microsoft New Zealand North Data Centre (Westgate): Facts",
+      "summary": "Microsoft opened its first New Zealand hyperscale cloud region in December 2024. Microsoft does not confirm where it is, but public records reported by The Post and the NZ Herald place the data centre on Kakano Road at Westgate in north-west Auckland.",
+      "sources": [
+        {
+          "name": "Microsoft NZ News Centre: New Zealand's first hyperscale cloud is open (12 Dec 2024)",
+          "url": "https://news.microsoft.com/en-nz/2024/12/12/new-zealands-first-hyperscale-cloud-is-open-for-business/"
+        },
+        {
+          "name": "The Post: Microsoft launches first NZ renewable energy data centre (11 Dec 2024)",
+          "url": "https://www.thepost.co.nz/business/360520906/microsoft-launches-first-nz-renewable-energy-data-centre"
+        },
+        {
+          "name": "RNZ: Microsoft opens first hyperscale data centre in New Zealand (12 Dec 2024)",
+          "url": "https://www.rnz.co.nz/news/science-and-technology/536389/microsoft-opens-first-hyperscale-data-centre-in-new-zealand"
+        },
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        }
+      ],
+      "owner": "Microsoft. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Power capacity",
+          "value": "Not publicly disclosed [4]"
+        },
+        {
+          "stage": "Floor area (first building)",
+          "value": "11,600 m² [4]"
+        }
+      ],
+      "consent": null,
+      "contractor": "The Post reported in 2024 that Hawkins was brought in as lead contractor for the Kakano Road site. [2]",
+      "power": "Microsoft signed a 10-year agreement with Contact Energy for the renewable attributes of the 51.4 MW Te Huka 3 geothermal station, and the site uses air cooling. [1] Microsoft's accounts for the year to 30 June 2025 show $800.2 million of direct capital spending on the first data centre, as reported by the NZ Herald. [4]",
+      "timeline": [
+        {
+          "date": "2022",
+          "text": "Contact Energy agreement for Te Huka 3 renewable attributes signed; Hawkins named lead contractor. [1][2]"
+        },
+        {
+          "date": "2024-12-12",
+          "text": "New Zealand cloud region opens. RNZ reports it as a full three-zone region. [1][3]"
+        },
+        {
+          "date": "2026-09",
+          "text": "Construction of a second Westgate data centre starts. [4]"
+        }
+      ],
+      "related_faqs": [
+        "microsoft-data-centre-new-zealand-location",
+        "data-centre-power-grid-connection-nz"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2025-09-01",
+      "capacity_note": "",
+      "id": "aws-asia-pacific-new-zealand-region",
+      "name": "AWS Asia Pacific (New Zealand) Region",
+      "operator": "Amazon Web Services",
+      "operator_group": "Amazon Web Services",
+      "location": "Auckland",
+      "region": "auckland",
+      "type": "Hyperscale cloud region",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed",
+      "status_note": "Generally available since 1 September 2025 with three Availability Zones (ap-southeast-6).",
+      "source_name": "AWS",
+      "source_url": "https://aws.amazon.com/blogs/aws/now-open-aws-asia-pacific-new-zealand-region/",
+      "h1": "AWS New Zealand region (ap-southeast-6): location, launch date and investment",
+      "seo_title": "AWS New Zealand Region ap-southeast-6: Auckland Data Centres",
+      "summary": "AWS opened its Asia Pacific (New Zealand) Region, API name ap-southeast-6, on 1 September 2025 with three Availability Zones. Amazon plans to invest more than NZ$7.5 billion in its New Zealand data centres.",
+      "sources": [
+        {
+          "name": "AWS News Blog: Now open – AWS Asia Pacific (New Zealand) Region (1 Sep 2025)",
+          "url": "https://aws.amazon.com/blogs/aws/now-open-aws-asia-pacific-new-zealand-region/"
+        },
+        {
+          "name": "Amazon press release: Amazon launches infrastructure Region in New Zealand (1 Sep 2025)",
+          "url": "https://press.aboutamazon.com/2025/9/amazon-launches-infrastructure-region-in-new-zealand"
+        },
+        {
+          "name": "DCD: AWS launches cloud region in New Zealand (1 Sep 2025)",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-cloud-region-in-new-zealand/"
+        }
+      ],
+      "owner": "Amazon Web Services. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Availability Zones",
+          "value": "3 at launch [1]"
+        },
+        {
+          "stage": "Power capacity",
+          "value": "Not publicly disclosed"
+        }
+      ],
+      "consent": "The Overseas Investment Office approved the investment in April 2022, and at the time it said the region would be based in Auckland. [3]",
+      "contractor": null,
+      "power": null,
+      "timeline": [
+        {
+          "date": "2022-04",
+          "text": "Overseas Investment Office approval. [3]"
+        },
+        {
+          "date": "2023",
+          "text": "AWS Local Zone and Direct Connect location launched in Auckland. [1]"
+        },
+        {
+          "date": "2025-09-01",
+          "text": "Region opens with three Availability Zones. [1][2]"
+        }
+      ],
+      "related_faqs": [
+        "aws-new-zealand-region",
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2023-04",
+      "capacity_note": "",
+      "id": "dci-akl01",
+      "name": "AKL01",
+      "operator": "DCI Data Centers",
+      "operator_group": "DCI Data Centers",
+      "location": "Auckland",
+      "region": "auckland",
+      "type": "Cloud colocation",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed separately",
+      "status_note": "Completed April 2023. DCI said AKL01 and AKL02 together would offer 50 MW+.",
+      "source_name": "DCI Data Centers",
+      "source_url": "https://dcidatacenters.com/news/akl01-completed/",
+      "h1": "DCI AKL01 data centre, Auckland: completion and capacity",
+      "seo_title": "DCI AKL01 Auckland Data Centre: Completed 2023",
+      "summary": "AKL01 was DCI Data Centers' first New Zealand data centre, completed in April 2023. DCI said AKL01 and its second Auckland site, AKL02 in Albany, would together provide more than 50 MW.",
+      "sources": [
+        {
+          "name": "DCI Data Centers: AKL01 completed (Apr 2023)",
+          "url": "https://dcidatacenters.com/news/akl01-completed/"
+        }
+      ],
+      "owner": "DCI Data Centers, a portfolio company of Brookfield. [1]",
+      "capacity_stages": [
+        {
+          "stage": "AKL01 and AKL02 combined",
+          "value": "50 MW+ [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "DCI says it intends to run its New Zealand facilities on 100% renewable electricity. [1]",
+      "timeline": [
+        {
+          "date": "2023-04",
+          "text": "AKL01 completion announced. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "",
+      "id": "datacom-orbit-albany",
+      "name": "Orbit data centre",
+      "operator": "Datacom",
+      "operator_group": "Datacom",
+      "location": "Albany, Auckland",
+      "region": "auckland",
+      "type": "Colocation",
+      "capacity_mw": 10,
+      "capacity_label": "10 MW",
+      "status_note": "Operating colocation data centre on Auckland's North Shore.",
+      "source_name": "Datacom",
+      "source_url": "https://datacom.com/nz/en/products/data-centres/locations/orbit-auckland",
+      "h1": "Datacom Orbit data centre, Albany (Auckland): capacity and features",
+      "seo_title": "Datacom Orbit Data Centre Albany: 10 MW",
+      "summary": "Orbit is Datacom's data centre in Albany on Auckland's North Shore, outside the Auckland volcanic field. Datacom lists it at 10 MW and says it uses an air-side economiser cooling system.",
+      "sources": [
+        {
+          "name": "Datacom: Orbit – Auckland data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/orbit-auckland"
+        }
+      ],
+      "owner": "Datacom, which owns and operates its New Zealand data centres. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Capacity",
+          "value": "10 MW [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Datacom chose Mercury in 2022 to supply its New Zealand sites with certified renewable electricity. The site has N+1 main board, transformer and generator. [1]",
+      "timeline": [],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2026-04-01",
+      "capacity_note": "",
+      "id": "datacom-highbrook-east-tamaki",
+      "name": "Highbrook data centre (former T4 site)",
+      "operator": "Datacom",
+      "operator_group": "Datacom",
+      "location": "East Tāmaki, Auckland",
+      "region": "auckland",
+      "type": "Colocation (acquired)",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed",
+      "status_note": "Acquired from T4 Group on 31 March 2026; Datacom plans upgrades for high-density and liquid-cooled workloads.",
+      "source_name": "Reseller News",
+      "source_url": "https://www.reseller.co.nz/article/4152752/datacom-acquires-t4-groups-auckland-data-centre.html",
+      "h1": "Datacom Highbrook (East Tāmaki) data centre: former T4 facility",
+      "seo_title": "Datacom Highbrook East Tamaki Data Centre (ex-T4)",
+      "summary": "Datacom bought a 5,200 m² data centre in East Tāmaki, Auckland, from T4 Group, with customers moving over at midnight on 31 March 2026. This gave Datacom a second Auckland site and five owned data centres in New Zealand.",
+      "sources": [
+        {
+          "name": "Reseller News: Datacom acquires T4 Group's Auckland data centre (1 Apr 2026)",
+          "url": "https://www.reseller.co.nz/article/4152752/datacom-acquires-t4-groups-auckland-data-centre.html"
+        }
+      ],
+      "owner": "Datacom. T4 had bought the facility from Kyndryl in 2024. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Building",
+          "value": "5,200 m², with 1,500 m² of net usable raised floor [1]"
+        },
+        {
+          "stage": "Power capacity",
+          "value": "Not publicly disclosed"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Not publicly disclosed. Datacom plans investment to support AI-ready, high-density and liquid-cooled workloads. [1]",
+      "timeline": [
+        {
+          "date": "2024",
+          "text": "T4 Group buys the facility from Kyndryl. [1]"
+        },
+        {
+          "date": "2026-03-31",
+          "text": "Datacom takes over the site and its customer agreements. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "",
+      "id": "datacom-kapua-hamilton",
+      "name": "Kapua data centre",
+      "operator": "Datacom",
+      "operator_group": "Datacom",
+      "location": "Hamilton, Waikato",
+      "region": "waikato",
+      "type": "Colocation",
+      "capacity_mw": 14,
+      "capacity_label": "14 MW",
+      "status_note": "Operating; Datacom's most expandable New Zealand site.",
+      "source_name": "Datacom",
+      "source_url": "https://datacom.com/nz/en/products/data-centres/locations/kapua-hamilton",
+      "h1": "Datacom Kapua data centre, Hamilton: 14 MW capacity",
+      "seo_title": "Datacom Kapua Hamilton Data Centre: 14 MW",
+      "summary": "Kapua is Datacom's data centre on the northern fringe of Hamilton. Datacom calls it its most expandable site, with room for more than 1,500 racks and 14 MW of usable power.",
+      "sources": [
+        {
+          "name": "Datacom: Kapua – Hamilton data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/kapua-hamilton"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ],
+      "owner": "Datacom. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Capacity",
+          "value": "14 MW of usable power, 1,500+ racks [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Renewable electricity supplied by Mercury since 2022. The site has N+1 main board, transformer and generator. [1]",
+      "timeline": [],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand",
+        "new-zealand-data-centre-capacity-mw"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "",
+      "id": "datacom-abel-wellington",
+      "name": "Abel data centre",
+      "operator": "Datacom",
+      "operator_group": "Datacom",
+      "location": "Central Wellington",
+      "region": "wellington",
+      "type": "Colocation",
+      "capacity_mw": 2,
+      "capacity_label": "2 MW",
+      "status_note": "Operating; refreshed with a NZ$14 million upgrade.",
+      "source_name": "Datacom",
+      "source_url": "https://datacom.com/nz/en/products/data-centres/locations/abel-wellington",
+      "h1": "Datacom Abel data centre, Wellington: capacity and upgrade",
+      "seo_title": "Datacom Abel Wellington Data Centre: 2 MW",
+      "summary": "Abel is Datacom's data centre in central Wellington. It has served customers for more than 20 years and was refreshed with a NZ$14 million upgrade. Datacom lists it at 2 MW.",
+      "sources": [
+        {
+          "name": "Datacom: Abel – Wellington data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/abel-wellington"
+        }
+      ],
+      "owner": "Datacom. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Capacity",
+          "value": "2 MW [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Renewable electricity supplied by Mercury since 2022. [1]",
+      "timeline": [],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "",
+      "id": "datacom-gloucester-christchurch",
+      "name": "Gloucester data centre",
+      "operator": "Datacom",
+      "operator_group": "Datacom",
+      "location": "Central Christchurch",
+      "region": "canterbury",
+      "type": "Colocation",
+      "capacity_mw": 1,
+      "capacity_label": "1 MW",
+      "status_note": "Operating; upgraded with a NZ$10 million investment.",
+      "source_name": "Datacom",
+      "source_url": "https://datacom.com/nz/en/products/data-centres/locations/gloucester-christchurch",
+      "h1": "Datacom Gloucester data centre, Christchurch: capacity and upgrade",
+      "seo_title": "Datacom Gloucester Christchurch Data Centre",
+      "summary": "Gloucester is Datacom's data centre in central Christchurch. It has served customers for more than 10 years and was recently upgraded and expanded with a NZ$10 million investment. Datacom's page shows 1 MW of capacity.",
+      "sources": [
+        {
+          "name": "Datacom: Gloucester – Christchurch data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/gloucester-christchurch"
+        }
+      ],
+      "owner": "Datacom. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Capacity",
+          "value": "1 MW [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Renewable electricity supplied by Mercury since 2022. [1]",
+      "timeline": [],
+      "related_faqs": [
+        "data-centres-south-island"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2026-10-20",
+      "capacity_note": "",
+      "id": "data-vault-grafton",
+      "name": "Grafton data centre",
+      "operator": "Data Vault",
+      "operator_group": "Data Vault",
+      "location": "Grafton, Auckland",
+      "region": "auckland",
+      "type": "Carrier-neutral colocation",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed",
+      "status_note": "Operating. Data Hall 3 fully contracted, anchor customer secured for Data Hall 4, Data Hall 5 planned; about 1 MW more planned.",
+      "source_name": "Reseller News",
+      "source_url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html",
+      "h1": "Data Vault Grafton data centre, Auckland: data halls and expansion",
+      "seo_title": "Data Vault Grafton Auckland Data Centre: Expansion",
+      "summary": "Grafton is Data Vault's main Auckland data centre. Data Hall 3 is fully contracted, a major international anchor customer has signed for Data Hall 4, and Data Hall 5 is being prepared. A further 1 MW of capacity is planned.",
+      "sources": [
+        {
+          "name": "Reseller News: Data Vault to build North Shore data centre (20 Oct 2026)",
+          "url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+        }
+      ],
+      "owner": "Data Vault, New Zealand-owned. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Planned addition",
+          "value": "About 1 MW [1]"
+        },
+        {
+          "stage": "Current capacity",
+          "value": "Not publicly disclosed"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Rooftop solar is installed on site. [1]",
+      "timeline": [
+        {
+          "date": "2026-10-20",
+          "text": "Data Hall 3 fully contracted, anchor customer for Data Hall 4, and Data Hall 5 planned for the following year. [1]"
+        }
+      ],
+      "related_faqs": [
+        "data-centre-construction-auckland"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2026-10-20",
+      "capacity_note": "",
+      "id": "data-vault-te-rapa-hamilton",
+      "name": "Te Rapa data centre",
+      "operator": "Data Vault",
+      "operator_group": "Data Vault",
+      "location": "Te Rapa, Hamilton",
+      "region": "waikato",
+      "type": "Colocation",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed",
+      "status_note": "Operating; about 1 MW of additional capacity planned.",
+      "source_name": "Reseller News",
+      "source_url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html",
+      "h1": "Data Vault Te Rapa data centre, Hamilton: expansion plan",
+      "seo_title": "Data Vault Te Rapa Hamilton Data Centre",
+      "summary": "Data Vault runs a data centre at Te Rapa in Hamilton. It plans to add about 1 MW of capacity there as part of a wider expansion programme of about 6 MW.",
+      "sources": [
+        {
+          "name": "Reseller News: Data Vault to build North Shore data centre (20 Oct 2026)",
+          "url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+        }
+      ],
+      "owner": "Data Vault. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Planned addition",
+          "value": "About 1 MW [1]"
+        },
+        {
+          "stage": "Current capacity",
+          "value": "Not publicly disclosed"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": "Rooftop solar is installed on site. [1]",
+      "timeline": [],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2026-10-20",
+      "capacity_note": "",
+      "id": "data-vault-wellington",
+      "name": "Wellington data centre (former Vital site)",
+      "operator": "Data Vault",
+      "operator_group": "Data Vault",
+      "location": "Wellington",
+      "region": "wellington",
+      "type": "Colocation",
+      "capacity_mw": null,
+      "capacity_label": "Not disclosed",
+      "status_note": "Taken over from Vital about a year before October 2026; about 300 kW of extra capacity planned.",
+      "source_name": "Reseller News",
+      "source_url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html",
+      "h1": "Data Vault Wellington data centre: former Vital facility",
+      "seo_title": "Data Vault Wellington Data Centre (ex-Vital)",
+      "summary": "Data Vault took over a Wellington data centre from Vital about a year before its October 2026 expansion announcement. It plans to add about 300 kW of capacity there.",
+      "sources": [
+        {
+          "name": "Reseller News: Data Vault to build North Shore data centre (20 Oct 2026)",
+          "url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+        }
+      ],
+      "owner": "Data Vault. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Planned addition",
+          "value": "About 300 kW [1]"
+        },
+        {
+          "stage": "Current capacity",
+          "value": "Not publicly disclosed"
+        }
+      ],
+      "consent": null,
+      "contractor": null,
+      "power": null,
+      "timeline": [],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-08"
+    }
+  ],
+  "operators": [
+    {
+      "slug": "datagrid",
+      "name": "Datagrid",
+      "group": "Datagrid",
+      "website": "https://www.datagrid.nz/",
+      "about": "Datagrid New Zealand is developing a large AI data centre campus at Makarewa in Southland, as well as the Tasman Ring Network subsea cable to Australia. Mercury and Meridian Energy are both shareholders. [1]",
+      "sources": [
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft",
+      "group": "Microsoft",
+      "website": "https://news.microsoft.com/en-nz/",
+      "about": "Microsoft opened its New Zealand North cloud region in December 2024 and began building a second Westgate data centre in September 2026. [1][2]",
+      "sources": [
+        {
+          "name": "Microsoft NZ News Centre: New Zealand's first hyperscale cloud is open (12 Dec 2024)",
+          "url": "https://news.microsoft.com/en-nz/2024/12/12/new-zealands-first-hyperscale-cloud-is-open-for-business/"
+        },
+        {
+          "name": "Microsoft: Westgate datacentre project overview",
+          "url": "https://local.microsoft.com/blog/westgate-datacentre-project-overview/"
+        }
+      ]
+    },
+    {
+      "slug": "amazon-web-services",
+      "name": "Amazon Web Services (AWS)",
+      "group": "Amazon Web Services",
+      "website": "https://aws.amazon.com/local/new-zealand/",
+      "about": "AWS opened its Asia Pacific (New Zealand) Region, ap-southeast-6, in Auckland on 1 September 2025 and plans to invest more than NZ$7.5 billion. [1]",
+      "sources": [
+        {
+          "name": "AWS News Blog: Now open – AWS Asia Pacific (New Zealand) Region (1 Sep 2025)",
+          "url": "https://aws.amazon.com/blogs/aws/now-open-aws-asia-pacific-new-zealand-region/"
+        }
+      ]
+    },
+    {
+      "slug": "cdc-data-centres",
+      "name": "CDC Data Centres",
+      "group": "CDC Data Centres",
+      "website": "https://cdc.com/locations/new-zealand/",
+      "about": "CDC runs three Auckland campuses: Silverdale Campus One, Hobsonville Campus One and Hobsonville Campus Two. It quotes more than 220 MW of capacity for its Auckland region. The operating figures it gives for the three campuses add up to 98 MW, and CDC does not say how the 220 MW+ headline is made up. [1] Infratil owns about half of CDC. [2] With Contact Energy, CDC is also proposing a 250 MW data centre at Stratford. [3]",
+      "sources": [
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        },
+        {
+          "name": "Stratford District Council: Resource consents (data centre application)",
+          "url": "https://www.stratford.govt.nz/our-services/resource-consents"
+        }
+      ]
+    },
+    {
+      "slug": "datacom",
+      "name": "Datacom",
+      "group": "Datacom",
+      "website": "https://datacom.com/nz/en/products/data-centres",
+      "about": "Datacom owns and operates five data centres in New Zealand: Orbit (Albany), Highbrook (East Tāmaki), Kapua (Hamilton), Abel (Wellington) and Gloucester (Christchurch). It says it has committed more than $200 million to its New Zealand data centre capability. [1][2]",
+      "sources": [
+        {
+          "name": "Reseller News: Datacom acquires T4 Group's Auckland data centre (1 Apr 2026)",
+          "url": "https://www.reseller.co.nz/article/4152752/datacom-acquires-t4-groups-auckland-data-centre.html"
+        },
+        {
+          "name": "Datacom: Orbit – Auckland data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/orbit-auckland"
+        }
+      ]
+    },
+    {
+      "slug": "tenpeaks-data-centres",
+      "name": "TenPeaks Data Centres",
+      "group": "TenPeaks Data Centres",
+      "website": "https://tenpeaks.co.nz/data-centres",
+      "about": "TenPeaks is the former Spark data centre business. Its sale to Pacific Equity Partners was completed in February 2026, when Spark said the business ran more than 23 MW across 11 facilities with a 130 MW+ development pipeline. [1] It has three Auckland campuses: South (Takanini), Central (Aotea) and North (Dairy Flat). [2]",
+      "sources": [
+        {
+          "name": "DCD: Spark completes sale of data centre business, renamed TenPeaks (26 Feb 2026)",
+          "url": "https://www.datacenterdynamics.com/en/news/spark-nz-completes-sale-of-data-center-business-unit-renamed-to-tenpeaks/"
+        },
+        {
+          "name": "TenPeaks: Data Centres",
+          "url": "https://tenpeaks.co.nz/data-centres"
+        }
+      ]
+    },
+    {
+      "slug": "dci-data-centers",
+      "name": "DCI Data Centers",
+      "group": "DCI Data Centers",
+      "website": "https://dcidatacenters.com/",
+      "about": "DCI Data Centers is a portfolio company of Brookfield. In New Zealand it has two Auckland sites, AKL01 and AKL02 (Albany). [1]",
+      "sources": [
+        {
+          "name": "DCI Data Centers: AKL01 completed (Apr 2023)",
+          "url": "https://dcidatacenters.com/news/akl01-completed/"
+        }
+      ]
+    },
+    {
+      "slug": "data-vault",
+      "name": "Data Vault",
+      "group": "Data Vault",
+      "website": null,
+      "about": "Data Vault is a New Zealand-owned, carrier-neutral colocation operator with sites in Grafton (Auckland), Te Rapa (Hamilton) and Wellington. It is building a 3 MW site on the North Shore as part of an expansion of about 6 MW. [1]",
+      "sources": [
+        {
+          "name": "Reseller News: Data Vault to build North Shore data centre (20 Oct 2026)",
+          "url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+        }
+      ]
+    },
+    {
+      "slug": "goodman-nz",
+      "name": "Goodman NZ",
+      "group": "Goodman NZ",
+      "website": null,
+      "about": "Goodman NZ is an NZX-listed industrial property group. It is preparing a consented, power-enabled data centre site in its Penrose Industrial Estate. [1]",
+      "sources": [
+        {
+          "name": "Goodman NZ: Annual Meeting address, NZX release (27 Jul 2026, PDF)",
+          "url": "https://media.businessdesk.co.nz/file/x2Qq2otv.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "rp-financial",
+      "name": "RP Financial",
+      "group": "RP Financial",
+      "website": null,
+      "about": "RP Financial is a Singapore fund manager. It is behind a fast-track proposal at 100 Halsey Street in Wynyard Quarter that includes an optional 15 MW data centre. [1][2]",
+      "sources": [
+        {
+          "name": "BusinessDesk: Wynyard Quarter developer submits fast-track application (4 Nov 2026)",
+          "url": "https://www.businessdesk.co.nz/infrastructure/wynyard-quarter-developer-submits-fast-track-application-for-office-data-centre-development/ZF4KS2MINNHWBDCJQJ5THYNINA/"
+        },
+        {
+          "name": "Fast-track application, Appendix 39: Corporate Statement (PDF)",
+          "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0027/39807/Appendix-39-Corporate-Statement.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "nextdc",
+      "name": "NEXTDC",
+      "group": "NEXTDC",
+      "website": "https://www.nextdc.com/",
+      "about": "NEXTDC is an ASX-listed Australian data centre operator. Its first New Zealand project, AK1 in central Auckland, is on hold after the consent application was withdrawn in October 2026. [1]",
+      "sources": [
+        {
+          "name": "BusinessDesk: NextDC pulls consent application for Auckland data centre (20 Oct 2026)",
+          "url": "https://www.businessdesk.co.nz/technology/nextdc-pulls-consent-application-for-auckland-data-centre/XYXLS7Y6RBB4NPUMXPLVO5NT2Y/"
+        }
+      ]
+    },
+    {
+      "slug": "data-igloo",
+      "name": "Data Igloo",
+      "group": "Data Igloo",
+      "website": null,
+      "about": "Data Igloo is a New Zealand company that has bought the former Karioi pulp mill site in Ruapehu District for a planned data centre campus. [1]",
+      "sources": [
+        {
+          "name": "NZ Herald / Whanganui Chronicle: Data Igloo buys Karioi Mill site (30 Oct 2026)",
+          "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/data-igloo-buys-karioi-mill-site-for-data-centre-and-wood-pellet-factory/5QVRZL3KNFDSNOVZU3DSGNRXGE/"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "slug": "auckland",
+      "name": "Auckland",
+      "h1": "Data centres in Auckland: projects, operators and capacity",
+      "seo_title": "Auckland Data Centres: Projects, Operators and Capacity",
+      "intro": "Auckland has most of New Zealand's data centre capacity. BMI estimated 154.5 MW live in Auckland in Q3 2026, with 89 MW under construction and 312 MW planned. That excludes self-built cloud provider data centres. [1] The list below covers every Auckland project and facility in this dataset.",
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "waikato",
+      "name": "Hamilton and Waikato",
+      "h1": "Data centres in Hamilton and the Waikato",
+      "seo_title": "Hamilton Data Centres (Waikato): Sites and Capacity",
+      "intro": "Hamilton is New Zealand's second data centre hub by live capacity. BMI estimated 14.5 MW live in Q3 2026. [1] Datacom's Kapua site alone is listed at 14 MW. [2]",
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        },
+        {
+          "name": "Datacom: Kapua – Hamilton data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/kapua-hamilton"
+        }
+      ]
+    },
+    {
+      "slug": "wellington",
+      "name": "Wellington",
+      "h1": "Data centres in Wellington",
+      "seo_title": "Wellington Data Centres: Sites and Capacity",
+      "intro": "Wellington's data centres mostly serve government and enterprise customers. BMI estimated 2 MW of live colocation capacity in Q3 2026 and no projects under construction. [1]",
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "canterbury",
+      "name": "Christchurch and Canterbury",
+      "h1": "Data centres in Christchurch and Canterbury",
+      "seo_title": "Christchurch Data Centres (Canterbury): Sites",
+      "intro": "Christchurch is the South Island's main existing data centre location. BMI estimated about 1 MW of live colocation capacity there in Q3 2026. [1]",
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "southland",
+      "name": "Southland",
+      "h1": "Data centres in Southland and Invercargill",
+      "seo_title": "Southland Data Centres: Datagrid Makarewa and Invercargill",
+      "intro": "Southland is the site of New Zealand's largest consented data centre project, Datagrid's campus at Makarewa north of Invercargill. The Tasman Ring Network subsea cable is due to land at Ōreti Beach. [1][2]",
+      "sources": [
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        },
+        {
+          "name": "Southland District Council: Datagrid resource consent",
+          "url": "https://www.southlanddc.govt.nz/home-and-property/resource-consents/proposals-of-public-interest/"
+        }
+      ]
+    },
+    {
+      "slug": "taranaki",
+      "name": "Taranaki",
+      "h1": "Data centres in Taranaki: the Stratford proposal",
+      "seo_title": "Taranaki Data Centres: Stratford 250 MW Proposal",
+      "intro": "Taranaki's only large data centre proposal is the 250 MW Stratford project from CDC and Contact Energy, beside Contact's retired gas-fired power station. [1]",
+      "sources": [
+        {
+          "name": "RNZ: Call to halt Taranaki data centre plan (25 Nov 2026)",
+          "url": "https://www.rnz.co.nz/news/regions/2771548/call-to-halt-taranaki-data-centre-plan"
+        }
+      ]
+    },
+    {
+      "slug": "manawatu-whanganui",
+      "name": "Manawatū-Whanganui",
+      "h1": "Data centres in Manawatū-Whanganui (Ruapehu)",
+      "seo_title": "Manawatu-Whanganui Data Centres: Karioi (Ruapehu)",
+      "intro": "Data Igloo's planned campus at the former Karioi pulp mill is the region's data centre project in this dataset. [1]",
+      "sources": [
+        {
+          "name": "NZ Herald / Whanganui Chronicle: Data Igloo buys Karioi Mill site (30 Oct 2026)",
+          "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/data-igloo-buys-karioi-mill-site-for-data-centre-and-wood-pellet-factory/5QVRZL3KNFDSNOVZU3DSGNRXGE/"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "slug": "how-many-data-centres-in-new-zealand",
+      "question": "How many data centres are there in New Zealand?",
+      "seo_title": "How Many Data Centres Are in New Zealand? (2026 Counts Compared)",
+      "meta_description": "There is no official count of New Zealand data centres. BMI counted 62 in Q3 2026, and other trackers list between 18 and 67. Here is how the figures compare.",
+      "answer": "There is no official count. Published trackers list anywhere from 18 to 67 facilities, depending on what they include. BMI counted 62 data centres in Q3 2026. [1]",
+      "sections": [
+        {
+          "h2": "What different sources say",
+          "list": [
+            "BMI: 62 data centres in Q3 2026. [1]",
+            "Data Center Map: 67 listings across 10 New Zealand markets, 35 of them in Auckland. [2]",
+            "Coloprice: 51 facilities from 23 operators, 49 of them operational. [3]",
+            "DC Market Insights: 18 facilities from 7 operators that it says it has verified, as of 26 November 2026. [4]"
+          ]
+        },
+        {
+          "h2": "Why the numbers differ",
+          "paras": [
+            "The wider lists include small telecommunications exchanges, edge sites and server rooms in regional towns. The shorter lists only include colocation and hyperscale facilities whose details can be checked against an operator or regulator source. Microsoft and AWS do not publish how many buildings sit behind their New Zealand cloud regions, so every count is partly an estimate."
+          ]
+        },
+        {
+          "h2": "What this site tracks",
+          "paras": [
+            "This dataset currently lists {n_projects} new-build and expansion projects and {n_facilities} operating facilities, each with a linked source. See the {{dash:|dashboard}} or download the {{csv:|full CSV}}."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        },
+        {
+          "name": "Data Center Map: New Zealand",
+          "url": "https://www.datacentermap.com/new-zealand/"
+        },
+        {
+          "name": "Coloprice: New Zealand data centers",
+          "url": "https://coloprice.com/data-centers/new-zealand/"
+        },
+        {
+          "name": "DC Market Insights: Data centers in New Zealand",
+          "url": "https://www.dcmarketinsights.com/data/data-centers/new-zealand"
+        }
+      ],
+      "related": [
+        "cdc-hobsonville-campus-two",
+        "datacom-kapua-hamilton",
+        "datagrid-makarewa"
+      ]
+    },
+    {
+      "slug": "largest-data-centre-in-new-zealand",
+      "question": "What is the largest data centre in New Zealand?",
+      "seo_title": "Largest Data Centre in New Zealand (Operating and Planned)",
+      "meta_description": "The largest planned NZ data centre is Datagrid's Makarewa campus, at 240 to 360 MW depending on the measure. The largest operating campus with a published figure is CDC Hobsonville Campus Two, at 54 MW.",
+      "answer": "The largest proposed data centre is Datagrid's Makarewa campus in Southland, given as anywhere from 240 MW to 360 MW depending on the source and the measure. [1][2] The largest operating campus with a published figure is CDC's Hobsonville Campus Two in Auckland, at 54 MW. [3]",
+      "sections": [
+        {
+          "h2": "Largest proposed projects",
+          "list": [
+            "{{rec:datagrid-makarewa|Datagrid Makarewa}}: 300 MW design capacity in Datagrid's November 2026 release and 280 MW in its March 2026 consent release. Mercury's July 2026 release describes a 360 MW project. [1] The council's consent summary says up to 240 MW of IT capacity. [2]",
+            "{{rec:cdc-contact-stratford|Stratford (CDC and Contact Energy)}}: 250 MW proposed, consent lodged in November 2026. [4]",
+            "{{rec:tenpeaks-south-takanini|TenPeaks South, Takanini}}: total potential given as ~67 MW and more than 75 MW on the same TenPeaks page. [5]",
+            "{{rec:cdc-silverdale-expansion|CDC Silverdale Campus One}}: expected to grow to 60 MW+. [3]"
+          ]
+        },
+        {
+          "h2": "Largest operating campuses (published figures)",
+          "list": [
+            "{{rec:cdc-hobsonville-campus-two|CDC Hobsonville Campus Two}}: 54 MW. [3]",
+            "{{rec:cdc-hobsonville-campus-one|CDC Hobsonville Campus One}} and {{rec:cdc-silverdale-expansion|CDC Silverdale Campus One}}: 22 MW each. [3]",
+            "{{rec:datacom-kapua-hamilton|Datacom Kapua, Hamilton}}: 14 MW. [6]",
+            "{{rec:tenpeaks-south-takanini|TenPeaks South, Takanini}}: 12.3 MW. [5]",
+            "{{rec:datacom-orbit-albany|Datacom Orbit, Albany}}: 10 MW. [7]"
+          ]
+        },
+        {
+          "h2": "Why the Datagrid figures differ",
+          "paras": [
+            "IT capacity is the power available to servers. Total facility power adds cooling and other losses, and a grid substation rating such as 360 MVA is larger again. Datagrid's releases and the council summary appear to use different measures, and Datagrid has not published a reconciliation, so compare like with like."
+          ]
+        },
+        {
+          "h2": "What about Microsoft and AWS?",
+          "paras": [
+            "Neither publishes the power capacity of its New Zealand data centres. The NZ Herald reports Microsoft's first Westgate building at 11,600 m² of floor area. [8]"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        },
+        {
+          "name": "Southland District Council: Datagrid resource consent",
+          "url": "https://www.southlanddc.govt.nz/home-and-property/resource-consents/proposals-of-public-interest/"
+        },
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "The Post / Taranaki Daily News: Consent lodged for Stratford data centre (23 Nov 2026)",
+          "url": "https://www.thepost.co.nz/nz-news/361121336/consent-lodged-multibillion-dollar-stratford-data-centre"
+        },
+        {
+          "name": "TenPeaks: South Data Centre Campus",
+          "url": "https://tenpeaks.co.nz/data-centres/south"
+        },
+        {
+          "name": "Datacom: Kapua – Hamilton data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/kapua-hamilton"
+        },
+        {
+          "name": "Datacom: Orbit – Auckland data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/orbit-auckland"
+        },
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        }
+      ],
+      "related": [
+        "datagrid-makarewa",
+        "cdc-hobsonville-campus-two",
+        "cdc-contact-stratford"
+      ]
+    },
+    {
+      "slug": "microsoft-data-centre-new-zealand-location",
+      "question": "Where is Microsoft's data centre in New Zealand?",
+      "seo_title": "Where Is Microsoft's Data Centre in New Zealand? (Westgate)",
+      "meta_description": "Microsoft's New Zealand North data centre is at Westgate in north-west Auckland, on Kakano Road, according to public records. A second Westgate building is under construction.",
+      "answer": "Microsoft's New Zealand data centre is on Kakano Road at Westgate, in north-west Auckland. Microsoft does not confirm the location, but consent and property records reported by the NZ Herald and The Post place it there. [1][2] A second Westgate data centre has been under construction since September 2026. [3]",
+      "sections": [
+        {
+          "h2": "The first data centre (New Zealand North region)",
+          "paras": [
+            "Microsoft opened its New Zealand cloud region on 12 December 2024. [4] RNZ reported it as a full three-zone region. [5] It is matched with renewable electricity from Contact Energy's 51.4 MW Te Huka 3 geothermal station and is air-cooled. [4] The Post reported that Hawkins was lead contractor. [2] See {{rec:microsoft-new-zealand-north-westgate|the facility page}}."
+          ]
+        },
+        {
+          "h2": "The second Westgate data centre",
+          "paras": [
+            "Building started in September 2026 at 7 Kakano Road, in front of the first building. Icon Construction is the builder, it has about 10,879.8 m² of floor area over two storeys, and completion is due in 2028. [1][3] See {{rec:microsoft-westgate-second|the project page}}."
+          ]
+        },
+        {
+          "h2": "Why Microsoft does not confirm it",
+          "paras": [
+            "Microsoft cites a global security policy for not acknowledging data centre locations. The NZ Herald notes that the address appears on consents, property records and developer marketing material. [1]"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        },
+        {
+          "name": "The Post: Microsoft launches first NZ renewable energy data centre (11 Dec 2024)",
+          "url": "https://www.thepost.co.nz/business/360520906/microsoft-launches-first-nz-renewable-energy-data-centre"
+        },
+        {
+          "name": "Microsoft: Westgate datacentre project overview",
+          "url": "https://local.microsoft.com/blog/westgate-datacentre-project-overview/"
+        },
+        {
+          "name": "Microsoft NZ News Centre: New Zealand's first hyperscale cloud is open (12 Dec 2024)",
+          "url": "https://news.microsoft.com/en-nz/2024/12/12/new-zealands-first-hyperscale-cloud-is-open-for-business/"
+        },
+        {
+          "name": "RNZ: Microsoft opens first hyperscale data centre in New Zealand (12 Dec 2024)",
+          "url": "https://www.rnz.co.nz/news/science-and-technology/536389/microsoft-opens-first-hyperscale-data-centre-in-new-zealand"
+        }
+      ],
+      "related": [
+        "microsoft-new-zealand-north-westgate",
+        "microsoft-westgate-second"
+      ]
+    },
+    {
+      "slug": "aws-new-zealand-region",
+      "question": "Does AWS have a region in New Zealand?",
+      "seo_title": "AWS New Zealand Region (ap-southeast-6): Launch Date and Facts",
+      "meta_description": "Yes. The AWS Asia Pacific (New Zealand) Region, ap-southeast-6, opened on 1 September 2025 with three Availability Zones, backed by a planned NZ$7.5 billion investment.",
+      "answer": "Yes. The AWS Asia Pacific (New Zealand) Region, API name ap-southeast-6, opened on 1 September 2025 with three Availability Zones. When the Overseas Investment Office approved the investment in 2022, it said the region would be based in Auckland. [1][3]",
+      "sections": [
+        {
+          "h2": "Key facts",
+          "list": [
+            "Region name: Asia Pacific (New Zealand); API name ap-southeast-6. [1]",
+            "Launched: 1 September 2025, with three Availability Zones. [1][2]",
+            "Investment: Amazon plans to invest more than NZ$7.5 billion, which it expects to add about NZ$10.8 billion to GDP. [2]",
+            "Earlier infrastructure: CloudFront edge locations in Auckland (2020), plus an AWS Local Zone and a Direct Connect location in Auckland (2023). [1]",
+            "Approval: the Overseas Investment Office approved the project in April 2022. [3]"
+          ]
+        },
+        {
+          "h2": "Where are the AWS data centres?",
+          "paras": [
+            "AWS does not publish the addresses or power capacity of its Availability Zones. When AWS announced the region in 2021, it was aiming to launch in 2024. DCD reports that construction delays held it back. [3] See {{rec:aws-asia-pacific-new-zealand-region|the AWS region page}}."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "AWS News Blog: Now open – AWS Asia Pacific (New Zealand) Region (1 Sep 2025)",
+          "url": "https://aws.amazon.com/blogs/aws/now-open-aws-asia-pacific-new-zealand-region/"
+        },
+        {
+          "name": "Amazon press release: Amazon launches infrastructure Region in New Zealand (1 Sep 2025)",
+          "url": "https://press.aboutamazon.com/2025/9/amazon-launches-infrastructure-region-in-new-zealand"
+        },
+        {
+          "name": "DCD: AWS launches cloud region in New Zealand (1 Sep 2025)",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-cloud-region-in-new-zealand/"
+        }
+      ],
+      "related": [
+        "aws-asia-pacific-new-zealand-region",
+        "microsoft-new-zealand-north-westgate"
+      ]
+    },
+    {
+      "slug": "data-centre-construction-auckland",
+      "question": "Which data centres are under construction in Auckland?",
+      "seo_title": "Data Centre Construction in Auckland (2026): Projects and Builders",
+      "meta_description": "Data centre construction in Auckland in 2026: Microsoft's second Westgate building by Icon Construction, plus consented and fast-track projects, with the builders named in public sources.",
+      "answer": "As of December 2026, the only Auckland data centre under construction with a publicly named builder is Microsoft's second Westgate building. Icon Construction is building it for completion in 2028. [1] Several other Auckland projects are consented or going through consent but have not started construction.",
+      "sections": [
+        {
+          "h2": "Under construction",
+          "list": [
+            "{{rec:microsoft-westgate-second|Microsoft Westgate 2}}: building started in September 2026, Icon Construction, due in 2028. [1]"
+          ]
+        },
+        {
+          "h2": "Consented or planned, construction not started",
+          "list": [
+            "{{rec:tenpeaks-south-takanini|TenPeaks South Pod 3, Takanini}}: 15 MW consented. [2]",
+            "{{rec:tenpeaks-north-dairy-flat|TenPeaks North, Dairy Flat}}: consented June 2024, staged up to 40 MW. [3]",
+            "{{rec:goodman-penrose|Goodman Penrose}}: consented site with a 32 MVA power works agreement. [4]",
+            "{{rec:cdc-silverdale-expansion|CDC Silverdale expansion}}: 22 MW today, expected to reach 60 MW+. [5]",
+            "{{rec:data-vault-north-shore|Data Vault North Shore}}: 3 MW fit-out of a secured building, starting 2027. [6]"
+          ]
+        },
+        {
+          "h2": "In consenting or paused",
+          "list": [
+            "{{rec:rp-financial-wynyard|100 Halsey Street, Wynyard Quarter}}: 15 MW option in a fast-track application. [7]",
+            "{{rec:tenpeaks-north-dairy-flat|Auckland Surf Park Stage 2}}: hyperscale AI data centre before a fast-track panel. [3]",
+            "{{rec:nextdc-ak1|NEXTDC AK1}}: consent application withdrawn in October 2026, project on hold. [8]"
+          ]
+        },
+        {
+          "h2": "Builders and project managers named in public sources",
+          "list": [
+            "Icon Construction: Microsoft Westgate 2. [1]",
+            "Hawkins: lead contractor for Microsoft's first Westgate data centre. [9]",
+            "NZ Strong: main contractor for two Auckland hyperscale campuses completed in 2022, with award entries for Data Centre Hobsonville and Data Centre Silverdale. [10]",
+            "RDT Pacific: project manager and engineer to the contract for DCI AKL02. [11]",
+            "Applicant's team for 100 Halsey Street: Neoscape, Peddle Thorp, Holmes, NDY, Black & White Engineering and LT McGuinness (construction planning). [7]"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        },
+        {
+          "name": "TenPeaks: South Data Centre Campus",
+          "url": "https://tenpeaks.co.nz/data-centres/south"
+        },
+        {
+          "name": "Shorelines Magazine: Surfers & Servers (27 Nov 2026)",
+          "url": "https://shorelines.co.nz/2026/11/27/surfers-servers-the-data-centre-warming-the-wave-pool/"
+        },
+        {
+          "name": "Goodman NZ: Annual Meeting address, NZX release (27 Jul 2026, PDF)",
+          "url": "https://media.businessdesk.co.nz/file/x2Qq2otv.pdf"
+        },
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "Reseller News: Data Vault to build North Shore data centre (20 Oct 2026)",
+          "url": "https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html"
+        },
+        {
+          "name": "Fast-track application, Appendix 39: Corporate Statement (PDF)",
+          "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0027/39807/Appendix-39-Corporate-Statement.pdf"
+        },
+        {
+          "name": "BusinessDesk: NextDC pulls consent application for Auckland data centre (20 Oct 2026)",
+          "url": "https://www.businessdesk.co.nz/technology/nextdc-pulls-consent-application-for-auckland-data-centre/XYXLS7Y6RBB4NPUMXPLVO5NT2Y/"
+        },
+        {
+          "name": "The Post: Microsoft launches first NZ renewable energy data centre (11 Dec 2024)",
+          "url": "https://www.thepost.co.nz/business/360520906/microsoft-launches-first-nz-renewable-energy-data-centre"
+        },
+        {
+          "name": "NZ Strong: Data Centres – Auckland",
+          "url": "https://www.nzstrong.co.nz/project/data-centres-auckland/"
+        },
+        {
+          "name": "RDT Pacific: DCI Data Centers – AKL02",
+          "url": "https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/"
+        }
+      ],
+      "related": [
+        "microsoft-westgate-second",
+        "goodman-penrose",
+        "rp-financial-wynyard"
+      ]
+    },
+    {
+      "slug": "data-centre-power-grid-connection-nz",
+      "question": "How do data centres connect to the power grid in New Zealand?",
+      "seo_title": "Data Centre Power and Grid Connection in New Zealand",
+      "meta_description": "How NZ data centres get power: Transpower grid exit points, Vector feeders, lead times, and the power purchase deals behind projects like Datagrid, Microsoft and Stratford.",
+      "answer": "Large data centres either connect directly to Transpower's national grid through a dedicated grid exit point substation, or take supply from a local lines company such as Vector. Lead times are long: the 100 Halsey Street applicant says its connection will take about three years from commitment. [1][2]",
+      "sections": [
+        {
+          "h2": "Examples from current projects",
+          "list": [
+            "{{rec:datagrid-makarewa|Datagrid Makarewa}}: a new on-site substation on Transpower's 220 kV Manapōuri–Tiwai lines, with 360 MVA of equipment and commissioning targeted for late 2027. [3]",
+            "{{rec:dci-akl02|DCI AKL02}}: dedicated 33 kV supplies from a Transpower grid exit point. [4]",
+            "{{rec:rp-financial-wynyard|100 Halsey Street}}: two new dedicated 22 kV feeders from Vector's Hobson Street grid exit point. [2]",
+            "{{rec:goodman-penrose|Goodman Penrose}}: a 32 MVA connection works agreement, with power expected in the first half of 2028. [5]",
+            "{{rec:cdc-contact-stratford|Stratford}}: next to Contact's existing grid connection at its retired gas plant, where 500 MW of batteries are also consented. [6]",
+            "{{rec:microsoft-westgate-second|Microsoft Westgate 2}}: an independent power supply and backup, separate from the first building. [7]"
+          ]
+        },
+        {
+          "h2": "Power purchase deals",
+          "list": [
+            "Microsoft and Contact Energy: a 10-year agreement for the renewable attributes of the 51.4 MW Te Huka 3 geothermal station. [8]",
+            "Datagrid: 140 MW power purchase options with Mercury and with Meridian Energy. [9]",
+            "Datacom: renewable electricity from Mercury for its New Zealand sites since 2022. [10]"
+          ]
+        },
+        {
+          "h2": "Policy",
+          "paras": [
+            "In July 2026 the Prime Minister said large data centres would need to demonstrate 'additionality', meaning they should bring new generation rather than only draw on the existing grid. [11] BMI noted that New Zealand has no dedicated framework requiring operators to contribute to the grid infrastructure they rely on. [12]"
+          ]
+        },
+        {
+          "h2": "Tracking connection requests",
+          "paras": [
+            "Transpower publishes a Connection Enquiries Dashboard and project spreadsheets. As of 8 November 2026 it was delivering 19 capacity upgrade, industrial load, electrification and other projects. [1]"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Transpower: Future connection projects",
+          "url": "https://www.transpower.co.nz/connections/future-connection-projects"
+        },
+        {
+          "name": "Fast-track application, Appendix 39: Corporate Statement (PDF)",
+          "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0027/39807/Appendix-39-Corporate-Statement.pdf"
+        },
+        {
+          "name": "W.Media: Datagrid substation equipment deal (12 Aug 2026)",
+          "url": "https://w.media/datagrid-inks-equipment-supply-deal-for-360mva-substation-to-power-new-zealands-largest-ai-data-center/"
+        },
+        {
+          "name": "RDT Pacific: DCI Data Centers – AKL02",
+          "url": "https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/"
+        },
+        {
+          "name": "Goodman NZ: Annual Meeting address, NZX release (27 Jul 2026, PDF)",
+          "url": "https://media.businessdesk.co.nz/file/x2Qq2otv.pdf"
+        },
+        {
+          "name": "RNZ: Call to halt Taranaki data centre plan (25 Nov 2026)",
+          "url": "https://www.rnz.co.nz/news/regions/2771548/call-to-halt-taranaki-data-centre-plan"
+        },
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        },
+        {
+          "name": "Microsoft NZ News Centre: New Zealand's first hyperscale cloud is open (12 Dec 2024)",
+          "url": "https://news.microsoft.com/en-nz/2024/12/12/new-zealands-first-hyperscale-cloud-is-open-for-business/"
+        },
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        },
+        {
+          "name": "Datacom: Orbit – Auckland data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/orbit-auckland"
+        },
+        {
+          "name": "1News: Govt wants 'common-sense' rules around big data centres (27 Jul 2026)",
+          "url": "https://www.1news.co.nz/2026/07/27/govt-wants-common-sense-rules-around-big-data-centres-pm/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ],
+      "related": [
+        "datagrid-makarewa",
+        "goodman-penrose",
+        "rp-financial-wynyard"
+      ]
+    },
+    {
+      "slug": "datagrid-makarewa-status",
+      "question": "Is the Datagrid Makarewa data centre going ahead?",
+      "seo_title": "Datagrid Makarewa Status: Is the Southland Data Centre Going Ahead?",
+      "meta_description": "Datagrid's Makarewa data centre is consented and site works started in August 2026, but it is still subject to a final investment decision. Latest status, works and timeline.",
+      "answer": "Partly. The Makarewa campus is consented, and HEB Construction started horizontal site works on 18 August 2026. The full data centre build is still subject to a final investment decision. [1][2]",
+      "sections": [
+        {
+          "h2": "What has happened",
+          "list": [
+            "March 2026: consents granted by Southland District Council, Environment Southland and Invercargill City Council. [3]",
+            "July to September 2026: Stage 1 (road upgrades) and Stage 2 (site works) management plans approved under the consent conditions. [3][5]",
+            "August 2026: a substation equipment pre-purchase agreement with Transpower, targeting commissioning in late 2027. [4]",
+            "July and November 2026: Mercury and Meridian Energy each invest US$30 million. [1]"
+          ]
+        },
+        {
+          "h2": "What has not happened yet",
+          "list": [
+            "A final investment decision on the data centre itself. [1]",
+            "A public announcement of the main contractor for the data hall buildings.",
+            "Construction of the data halls."
+          ]
+        },
+        {
+          "h2": "Full project details",
+          "paras": [
+            "Capacity, consent conditions, power and the full timeline are on the {{rec:datagrid-makarewa|Datagrid Makarewa project page}}."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        },
+        {
+          "name": "Datagrid: Horizontal works begin at Makarewa (18 Aug 2026)",
+          "url": "https://www.datagrid.nz/pr1-rc/horizontal-works-begin-on-datagrids-ai-data-centre-campus-in-makarewa"
+        },
+        {
+          "name": "Southland District Council: Datagrid resource consent",
+          "url": "https://www.southlanddc.govt.nz/home-and-property/resource-consents/proposals-of-public-interest/"
+        },
+        {
+          "name": "W.Media: Datagrid substation equipment deal (12 Aug 2026)",
+          "url": "https://w.media/datagrid-inks-equipment-supply-deal-for-360mva-substation-to-power-new-zealands-largest-ai-data-center/"
+        },
+        {
+          "name": "Southland District Council: Stage 2 Construction Management Plan (approved 4 Sep 2026, PDF)",
+          "url": "https://www.southlanddc.govt.nz/assets/Planning-Resource-Consent/datagrid/05-Compliance/Stage-2/Construction-Management-Plan-Stage-2-Approved-04092026.PDF"
+        }
+      ],
+      "related": [
+        "datagrid-makarewa"
+      ]
+    },
+    {
+      "slug": "data-centre-resource-consent-nz",
+      "question": "What consents does a data centre need in New Zealand?",
+      "seo_title": "Data Centre Resource Consent in New Zealand: How It Works",
+      "meta_description": "How NZ data centres are consented: district land use consent, regional consents for generators, water and earthworks, notification decisions, and the Fast-track Approvals Act.",
+      "answer": "Most data centres need resource consent under the Resource Management Act. Land use consent comes from the district or city council, and the regional council often handles generator air discharges, water takes and earthworks. Some large projects use the Fast-track Approvals Act 2024 instead. [1][2]",
+      "sections": [
+        {
+          "h2": "Which councils are involved",
+          "paras": [
+            "Datagrid's Makarewa campus needed consents from three authorities. Southland District Council handled land use, the substation and hazardous substances. Environment Southland handled air discharges from 84 backup generators, the groundwater take, dewatering, wetlands and the coastal cable. Invercargill City Council handled telecommunications in a road corridor. [1]"
+          ]
+        },
+        {
+          "h2": "Public notification",
+          "paras": [
+            "Many data centre consents are decided without public notification. Datagrid's was not notified because written approvals were obtained from affected parties. [1] Microsoft's second Westgate building was consented without notification under the Auckland Unitary Plan rules. [3] For the Stratford proposal, an independent commissioner has been appointed and environmental groups have asked for public notification. [4][5]"
+          ]
+        },
+        {
+          "h2": "Fast-track approvals",
+          "paras": [
+            "The {{rec:rp-financial-wynyard|100 Halsey Street}} office and data centre project and the {{rec:tenpeaks-north-dairy-flat|Auckland Surf Park Stage 2}} hyperscale proposal are both going through the Fast-track Approvals Act 2024, which uses an expert panel. [2][6] The surf park's first stage was consented in 2024 under the earlier COVID-19 Recovery (Fast-track Consenting) Act 2020. [6]"
+          ]
+        },
+        {
+          "h2": "Withdrawals and policy",
+          "paras": [
+            "NEXTDC withdrew its Auckland consent application in October 2026. [7] The Government said in July 2026 that it was developing a compact of principles for hyperscale data centres. [8]"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Southland District Council: Datagrid resource consent",
+          "url": "https://www.southlanddc.govt.nz/home-and-property/resource-consents/proposals-of-public-interest/"
+        },
+        {
+          "name": "Fast-track: 100 Halsey Street",
+          "url": "https://www.fasttrack.govt.nz/projects/100-halsey-street"
+        },
+        {
+          "name": "NZ Herald: Microsoft building a second data centre at Westgate (24 Nov 2026)",
+          "url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/"
+        },
+        {
+          "name": "Stratford District Council: Resource consents (data centre application)",
+          "url": "https://www.stratford.govt.nz/our-services/resource-consents"
+        },
+        {
+          "name": "RNZ: Call to halt Taranaki data centre plan (25 Nov 2026)",
+          "url": "https://www.rnz.co.nz/news/regions/2771548/call-to-halt-taranaki-data-centre-plan"
+        },
+        {
+          "name": "Fast-track: Auckland Surf Park Community Stage 2",
+          "url": "https://www.fasttrack.govt.nz/projects/auckland-surf-park-community-stage-2"
+        },
+        {
+          "name": "BusinessDesk: NextDC pulls consent application for Auckland data centre (20 Oct 2026)",
+          "url": "https://www.businessdesk.co.nz/technology/nextdc-pulls-consent-application-for-auckland-data-centre/XYXLS7Y6RBB4NPUMXPLVO5NT2Y/"
+        },
+        {
+          "name": "1News: Govt wants 'common-sense' rules around big data centres (27 Jul 2026)",
+          "url": "https://www.1news.co.nz/2026/07/27/govt-wants-common-sense-rules-around-big-data-centres-pm/"
+        }
+      ],
+      "related": [
+        "datagrid-makarewa",
+        "cdc-contact-stratford",
+        "rp-financial-wynyard"
+      ]
+    },
+    {
+      "slug": "new-zealand-data-centre-capacity-mw",
+      "question": "How much data centre capacity does New Zealand have?",
+      "seo_title": "New Zealand Data Centre Capacity in MW (2026 Estimates)",
+      "meta_description": "BMI estimated 172 MW of live NZ data centre capacity in Q3 2026, with 89.1 MW under construction and 313.4 MW planned. How other estimates compare.",
+      "answer": "BMI estimated 172 MW of live data centre capacity in New Zealand in Q3 2026, with 89.1 MW under construction and 313.4 MW planned. [1] Other trackers give different totals because they cover different sites.",
+      "sections": [
+        {
+          "h2": "Estimates compared",
+          "list": [
+            "BMI (Q3 2026): 172 MW live, 89.1 MW under construction, 313.4 MW planned. Auckland is 154.5 MW of the live total. BMI excludes cloud providers' self-built data centres. [1]",
+            "Coloprice: 205 MW tracked across 51 facilities, and 150 MW of published IT power at its 49 operational sites. [2]",
+            "The 100 Halsey Street fast-track applicant quotes about 172 MW live, 90% of it in Auckland. [3]"
+          ]
+        },
+        {
+          "h2": "This dataset",
+          "paras": [
+            "The operating facilities listed here publish {fac_mw} MW between them. The projects tracked on the {{dash:|dashboard}} add up to {proj_mw} MW of announced capacity, which mixes IT load, design capacity and campus potential, so treat it as indicative."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        },
+        {
+          "name": "Coloprice: New Zealand data centers",
+          "url": "https://coloprice.com/data-centers/new-zealand/"
+        },
+        {
+          "name": "Fast-track application, Appendix 39: Corporate Statement (PDF)",
+          "url": "https://www.fasttrack.govt.nz/__data/assets/pdf_file/0027/39807/Appendix-39-Corporate-Statement.pdf"
+        }
+      ],
+      "related": [
+        "cdc-hobsonville-campus-two",
+        "datagrid-makarewa"
+      ]
+    },
+    {
+      "slug": "data-centre-rules-new-zealand",
+      "question": "Are there rules for data centres in New Zealand?",
+      "seo_title": "Data Centre Rules in New Zealand: Compact, Moratorium Calls and Consents",
+      "meta_description": "New Zealand has no data-centre-specific national rules yet. The Government is working on a compact for hyperscale data centres, and the Greens have called for a one-year pause.",
+      "answer": "There are no national rules aimed specifically at data centres yet. Data centres are consented under general planning law. In July 2026 the Prime Minister said the Government was developing a 'compact' of principles, including that large facilities bring additional generation. [1][2]",
+      "sections": [
+        {
+          "h2": "The proposed compact",
+          "paras": [
+            "Prime Minister Christopher Luxon asked Economic Growth Minister Nicola Willis and the Department of the Prime Minister and Cabinet to develop principles, with MBIE also involved. He said large data centres would need to demonstrate 'additionality' to the electricity system. [1]"
+          ]
+        },
+        {
+          "h2": "Calls for a pause",
+          "paras": [
+            "The Green Party proposed a one-year moratorium on consents for large AI data centres, which the Prime Minister called 'alarmist'. [1] In Taranaki, Energy Watch Taranaki and Climate Justice Taranaki want the Stratford proposal halted until national guidelines exist. [3]"
+          ]
+        },
+        {
+          "h2": "Grid costs",
+          "paras": [
+            "BMI notes there is no dedicated framework requiring operators to contribute proportionately to grid infrastructure, and that proposed rules could make large facilities underwrite part of their own supply. [2]"
+          ]
+        },
+        {
+          "h2": "Related",
+          "paras": [
+            "See {{q:data-centre-resource-consent-nz|how data centre consents work}} and {{q:data-centre-power-grid-connection-nz|how data centres connect to the grid}}."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "1News: Govt wants 'common-sense' rules around big data centres (27 Jul 2026)",
+          "url": "https://www.1news.co.nz/2026/07/27/govt-wants-common-sense-rules-around-big-data-centres-pm/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        },
+        {
+          "name": "RNZ: Call to halt Taranaki data centre plan (25 Nov 2026)",
+          "url": "https://www.rnz.co.nz/news/regions/2771548/call-to-halt-taranaki-data-centre-plan"
+        }
+      ],
+      "related": [
+        "cdc-contact-stratford",
+        "datagrid-makarewa"
+      ]
+    },
+    {
+      "slug": "data-centres-south-island",
+      "question": "Are there data centres in the South Island?",
+      "seo_title": "South Island Data Centres: Christchurch, Dunedin and Southland",
+      "meta_description": "South Island data centres today are small sites in Christchurch, Dunedin and Invercargill. Datagrid's Makarewa campus and the Tasman Ring Network cable would change that.",
+      "answer": "Yes, but existing South Island capacity is small. BMI estimated about 1 MW of live colocation capacity in Christchurch in Q3 2026. [1] The big change would be Datagrid's Makarewa campus in Southland and its Tasman Ring Network cable, the first international subsea cable to land in the South Island. [2]",
+      "sections": [
+        {
+          "h2": "Existing sites",
+          "list": [
+            "{{rec:datacom-gloucester-christchurch|Datacom Gloucester, Christchurch}}: 1 MW, upgraded with a NZ$10 million investment. [3]",
+            "Data Center Map lists 5 sites in Christchurch, 3 in Invercargill and 2 in Dunedin. [4]"
+          ]
+        },
+        {
+          "h2": "Projects",
+          "list": [
+            "{{rec:datagrid-makarewa|Datagrid Makarewa}}: consented and in early works, subject to a final investment decision. [2]",
+            "Tasman Ring Network: a subsea cable from Invercargill to Melbourne, landing at Ōreti Beach (consented). [2][5]"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        },
+        {
+          "name": "Datagrid press releases",
+          "url": "https://www.datagrid.nz/pr1-rc"
+        },
+        {
+          "name": "Datacom: Gloucester – Christchurch data centre",
+          "url": "https://datacom.com/nz/en/products/data-centres/locations/gloucester-christchurch"
+        },
+        {
+          "name": "Data Center Map: New Zealand",
+          "url": "https://www.datacentermap.com/new-zealand/"
+        },
+        {
+          "name": "Southland District Council: Datagrid resource consent",
+          "url": "https://www.southlanddc.govt.nz/home-and-property/resource-consents/proposals-of-public-interest/"
+        }
+      ],
+      "related": [
+        "datagrid-makarewa",
+        "datacom-gloucester-christchurch"
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-08",
+      "title": "Project, operator, region and question pages launched",
+      "items": [
+        "Added a page for every tracked project and for 13 operating facilities. Each page covers capacity by stage, consent progress, builder (where publicly reported), timeline, power connection and sources.",
+        "Added 13 operating facilities: CDC Hobsonville Campus One and Two, Microsoft New Zealand North (Westgate), AWS Asia Pacific (New Zealand) Region, DCI AKL01, Datacom Orbit, Highbrook, Kapua, Abel and Gloucester, and Data Vault Grafton, Te Rapa and Wellington.",
+        "Added operator pages, region pages and 11 question pages.",
+        "Published the full dataset as a free CSV download.",
+        "Re-checked sources. TenPeaks North is now shown as up to 40 MW consented and staged. The Stratford and 100 Halsey Street entries now cite council and fast-track records. Figures that could not be re-confirmed from current sources were removed."
+      ]
     }
   ]
 }
