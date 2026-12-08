@@ -91,7 +91,7 @@ def render_card(p, data):
     sid = p["status"]
     parts = [f'<article class="pcard s-{esc(sid)}" id="{esc(p["id"])}">']
     parts.append(f'<h4 class="pname">{esc(p["name"])}</h4>')
-    parts.append(f'<p class="pop">{esc(p["operator"])}</p>')
+    parts.append(f'<p class="pop" translate="no">{esc(p["operator"])}</p>')
     parts.append(f'<p class="ploc">{esc(p["location"])}</p>')
     cap = p["capacity_label"] or "n/a"
     parts.append(
@@ -106,8 +106,8 @@ def render_card(p, data):
     if p.get("target"):
         parts.append(f'<p class="ptarget">{esc(p["target"])}</p>')
     parts.append(
-        '<div class="pfoot">'
-        f'<span class="pdate">Last update: {esc(fmt_date(p["last_update"]))}</span>'
+        '<div class="pfoot">' +
+        (f'<span class="pdate">Last update: {esc(fmt_date(p["last_update"]))}</span>' if p["last_update"] else '<span class="pdate"></span>') +
         f'<a class="psrc" href="{esc(p["source_url"])}" target="_blank" rel="noopener">Source: {esc(p["source_name"])} &#8599;</a>'
         "</div>"
     )

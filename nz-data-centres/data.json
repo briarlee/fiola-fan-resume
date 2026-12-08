@@ -5,10 +5,22 @@
     "capacity_note": "Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total."
   },
   "statuses": [
-    {"id": "planned", "label": "Planned"},
-    {"id": "consenting", "label": "Consenting"},
-    {"id": "under_construction", "label": "Under construction"},
-    {"id": "operational", "label": "Operational"}
+    {
+      "id": "planned",
+      "label": "Planned"
+    },
+    {
+      "id": "consenting",
+      "label": "Consenting"
+    },
+    {
+      "id": "under_construction",
+      "label": "Under construction"
+    },
+    {
+      "id": "operational",
+      "label": "Operational"
+    }
   ],
   "projects": [
     {
@@ -70,7 +82,7 @@
       "location": "Silverdale, Auckland",
       "type": "Expansion",
       "capacity_mw": null,
-      "capacity_label": "n/a",
+      "capacity_label": "22 MW now, 60 MW+ planned",
       "capacity_note": "CDC says the campus provides 22 MW of operating capacity and is expected to grow to 60 MW+.",
       "status": "planned",
       "status_note": "Expansion announced by CDC; no construction start publicly confirmed.",
