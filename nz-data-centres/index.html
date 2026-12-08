@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>document.documentElement.className += ' js';</script>
-    <title>New Zealand Data Centres: NZ Data Centre Projects &amp; News Tracker | Fiola Fan</title>
+    <title>New Zealand Data Centres: NZ Data Centre Projects &amp; News Tracker</title>
     <meta name="description" content="Tracker of New Zealand data centres: new-build and expansion projects by CDC, Datagrid, Microsoft, TenPeaks, DCI and others, with capacity in MW, status and sources, plus recent NZ data centre news. Updated December 2026.">
-    <meta name="keywords" content="New Zealand data centres, NZ data centre projects, data centre New Zealand, data center New Zealand, Auckland data centres, NZ data centre news, data centre capacity MW, Datagrid Southland, CDC Stratford, Fiola Fan">
-    <meta name="author" content="Fiola Fan">
+    <meta name="keywords" content="New Zealand data centres, NZ data centre projects, data centre New Zealand, data center New Zealand, Auckland data centres, NZ data centre news, data centre capacity MW, Datagrid Southland, CDC Stratford">
     <link rel="canonical" href="https://fiolafan.com/nz-data-centres/">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -16,8 +15,6 @@
     <meta property="og:description" content="New-build and expansion data centre projects across New Zealand, with capacity (MW), status and source links, plus recent industry news.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fiolafan.com/nz-data-centres/">
-    <meta property="og:image" content="https://fiolafan.com/assets/fiola-fan.jpg">
-    <meta property="og:image:alt" content="Fiola Fan">
     <meta property="og:locale" content="en_NZ">
     <meta property="og:updated_time" content="2026-12-08">
     <meta name="twitter:card" content="summary">
@@ -785,6 +782,17 @@
         .dtable a { color: var(--primary-color); text-decoration: none; border-bottom: 1px dotted rgba(0,121,107,0.5); }
         @media (max-width: 992px) { .xgrid { grid-template-columns: 1fr; } }
 
+        /* neutral section sidebar on the dashboard (matches sub-pages) */
+        .dc-side .profile-section { text-align: left; margin-bottom: 28px; }
+        .dc-side .profile-name { font-size: 2em; line-height: 1.05; margin-bottom: 8px; }
+        .dc-side .profile-name a { color: var(--white); text-decoration: none; }
+        .dc-side .profile-title { font-size: 0.9em; margin-bottom: 0; }
+        @media (max-width: 992px) {
+          .dc-side { padding: 18px 20px; }
+          .dc-side .profile-section { margin-bottom: 10px; }
+          .dc-side .profile-name { font-size: 1.5em; }
+          .dc-side .sidebar-section h3 { display: none; }
+        }
     </style>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -792,35 +800,17 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
 </script>
 </head>
 <body>
-    <aside class="sidebar">
+<!--BEGIN:dashside-->
+<aside class="sidebar dc-side">
         <div class="profile-section">
-            <img src="/assets/fiola-fan.jpg" alt="Fiola Fan" class="profile-image" width="150" height="150">
-            <p class="profile-name">Fiola Fan</p>
-            <p class="profile-title">Engineer &middot; Data Centre Operations<br>PMP &middot; Master of Civil Engineering</p>
-            <p class="back-link"><a href="/">&larr; Back to Fiola&rsquo;s profile</a></p>
+            <p class="profile-name"><a href="/nz-data-centres/">NZ Data Centres</a></p>
+            <p class="profile-title">Projects, operators, consents and power, compiled from public sources</p>
         </div>
-        <div class="sidebar-section">
-            <h3>On this page</h3>
-            <ul class="skill-list">
-                <li class="skill-item"><a class="toc-link" href="#summary">Summary</a></li>
-                <li class="skill-item"><a class="toc-link" href="#projects">Project tracker</a></li>
-                <li class="skill-item"><a class="toc-link" href="#news">Latest news</a></li>
-                <li class="skill-item"><a class="toc-link" href="#notes">Notes on the data</a></li>
-            </ul>
-        </div>
-        <div class="sidebar-section">
-            <h3>Related</h3>
-            <ul class="skill-list">
-                <li class="skill-item"><a class="toc-link" href="/research/nz-data-centre-development-risk/">Master&rsquo;s research: development risk</a></li>
-            </ul>
-        </div>
-        <div class="sidebar-section">
-            <h3>Contact</h3>
-            <div class="contact-item"><span class="contact-icon">&#128205;</span><span>Auckland, New Zealand</span></div>
-            <div class="contact-item"><span class="contact-icon">&#128231;</span><a href="mailto:fiolafan83@gmail.com">fiolafan83@gmail.com</a></div>
-            <div class="contact-item"><span class="contact-icon">&#128279;</span><a href="https://www.linkedin.com/in/fiolafan/" target="_blank" rel="noopener">LinkedIn Profile</a></div>
-        </div>
+        <nav class="sidebar-section" aria-label="Section"><h3>Explore</h3><ul class="skill-list"><li class="skill-item"><a class="toc-link" href="/nz-data-centres/">Dashboard</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/questions/">Questions</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/operators/">Operators</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/regions/">Regions</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/updates/">Updates</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/nz-data-centres.csv">Download CSV</a></li></ul></nav>
+        <div class="sidebar-section side-related"><h3>Related</h3><ul class="skill-list"><li class="skill-item"><a class="toc-link" href="/research/nz-data-centre-development-risk/">Research: data centre development risk</a></li></ul></div>
+        <p class="back-link"><a href="/">&larr; fiolafan.com home</a></p>
     </aside>
+<!--END:dashside-->
 
     <main class="main-content dash">
         <header>
@@ -938,14 +928,16 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
 <!--BEGIN:notes-->
 <p>Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total.</p>
 <!--END:notes-->
-                <p>Entries are added only when a public source can be linked. Fields with no published figure show &ldquo;n/a&rdquo; rather than an estimate. The full dataset is free to download as a <a href="/nz-data-centres/nz-data-centres.csv">CSV file</a> (CC BY 4.0), and every change is recorded in the <a href="/nz-data-centres/updates/">update log</a>. Spotted something out of date? Please get in touch via the contact details on the <a href="/">profile page</a>.</p>
+                <p>Entries are added only when a public source can be linked. Fields with no published figure show &ldquo;n/a&rdquo; rather than an estimate. The full dataset is free to download as a <a href="/nz-data-centres/nz-data-centres.csv">CSV file</a> (CC BY 4.0), and every change is recorded in the <a href="/nz-data-centres/updates/">update log</a>.</p>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Fiola Fan &bull; Auckland, New Zealand &bull; <a href="/" style="color: var(--primary-color);">Home</a> &bull; <a href="/research/nz-data-centre-development-risk/" style="color: var(--primary-color);">Research</a></p>
+<!--BEGIN:dashfoot-->
+<footer>
+        <p>&copy; 2026 fiolafan.com &bull; <a href="/" style="color: var(--primary-color);">Home</a> &bull; <a href="/nz-data-centres/" style="color: var(--primary-color);">NZ data centres</a> &bull; <a href="/research/nz-data-centre-development-risk/" style="color: var(--primary-color);">Research</a></p>
     </footer>
+<!--END:dashfoot-->
 
     <script>
     (function () {

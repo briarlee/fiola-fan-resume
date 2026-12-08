@@ -902,6 +902,12 @@ def main():
     page = re.sub(r'(<meta property="og:updated_time" content=")[^"]*(")', rf"\g<1>{data['meta']['last_updated']}\g<2>", page)
     PAGE.write_text(page, encoding="utf-8")
 
+    # 1b. neutral sidebar + footer on the dashboard (no personal name or photo)
+    dash_shell = Shell(page)
+    page = replace_block(page, "dashside", dash_shell.sidebar())
+    page = replace_block(page, "dashfoot", dash_shell.footer)
+    PAGE.write_text(page, encoding="utf-8")
+
     # 2. shared CSS + sub-pages
     (SECTION / "site.css").write_text(extract_style(page), encoding="utf-8")
     shell = Shell(page)
