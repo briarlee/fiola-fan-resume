@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "New Zealand Data Centre Tracker",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-14",
     "capacity_note": "Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total.",
     "site_url": "https://fiolafan.com/nz-data-centres/"
   },
@@ -37,7 +37,7 @@
       "status": "under_construction",
       "status_note": "Horizontal works began 18 August 2026. Consented March 2026; full build still subject to a final investment decision.",
       "target": "First phase targeted for 2028",
-      "last_update": "2026-11-26",
+      "last_update": "2026-12-14",
       "source_name": "Datagrid",
       "source_url": "https://www.datagrid.nz/pr1-rc",
       "region": "southland",
@@ -68,6 +68,14 @@
         {
           "name": "1News: Govt wants 'common-sense' rules around big data centres (27 Jul 2026)",
           "url": "https://www.1news.co.nz/2026/07/27/govt-wants-common-sense-rules-around-big-data-centres-pm/"
+        },
+        {
+          "name": "Datagrid: Transpower Development Agreement signed (9 Dec 2026)",
+          "url": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland"
+        },
+        {
+          "name": "DCD: Datagrid signs deal with Transpower to build substation (9 Dec 2026)",
+          "url": "https://www.datacenterdynamics.com/en/news/datagrid-signs-deal-with-transpower-to-build-substation-for-planned-300mw-data-center-campus-in-southland-new-zealand/"
         }
       ],
       "owner": "Datagrid Holding Group NZ Ltd. Mercury bought a 12.7% stake for US$30 million in July 2026, and Meridian Energy bought 11.27% for US$30 million in November 2026. [1]",
@@ -91,11 +99,15 @@
         {
           "stage": "Grid substation rating",
           "value": "360 MVA [5]"
+        },
+        {
+          "stage": "Grid connection (Transpower agreement, Dec 2026)",
+          "value": "360 MVA, about 350 MW at N-1, for about 300 MW IT load [7]"
         }
       ],
       "consent": "Consents were granted in March 2026 by three authorities. Southland District Council granted land use consent for the data centre, the Grid Exit Point substation, two support towers and hazardous substance storage. Environment Southland granted consents for generator air discharges, groundwater take, construction dewatering, wastewater, wetland works and the coastal cable. Invercargill City Council consented telecommunications works in a road corridor. [3] An independent commissioner decided the application, and it was not publicly notified because written approvals were obtained from the affected parties. [3] The council consent number is RMA/2025/53212. [4]",
-      "contractor": "HEB Construction, a VINCI Construction subsidiary, is delivering the horizontal works. These cover a new access road to State Highway 98, roading upgrades and a six-metre topsoil bund. [2] HEB also writes the method statements under the council-approved Stage 2 construction management plan. [4] No main contractor for the data hall buildings has been announced.",
-      "power": "An on-site Grid Exit Point substation will connect to Transpower's existing 220 kV lines between Manapōuri Power Station and Tiwai Point. Datagrid signed a pre-purchase agreement with Transpower for 360 MVA of substation equipment, including four transformers from Elsewedy Electric, with commissioning targeted for late 2027. [5] Mercury and Meridian have each signed a 140 MW power purchase option agreement. [1] The Prime Minister has said large data centres will need to show 'additionality' to the electricity system. [6]",
+      "contractor": "HEB Construction, a VINCI Construction subsidiary, is delivering the horizontal works. These cover a new access road to State Highway 98, roading upgrades and a six-metre topsoil bund. [2] HEB also writes the method statements under the council-approved Stage 2 construction management plan. [4] HEB will also deliver the substation platform earthworks and foundations. [7] No main contractor for the data hall buildings has been announced.",
+      "power": "Datagrid and Transpower signed a Transpower Development Agreement on 9 December 2026 for a new 220/33 kV substation on the Makarewa site. It will connect to the existing 220 kV Invercargill–North Makarewa transmission line and be owned and operated by Transpower as part of the national grid. [7] The substation will have four 120 MVA transformers, commissioned in stages, giving 360 MVA (about 350 MW) at N-1 to supply the campus's full power load of up to 350 MW. [7] Datagrid paid in full for the major equipment under the July 2026 pre-purchase agreement, with transformers from Elsewedy Electric, and is meeting the full cost of the further connection works. [5][7] Transpower construction on site is due to start in early 2027, with the first transformer commissioned in late 2027 and the full substation by 2028. [7][8] Mercury and Meridian have each signed a 140 MW power purchase option agreement. [1] The Prime Minister has said large data centres will need to show 'additionality' to the electricity system. [6]",
       "timeline": [
         {
           "date": "2026-03-11",
@@ -130,8 +142,16 @@
           "text": "Meridian Energy invests US$30 million for an 11.27% stake. [1]"
         },
         {
+          "date": "2026-12-09",
+          "text": "Transpower Development Agreement signed for the on-site 220/33 kV grid substation. [7][8]"
+        },
+        {
           "date": "2027",
-          "text": "Substation commissioning targeted for late 2027. [5]"
+          "text": "Transpower construction on site due to start early 2027; first transformer commissioning scheduled for late 2027. [7]"
+        },
+        {
+          "date": "2028",
+          "text": "Full grid substation due to be complete. [7]"
         },
         {
           "date": "2028",
@@ -145,7 +165,7 @@
         "data-centres-south-island"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-14"
     },
     {
       "id": "microsoft-westgate-second",
@@ -230,7 +250,7 @@
       "status": "consenting",
       "status_note": "Resource consent application lodged with Stratford District Council on 9 November 2026; independent commissioner appointed.",
       "target": "Final investment decision targeted for mid-to-late 2027",
-      "last_update": "2026-11-26",
+      "last_update": "2026-12-14",
       "source_name": "Stratford District Council",
       "source_url": "https://www.stratford.govt.nz/our-services/resource-consents",
       "region": "taranaki",
@@ -249,6 +269,14 @@
         {
           "name": "RNZ: Call to halt Taranaki data centre plan (25 Nov 2026)",
           "url": "https://www.rnz.co.nz/news/regions/2771548/call-to-halt-taranaki-data-centre-plan"
+        },
+        {
+          "name": "The Post / Taranaki Daily News: Data centre opponents outline concerns to Stratford councillors (10 Dec 2026)",
+          "url": "https://www.thepost.co.nz/nz-news/361131578/data-centre-opponents-outline-concerns-stratford-councillors"
+        },
+        {
+          "name": "MinterEllisonRuddWatts: Bring your own power (legal update, 2 Dec 2026)",
+          "url": "https://minterellison.co.nz/insights/bring-your-own-power-how-data-centre-reform-can-impact-the-energy-sector"
         }
       ],
       "owner": "A proposed joint development of Contact Energy and CDC Data Centres. CDC is part-owned by Infratil. [3]",
@@ -258,9 +286,9 @@
           "value": "250 MW [2]"
         }
       ],
-      "consent": "Stratford District Council received the application on 9 November 2026. [1] The proposal needs land use and subdivision consents. An independent commissioner has been appointed, and no decision on public notification had been made when the council last updated its page. [1][2] The council has published the assessment of environmental effects and its appendices. These include written approvals from Transpower, PowerCo and NZTA, plus civil, flood, traffic, acoustic and ecological reports. [1] Energy Watch Taranaki and Climate Justice Taranaki have asked the district and regional councils to notify the applications publicly. [3]",
+      "consent": "Stratford District Council received the application on 9 November 2026. [1] The proposal needs land use and subdivision consents. An independent commissioner has been appointed, and no decision on public notification had been made when the council last updated its page. [1][2] The council has published the assessment of environmental effects and its appendices. These include written approvals from Transpower, PowerCo and NZTA, plus civil, flood, traffic, acoustic and ecological reports. [1] Energy Watch Taranaki and Climate Justice Taranaki have asked the district and regional councils to notify the applications publicly. [3] On 9 December 2026 the Stratford People Against Data Centres group presented councillors with a petition, said to have hundreds of signatures, asking for the application to be publicly notified. The mayor said the independent commissioner, not elected members, will decide the application, and the council agreed to pass the petition to the commissioner. [4]",
       "contractor": "Not publicly disclosed. Contact says the build could create about 600 construction jobs at peak. [2]",
-      "power": "The site is next to Contact's existing grid connection at the retired TCC plant. Contact also has 500 MW of consented grid-scale batteries there and a proposed solar farm. [3] A closed-loop water cooling system is proposed. [2][3]",
+      "power": "The site is next to Contact's existing grid connection at the retired TCC plant. Contact also has 500 MW of consented grid-scale batteries there and a proposed solar farm. [3] A closed-loop water cooling system is proposed. [2][3] A December 2026 legal update from MinterEllisonRuddWatts named the project, alongside Datagrid's Makarewa campus, as an example of how proposed 'bring your own power' rules for large data centres could affect the energy sector. [5]",
       "timeline": [
         {
           "date": "2026-11-09",
@@ -269,6 +297,10 @@
         {
           "date": "2026-11-23",
           "text": "Independent commissioner appointed; Contact confirms the 250 MW application. [2]"
+        },
+        {
+          "date": "2026-12-09",
+          "text": "Opponents present a petition seeking public notification to Stratford District Council; the decision rests with the independent commissioner. [4]"
         },
         {
           "date": "2027",
@@ -285,7 +317,7 @@
         "largest-data-centre-in-new-zealand"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-14"
     },
     {
       "id": "cdc-silverdale-expansion",
@@ -946,6 +978,46 @@
     }
   ],
   "news": [
+    {
+      "headline": "Datagrid signs Transpower agreement to connect Makarewa campus to the grid",
+      "source_name": "Datagrid",
+      "date": "2026-12-09",
+      "summary": "Datagrid and Transpower signed a development agreement for a 220/33 kV substation at Makarewa with four 120 MVA transformers. Transpower construction is due to start in early 2027, with the full substation by 2028.",
+      "url": "https://www.datagrid.nz/pr1-rc/datagrid-signs-agreement-with-transpower-to-deliver-grid-connection-for-its-300mw-clean-ai-data-centre-in-southland",
+      "tag": "Projects"
+    },
+    {
+      "headline": "Transpower fields data centre connection inquiries totalling almost 6,000 MW",
+      "source_name": "BusinessDesk",
+      "date": "2026-12-09",
+      "summary": "Fourteen proposals totalling 1,830 MW have reached formal application stage or beyond, and Auckland accounts for nearly two-thirds of that capacity.",
+      "url": "https://www.businessdesk.co.nz/energy/interest-in-nz-data-centre-development-surges-as-transpower-fields-inquiries-covering-6000mw-in-connections/HE2G5JSVD5FZDEAWOKD2MGLRVM/",
+      "tag": "Market"
+    },
+    {
+      "headline": "CDC to host national supercomputer Mahuika in Auckland",
+      "source_name": "Reseller News",
+      "date": "2026-12-10",
+      "summary": "REANNZ chose CDC Data Centres' Auckland facility for the Mahuika high-performance computing platform, with the move from the University of Auckland's Tāmaki Data Centre scheduled for January.",
+      "url": "https://www.reseller.co.nz/article/4258905/cdc-data-centres-to-host-national-supercomputer-mahuika-in-auckland.html",
+      "tag": "Industry"
+    },
+    {
+      "headline": "Stratford data centre opponents petition council for public notification",
+      "source_name": "The Post",
+      "date": "2026-12-10",
+      "summary": "A local group asked Stratford District Council for the CDC and Contact Energy consent application to be publicly notified. The mayor said an independent commissioner will decide.",
+      "url": "https://www.thepost.co.nz/nz-news/361131578/data-centre-opponents-outline-concerns-stratford-councillors",
+      "tag": "Community"
+    },
+    {
+      "headline": "Law firm examines 'bring your own power' rules for data centres",
+      "source_name": "MinterEllisonRuddWatts",
+      "date": "2026-12-02",
+      "summary": "A legal update looked at proposals that would require large data centres to fund new firmed generation and grid upgrades, citing the Stratford and Makarewa projects.",
+      "url": "https://minterellison.co.nz/insights/bring-your-own-power-how-data-centre-reform-can-impact-the-energy-sector",
+      "tag": "Policy"
+    },
     {
       "headline": "Anthropic's Liddell urges onshore data centres for critical data",
       "source_name": "NZ AI Infrastructure Index",
@@ -2724,6 +2796,15 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-14",
+      "title": "Weekly update: Makarewa grid deal, Stratford petition, Transpower pipeline",
+      "items": [
+        "Updated {{rec:datagrid-makarewa|Datagrid Makarewa}}: Datagrid and Transpower signed a development agreement on 9 December 2026 for a 220/33 kV on-site substation (four 120 MVA transformers, about 350 MW at N-1). Transpower construction is due to start in early 2027, with the full substation by 2028.",
+        "Updated {{rec:cdc-contact-stratford|the Stratford data centre}}: opponents presented a petition seeking public notification on 9 December 2026, and the council confirmed that an independent commissioner will decide the consent.",
+        "Added news: Transpower is fielding data centre connection inquiries totalling almost 6,000 MW, 1,830 MW of which has reached application stage or beyond. CDC will host the national Mahuika supercomputer in Auckland from January."
+      ]
+    },
     {
       "date": "2026-12-08",
       "title": "Project, operator, region and question pages launched",
