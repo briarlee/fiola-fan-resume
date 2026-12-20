@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "New Zealand Data Centre Tracker",
-    "last_updated": "2026-12-14",
-    "capacity_note": "Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total.",
+    "last_updated": "2026-12-21",
+    "capacity_note": "Capacity figures are as publicly stated by each operator or linked primary source. Operator figures may represent IT load, design capacity, or campus potential; substation MVA ratings are never summed with MW. Projects or facilities with no published MW figure are counted in facility/project totals but excluded from MW sums.",
     "site_url": "https://fiolafan.com/nz-data-centres/"
   },
   "statuses": [
@@ -248,7 +248,7 @@
       "capacity_label": "250 MW",
       "capacity_note": "Proposed project scale.",
       "status": "consenting",
-      "status_note": "Resource consent application lodged with Stratford District Council on 9 November 2026; independent commissioner appointed.",
+      "status_note": "Resource consent lodged with Stratford District Council (9 Nov 2026); independent commissioner appointed, no notification decision yet. Opponents (Energy Watch Taranaki, Climate Justice Taranaki, and a 9 Dec 2026 petition) seek public notification.",
       "target": "Final investment decision targeted for mid-to-late 2027",
       "last_update": "2026-12-14",
       "source_name": "Stratford District Council",
@@ -317,7 +317,7 @@
         "largest-data-centre-in-new-zealand"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-14"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "cdc-silverdale-expansion",
@@ -392,17 +392,17 @@
       "location": "North Shore, Auckland",
       "type": "Expansion (staged build)",
       "capacity_mw": 40,
-      "capacity_label": "40 MW ultimate design",
-      "capacity_note": "First stage provides 10 MW of data hall capacity (5 MW fitted out). Figure is the ultimate design, not added capacity.",
-      "status": "operational",
-      "status_note": "First stage complete (RDT Pacific). DCI lists AKL02 under sites in development, with construction underway.",
+      "capacity_label": "40 MW design (Stage 1: 10 MW / 5 MW fitted out)",
+      "capacity_note": "First stage provides 10 MW of data hall capacity (5 MW fitted out, completed in 2025 per RDT Pacific). The 40 MW figure is ultimate campus design capacity, not live operating IT load.",
+      "status": "under_construction",
+      "status_note": "Staged build: Stage 1 (10 MW data hall, 5 MW fitted out) completed per RDT Pacific; DCI still lists AKL02 under Sites In Development with construction underway toward the 40 MW ultimate design.",
       "target": "",
-      "last_update": null,
+      "last_update": "2026-12-21",
       "source_name": "RDT Pacific",
       "source_url": "https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/",
       "region": "auckland",
       "h1": "DCI AKL02 data centre, Albany (Auckland): capacity and build status",
-      "seo_title": "DCI AKL02 Data Centre, Albany: 40 MW Design, Stage 1 Built",
+      "seo_title": "DCI AKL02 Data Centre, Albany: 40 MW Design (Stage 1 Built, In Development)",
       "summary": "AKL02 is DCI Data Centers' second Auckland facility, on a 7-hectare site in Albany on the North Shore. The first stage, with 10 MW of data hall capacity (5 MW fitted out), was completed in 2025, and the site is designed for 40 MW in total.",
       "sources": [
         {
@@ -412,6 +412,10 @@
         {
           "name": "DCI Data Centers: AKL01 completed (Apr 2023)",
           "url": "https://dcidatacenters.com/news/akl01-completed/"
+        },
+        {
+          "name": "DCI Data Centers: Locations (Sites In Development)",
+          "url": "https://dcidatacenters.com/locations/"
         }
       ],
       "owner": "DCI Data Centers, a portfolio company of Brookfield. [2]",
@@ -443,7 +447,7 @@
         "data-centre-power-grid-connection-nz"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "tenpeaks-south-takanini",
@@ -1252,6 +1256,128 @@
       ],
       "record_type": "facility",
       "last_checked": "2026-12-08"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": null,
+      "capacity_note": "Operating capacity published by CDC. CDC also plans to expand Silverdale Campus One to 60 MW+ (tracked separately in the project tracker).",
+      "id": "cdc-silverdale-campus-one",
+      "name": "Silverdale Campus One",
+      "operator": "CDC Data Centres",
+      "operator_group": "CDC Data Centres",
+      "location": "Silverdale, Auckland",
+      "region": "auckland",
+      "type": "Hyperscale colocation",
+      "capacity_mw": 22,
+      "capacity_label": "22 MW operating",
+      "status_note": "Operating campus (22 MW); planned expansion to 60 MW+ tracked separately.",
+      "source_name": "CDC Data Centres",
+      "source_url": "https://cdc.com/locations/new-zealand/",
+      "h1": "CDC Silverdale Campus One data centre, Auckland: 22 MW operating facility",
+      "seo_title": "CDC Silverdale Campus One Operating Facility: 22 MW",
+      "summary": "Silverdale Campus One is one of CDC Data Centres' three operating Auckland campuses. CDC states it provides 22 MW of operating capacity, with a planned expansion to 60 MW+ tracked separately in the project board.",
+      "sources": [
+        {
+          "name": "CDC Data Centres: New Zealand",
+          "url": "https://cdc.com/locations/new-zealand/"
+        },
+        {
+          "name": "NZ Strong: Data Centres – Auckland",
+          "url": "https://www.nzstrong.co.nz/project/data-centres-auckland/"
+        },
+        {
+          "name": "BMI: New Zealand Data Centre Overview (24 Jul 2026, PDF via interest.co.nz)",
+          "url": "https://www.interest.co.nz/sites/default/files/2026-07/BMI%20New%20Zealand%20Data%20Centre%20Overview_%20Renewable%20Power%20Supports%20Digital%20Growth%20-%2025%20Jul%202026.pdf"
+        }
+      ],
+      "owner": "CDC Data Centres. In early 2025 Infratil agreed to lift its stake in CDC from 48.2% to 49.8%. [3]",
+      "capacity_stages": [
+        {
+          "stage": "Operating",
+          "value": "22 MW [1]"
+        },
+        {
+          "stage": "Planned campus total (tracked as project)",
+          "value": "60 MW+ [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": "NZ Strong says it was main contractor for two Auckland hyperscale campuses completed in 2022, including Data Centre Silverdale (client listed as confidential). [2]",
+      "power": null,
+      "timeline": [
+        {
+          "date": "2022",
+          "text": "First Silverdale campus completed (NZ Strong project page). [2]"
+        },
+        {
+          "date": "2026",
+          "text": "CDC lists Silverdale Campus One at 22 MW operating, expected to grow to 60 MW+. [1]"
+        }
+      ],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand",
+        "new-zealand-data-centre-capacity-mw"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-21"
+    },
+    {
+      "status": "operational",
+      "target": "",
+      "last_update": "2026-02-26",
+      "capacity_note": "Aggregate live operating capacity across 11 nationwide facilities stated by Spark on completion of the sale to Pacific Equity Partners (26 Feb 2026). Individual site capacities are not publicly broken down.",
+      "id": "tenpeaks-operating-portfolio",
+      "name": "TenPeaks operating network (11 facilities nationwide)",
+      "operator": "TenPeaks Data Centres",
+      "operator_group": "TenPeaks Data Centres",
+      "location": "Nationwide (11 sites; anchored by Auckland campuses)",
+      "region": "auckland",
+      "type": "Colocation and enterprise network",
+      "capacity_mw": 23,
+      "capacity_label": "23 MW+ (11 sites aggregate)",
+      "status_note": "Operating network of 11 facilities across New Zealand (formerly Spark's data centre business), with a 130 MW+ development pipeline.",
+      "source_name": "DCD (citing Spark)",
+      "source_url": "https://www.datacenterdynamics.com/en/news/spark-nz-completes-sale-of-data-center-business-unit-renamed-to-tenpeaks/",
+      "h1": "TenPeaks Data Centres operating network: 23 MW+ across 11 New Zealand sites",
+      "seo_title": "TenPeaks Data Centres Operating Network: 23 MW+ Across 11 Sites",
+      "summary": "TenPeaks Data Centres (formerly Spark's data centre business) operates over 23 MW of live capacity across 11 facilities nationwide, anchored by its South (Takanini) and Central (Aotea) Auckland campuses. Individual facility MW figures are not publicly disclosed.",
+      "sources": [
+        {
+          "name": "DCD: Spark NZ completes sale of data center business, unit renamed to TenPeaks (26 Feb 2026)",
+          "url": "https://www.datacenterdynamics.com/en/news/spark-nz-completes-sale-of-data-center-business-unit-renamed-to-tenpeaks/"
+        },
+        {
+          "name": "TenPeaks Data Centres: Data Centres",
+          "url": "https://tenpeaks.co.nz/data-centres"
+        }
+      ],
+      "owner": "Majority-owned by Pacific Equity Partners (75%), with Spark retaining a 25% stake following completion of the sale in February 2026. [1]",
+      "capacity_stages": [
+        {
+          "stage": "Aggregate live operating capacity (11 facilities)",
+          "value": "Over 23 MW [1]"
+        },
+        {
+          "stage": "Planned development pipeline (tracked separately)",
+          "value": "130 MW+ [1]"
+        }
+      ],
+      "consent": null,
+      "contractor": "Not publicly disclosed across the legacy portfolio.",
+      "power": null,
+      "timeline": [
+        {
+          "date": "2026-02-26",
+          "text": "Spark completes sale of 75% stake in its data centre business to Pacific Equity Partners; standalone unit renamed TenPeaks Data Centres with 23 MW+ live capacity across 11 facilities. [1]"
+        }
+      ],
+      "related_faqs": [
+        "how-many-data-centres-in-new-zealand",
+        "new-zealand-data-centre-capacity-mw"
+      ],
+      "record_type": "facility",
+      "last_checked": "2026-12-21"
     },
     {
       "status": "operational",
@@ -2340,7 +2466,7 @@
       "question": "Which data centres are under construction in Auckland?",
       "seo_title": "Data Centre Construction in Auckland (2026): Projects and Builders",
       "meta_description": "Data centre construction in Auckland in 2026: Microsoft's second Westgate building by Icon Construction, plus consented and fast-track projects, with the builders named in public sources.",
-      "answer": "As of December 2026, the only Auckland data centre under construction with a publicly named builder is Microsoft's second Westgate building. Icon Construction is building it for completion in 2028. [1] Several other Auckland projects are consented or going through consent but have not started construction.",
+      "answer": "As of December 2026, two Auckland projects are listed under construction: Microsoft's second Westgate building (being built by Icon Construction for completion in 2028) [1] and DCI Data Centers' staged AKL02 development in Albany (Stage 1 of 10 MW data hall / 5 MW fitted out completed; DCI still lists AKL02 under Sites In Development toward its 40 MW ultimate design). Several other Auckland projects are consented or going through consent.",
       "sections": [
         {
           "h2": "Under construction",
@@ -2796,6 +2922,16 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-21",
+      "title": "Data accuracy and machine-readability update: operating totals reconciled, DCI AKL02 reclassified, JSON dataset added",
+      "items": [
+        "Added {{rec:cdc-silverdale-campus-one|CDC Silverdale Campus One}} (22 MW operating, per CDC's New Zealand locations page) and {{rec:tenpeaks-operating-portfolio|TenPeaks operating network}} (23 MW+ aggregate live capacity across 11 nationwide facilities, per Spark's February 2026 completion statement) to the operating facilities table, bringing disclosed operating capacity to 148 MW across 8 entries with published figures.",
+        "Reclassified {{rec:dci-akl02|DCI AKL02}} from Operational to Under construction (staged build) to align with DCI's Locations page (which lists AKL02 under Sites In Development) and RDT Pacific (Stage 1 of 10 MW data hall / 5 MW fitted out complete; 40 MW ultimate design).",
+        "Synced the 9 December 2026 public notification petition and consenting risk directly onto the {{rec:cdc-contact-stratford|Stratford data centre}} project card.",
+        "Added an 'In short' summary block, 6 core Q&As with FAQPage structured data, a downloadable JSON dataset alongside the CSV, and expanded llms.txt."
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "Weekly update: Makarewa grid deal, Stratford petition, Transpower pipeline",

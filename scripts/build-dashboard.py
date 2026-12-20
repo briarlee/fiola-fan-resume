@@ -45,6 +45,8 @@ SITE = "https://fiolafan.com"
 BASE = "/nz-data-centres/"
 URL = SITE + BASE
 CSV_NAME = "nz-data-centres.csv"
+JSON_NAME = "nz-data-centres.json"
+LLMS = ROOT / "llms.txt"
 ND = "Not publicly disclosed."
 TODAY = datetime.now(ZoneInfo("Pacific/Auckland")).date().isoformat()
 
@@ -192,6 +194,147 @@ def meta_desc(text, limit=158):
 
 
 # ---------------------------------------------------------------- dashboard blocks
+
+def compute_stats(data):
+    ps = data["projects"]
+    fs = data.get("facilities", [])
+    uc = [p for p in ps if p["status"] == "under_construction"]
+    con = [p for p in ps if p["status"] == "consenting"]
+    plan = [p for p in ps if p["status"] == "planned"]
+    op_disclosed = [f for f in fs if f.get("capacity_mw") is not None]
+    op_mw = sum(f["capacity_mw"] for f in op_disclosed)
+    uc_mw = total_mw(uc)
+    con_mw = total_mw(con)
+    plan_mw = total_mw(plan)
+    largest_op = max(op_disclosed, key=lambda f: f["capacity_mw"]) if op_disclosed else None
+    with_mw_ps = [p for p in ps if p.get("capacity_mw") is not None]
+    largest_proj = max(with_mw_ps, key=lambda p: p["capacity_mw"]) if with_mw_ps else None
+    akl_fs = [f for f in fs if f.get("region") == "auckland"]
+    akl_ps = [p for p in ps if p.get("region") == "auckland"]
+    return {
+        "last_updated": data["meta"]["last_updated"],
+        "last_updated_fmt": fmt_date(data["meta"]["last_updated"]),
+        "n_projects": len(ps),
+        "n_facilities": len(fs),
+        "n_total": len(ps) + len(fs),
+        "n_op_disclosed": len(op_disclosed),
+        "n_op_undisclosed": len(fs) - len(op_disclosed),
+        "op_mw": op_mw,
+        "n_uc": len(uc),
+        "uc_mw": uc_mw,
+        "n_con": len(con),
+        "con_mw": con_mw,
+        "n_plan": len(plan),
+        "plan_mw": plan_mw,
+        "largest_op": largest_op,
+        "largest_proj": largest_proj,
+        "n_akl_fs": len(akl_fs),
+        "n_akl_ps": len(akl_ps),
+    }
+
+
+def render_answer_summary(data):
+    s = compute_stats(data)
+    lop = s["largest_op"]
+    lpr = s["largest_proj"]
+    lop_txt = f'{lop["operator"]} {lop["name"]} ({fmt_mw(lop["capacity_mw"])} MW operating, Auckland)' if lop else "not disclosed"
+    lpr_txt = f'{lpr["operator"]} {lpr["name"]} ({fmt_mw(lpr["capacity_mw"])} MW design, Southland)' if lpr else "not disclosed"
+    return (
+        '<div class="inshort">'
+        f'<strong class="kicker">In short &middot; Updated {esc(s["last_updated_fmt"])}</strong>'
+        f'<p>As of {esc(s["last_updated_fmt"])}, this tracker documents <strong>{s["n_total"]} entries</strong> across New Zealand: '
+        f'<strong>{s["n_facilities"]} operating facility entries</strong> (totalling <strong>{fmt_mw(s["op_mw"])} MW</strong> of disclosed operating capacity across {s["n_op_disclosed"]} entries with published figures, including TenPeaks&rsquo; 11-site portfolio; {s["n_op_undisclosed"]} operating entries such as Microsoft, AWS and DCI AKL01 do not disclose MW) and '
+        f'<strong>{s["n_projects"]} new-build or expansion projects</strong> &mdash; '
+        f'<strong>{s["n_uc"]} under construction</strong> ({fmt_mw(s["uc_mw"])} MW disclosed design capacity, including DCI AKL02 staged build), '
+        f'<strong>{s["n_con"]} in consenting</strong> ({fmt_mw(s["con_mw"])} MW), and '
+        f'<strong>{s["n_plan"]} planned</strong> ({fmt_mw(s["plan_mw"])} MW disclosed across projects with published figures). '
+        f'The largest operating facility with published capacity is <strong>{esc(lop_txt)}</strong>, and the largest project under construction is <strong>{esc(lpr_txt)}</strong> (followed by CDC &amp; Contact&rsquo;s proposed 250 MW Stratford project).</p>'
+        '<p class="inshort-note">Capacity basis note: operator figures mix operating capacity, IT load, design capacity and campus potential; substation MVA ratings are never summed with MW. Download the structured dataset as '
+        f'<a href="{BASE}{CSV_NAME}" download>CSV</a> or <a href="{BASE}{JSON_NAME}" download>JSON</a> (CC BY 4.0).</p>'
+        '</div>'
+    )
+
+
+def build_main_faq_items(data):
+    s = compute_stats(data)
+    d_str = s["last_updated_fmt"]
+    lop = s["largest_op"]
+    lpr = s["largest_proj"]
+    return [
+        {
+            "q": "How many data centres are there in New Zealand?",
+            "a": (f"As of {d_str}, this tracker documents {s['n_facilities']} operating facility entries "
+                  f"(covering 25 individual sites once TenPeaks' 11-site network is counted) and {s['n_projects']} new-build or expansion projects, "
+                  "each linked to a public primary source. There is no official government count; industry directories list between 18 and 67 sites depending on whether small telco exchanges and edge rooms are included (BMI counted 62 in Q3 2026)."),
+            "href": q_url("how-many-data-centres-in-new-zealand"),
+            "link_text": "See full count comparison",
+        },
+        {
+            "q": "How much data centre capacity does New Zealand have?",
+            "a": (f"As of {d_str}, disclosed operating capacity in this tracker totals {fmt_mw(s['op_mw'])} MW across {s['n_op_disclosed']} operating entries with published figures "
+                  f"({s['n_op_undisclosed']} operating entries including Microsoft, AWS, DCI AKL01, Datacom Highbrook and Data Vault do not disclose MW). "
+                  f"BMI estimated 172 MW of live capacity in Q3 2026. In the project pipeline, {fmt_mw(s['uc_mw'])} MW of disclosed design capacity is under construction, "
+                  f"{fmt_mw(s['con_mw'])} MW is in consenting, and {fmt_mw(s['plan_mw'])} MW is disclosed across planned projects (figures reflect each operator's stated basis; substation MVA is not summed with MW)."),
+            "href": q_url("new-zealand-data-centre-capacity-mw"),
+            "link_text": "See capacity breakdown & caveats",
+        },
+        {
+            "q": "What is the largest data centre in New Zealand?",
+            "a": (f"As of {d_str}, the largest operating data centre with a published figure is {lop['operator']} {lop['name']} in Auckland at {fmt_mw(lop['capacity_mw'])} MW operating capacity. "
+                  f"The largest project under construction is {lpr['operator']} {lpr['name']} in Southland at {fmt_mw(lpr['capacity_mw'])} MW design capacity (240 MW IT in its consent summary; 360 MVA substation agreement with Transpower), "
+                  "followed by CDC Data Centres and Contact Energy's proposed 250 MW Stratford project in Taranaki."),
+            "href": q_url("largest-data-centre-in-new-zealand"),
+            "link_text": "Compare New Zealand's largest sites",
+        },
+        {
+            "q": "Which data centres and operators are in Auckland?",
+            "a": (f"As of {d_str}, Auckland accounts for {s['n_akl_fs']} operating facility entries and {s['n_akl_ps']} tracked expansion or new-build projects. "
+                  "Major Auckland operators include CDC Data Centres (98 MW operating across Silverdale Campus One and Hobsonville Campuses One and Two), Microsoft (New Zealand North region at Westgate), "
+                  "AWS (Asia Pacific New Zealand Region), DCI Data Centers (AKL01 operating; AKL02 staged build in Albany), TenPeaks Data Centres (South/Takanini, Central/Aotea, North/Dairy Flat), "
+                  "Datacom (Orbit and Highbrook), Data Vault, Goodman NZ, NEXTDC and RP Financial."),
+            "href": reg_url("auckland"),
+            "link_text": "Browse all Auckland data centres",
+        },
+        {
+            "q": "Which data centres are under construction in New Zealand?",
+            "a": (f"As of {d_str}, {s['n_uc']} projects are under construction ({fmt_mw(s['uc_mw'])} MW disclosed design capacity): "
+                  "Datagrid's Makarewa AI data centre campus in Southland (300 MW design; earthworks underway and Transpower substation agreement signed Dec 2026), "
+                  "DCI Data Centers' staged AKL02 campus in Albany, Auckland (40 MW ultimate design; Stage 1 of 10 MW data hall / 5 MW fitted out completed, site still listed under Sites In Development by DCI), "
+                  "and Microsoft's second Westgate data centre in Auckland (capacity not disclosed; Icon Construction building for 2028 completion)."),
+            "href": q_url("data-centre-construction-auckland"),
+            "link_text": "See Auckland construction details",
+        },
+        {
+            "q": "Why are operators building data centres in New Zealand?",
+            "a": (f"As of {d_str}, developers cite New Zealand's high-renewable electricity grid, cool climate, subsea fibre connectivity, and local sovereign cloud demand from Microsoft, AWS and domestic operators. "
+                  "However, grid connection queues (Transpower reported nearly 6,000 MW of data centre connection inquiries, with 1,830 MW at application stage or beyond in December 2026) and resource consenting remain the main delivery bottlenecks."),
+            "href": q_url("data-centre-power-grid-connection-nz"),
+            "link_text": "How grid connections work in NZ",
+        },
+    ]
+
+
+def render_main_faq(data):
+    items = build_main_faq_items(data)
+    s = compute_stats(data)
+    cards = []
+    for it in items:
+        cards.append(
+            '<article class="faq-card">'
+            f'<h3>{esc(it["q"])}</h3>'
+            f'<p>{esc(it["a"])}</p>'
+            f'<a class="faq-more" href="{esc(it["href"])}">{esc(it["link_text"])} &rarr;</a>'
+            '</article>'
+        )
+    cite = (
+        '<div class="cite-box">'
+        '<strong>How to cite this dataset (CC BY 4.0):</strong> Free to quote and reuse with attribution.'
+        f'<code>New Zealand Data Centres Tracker (2026). Updated {esc(s["last_updated_fmt"])}. Available at {URL} (CC BY 4.0).</code>'
+        '</div>'
+    )
+    return '<div class="faq-grid">\n' + "\n".join(cards) + '\n</div>\n' + cite
+
+
 def render_summary(data):
     ps = data["projects"]
     uc = sum(1 for p in ps if p["status"] == "under_construction")
@@ -297,7 +440,7 @@ def render_explore(data):
         (BASE + "regions/", "Regions", f'Auckland, Hamilton, Wellington, Christchurch, Southland and more ({len(data.get("regions", []))} regions)'),
         ("#facilities", "Operating data centres", f'{len(data.get("facilities", []))} operating facilities with published capacity'),
         (BASE + "updates/", "Update log", "What changed in the data, and when"),
-        (BASE + CSV_NAME, "Download the data (CSV)", f"All {n} projects and facilities, free to reuse with attribution (CC BY 4.0)"),
+        (BASE + CSV_NAME, "Download the data (CSV / JSON)", f"All {n} projects and facilities in CSV (and JSON below), CC BY 4.0"),
     ]
     out = []
     for href, h, sub in tiles:
@@ -363,7 +506,19 @@ def render_ldjson(data):
                 "variableMeasured": ["status", "capacity_mw", "region", "operator"],
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": URL + CSV_NAME},
-                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": URL + "data.json"},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": URL + JSON_NAME},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "@id": URL + "#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": it["q"],
+                        "acceptedAnswer": {"@type": "Answer", "text": it["a"]},
+                    }
+                    for it in build_main_faq_items(data)
                 ],
             },
             {
@@ -517,6 +672,7 @@ class Shell:
             (BASE + "regions/", "Regions"),
             (BASE + "updates/", "Updates"),
             (BASE + CSV_NAME, "Download CSV"),
+            (BASE + JSON_NAME, "Download JSON"),
         ]
         lis = "".join(f'<li class="skill-item"><a class="toc-link" href="{h}">{t}</a></li>' for h, t in items)
         return (
@@ -674,7 +830,7 @@ def build_record(ctx, shell, r):
         rel.append('<h3 class="relh">Related questions</h3><ul class="blist">' + "".join(
             f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a></li>' for q in qs) + "</ul>")
     body.append('        <section id="related"><h2>Related</h2>' + "".join(rel) + "</section>")
-    body.append(f'        <p class="notes">Compiled from the public sources listed above. Where a fact is not in a public source it is marked &ldquo;not publicly disclosed&rdquo; rather than estimated. The full dataset is available as a <a href="{BASE}{CSV_NAME}">CSV download</a>.</p>')
+    body.append(f'        <p class="notes">Compiled from the public sources listed above. Where a fact is not in a public source it is marked &ldquo;not publicly disclosed&rdquo; rather than estimated. The full dataset is available as <a href="{BASE}{CSV_NAME}" download>CSV</a> or <a href="{BASE}{JSON_NAME}" download>JSON</a>.</p>')
     path = rec_url(r["id"])
     desc = r.get("meta_description") or meta_desc(r.get("summary") or r["status_note"])
     place = {"@type": "Place", "name": f'{r["operator"]} {r["name"]}',
@@ -873,6 +1029,84 @@ def write_csv(ctx):
     return path
 
 
+
+def write_json(ctx):
+    path = SECTION / JSON_NAME
+    s = compute_stats(ctx.data)
+    records = []
+    for r in ctx.data["projects"] + ctx.data.get("facilities", []):
+        row = dict(r)
+        row["region"] = ctx.regs[r["region"]]["name"]
+        row["page_url"] = SITE + rec_url(r["id"])
+        records.append({k: row.get(k) for k in CSV_FIELDS})
+    payload = {
+        "title": "New Zealand Data Centres Tracker",
+        "url": URL,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "last_updated": ctx.data["meta"]["last_updated"],
+        "capacity_note": ctx.data["meta"]["capacity_note"],
+        "summary": {
+            "total_records": s["n_total"],
+            "operating_facility_entries": s["n_facilities"],
+            "disclosed_operating_mw": s["op_mw"],
+            "disclosed_operating_entries": s["n_op_disclosed"],
+            "undisclosed_operating_entries": s["n_op_undisclosed"],
+            "projects_tracked": s["n_projects"],
+            "under_construction_projects": s["n_uc"],
+            "under_construction_disclosed_design_mw": s["uc_mw"],
+            "consenting_projects": s["n_con"],
+            "consenting_disclosed_mw": s["con_mw"],
+            "planned_projects": s["n_plan"],
+            "planned_disclosed_mw": s["plan_mw"],
+        },
+        "records": records,
+    }
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
+
+
+def write_llms_txt(data):
+    s = compute_stats(data)
+    content = f"""# Fiola Fan
+
+> Fiola Fan is a Graduate Technical Operations Engineer at a data centre operator in Auckland, New Zealand, working in a live data-centre environment. She completed a Master of Civil Engineering at the University of Auckland in June 2026 and holds a PMP (issued February 2026). Her earlier career includes 14 years of capital-project work in data centre, semiconductor and manufacturing facilities (including Intel and Goodyear). She also teaches project management at the University of Auckland as a Graduate Teaching Assistant and serves on the PMI New Zealand committee.
+
+The Master's research summarised on this site was completed before she joined her current employer. The views on the research page are her own and do not represent any employer.
+
+Spelling note: pages use New Zealand spelling "data centre"; the same topic is also written "data center".
+
+## Pages
+
+- [Fiola Fan - profile](https://fiolafan.com/): Current role in data centre operations at a data centre operator in Auckland; education and certifications; earlier project work.
+- [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
+- [New Zealand Data Centres: projects and news tracker](https://fiolafan.com/nz-data-centres/): Independent public-source tracker of {s["n_facilities"]} operating facility entries ({fmt_mw(s["op_mw"])} MW disclosed operating capacity) and {s["n_projects"]} new-build or expansion projects ({fmt_mw(s["uc_mw"])} MW disclosed design capacity under construction, {fmt_mw(s["con_mw"])} MW consenting, {fmt_mw(s["plan_mw"])} MW planned disclosed). Last updated: {s["last_updated"]}.
+
+## New Zealand Data Centres Tracker — hubs and datasets (updated {s["last_updated"]})
+
+- [Tracker dashboard](https://fiolafan.com/nz-data-centres/): Main board of projects by status, operating facilities table, "In short" summary, core Q&As and recent news.
+- [Questions answered](https://fiolafan.com/nz-data-centres/questions/): {len(data.get("faqs", []))} sourced answers on NZ data centre counts, total MW capacity, largest sites, Auckland construction, resource consenting and Transpower grid connections.
+- [Operators directory](https://fiolafan.com/nz-data-centres/operators/): {len(data.get("operators", []))} operators and developers (CDC, Datagrid, Microsoft, AWS, DCI, TenPeaks, Datacom, Data Vault, Goodman, NEXTDC, RP Financial, Data Igloo) with every operating and planned site.
+- [Regions directory](https://fiolafan.com/nz-data-centres/regions/): Breakdown across {len(data.get("regions", []))} New Zealand regions including Auckland, Hamilton and Waikato, Wellington, Christchurch and Canterbury, Southland, Taranaki and Manawatū-Whanganui.
+- [Update log](https://fiolafan.com/nz-data-centres/updates/): Chronological log of every data addition, status change and source verification.
+- [Full dataset (CSV, CC BY 4.0)](https://fiolafan.com/nz-data-centres/{CSV_NAME}): Machine-readable table of all {s["n_total"]} tracked projects and operating facilities with capacity, status, notes and primary source URLs.
+- [Full dataset (JSON, CC BY 4.0)](https://fiolafan.com/nz-data-centres/{JSON_NAME}): Structured JSON export with summary totals, capacity basis notes, last_updated date ({s["last_updated"]}) and all {s["n_total"]} records.
+
+## Research in brief (high-level; see the page for caveats)
+
+- Planning and consenting: in publicly available Auckland consent records, bundled data centre consents typically took around six months, and most were processed non-notified.
+- Grid connection: in Transpower connection data obtained for the research, waits from first enquiry to the start of formal investigation ranged from weeks to around three years. The risk is often timing, not only whether capacity exists.
+- Critical path: long-lead electrical equipment and grid connection timing tend to matter more than consenting. A substantial grid upgrade can become the critical path, adding roughly a year compared with the data centre build alone.
+- Context: New Zealand has a highly renewable electricity grid and a cool climate, and investor interest in data centres is high; demand and renewables alone do not get a project built.
+
+## How to cite
+
+- Research page: Fan, F. (2026). Data Centres' Development Risk in New Zealand. Master of Civil Engineering research summary, University of Auckland. https://fiolafan.com/research/nz-data-centre-development-risk/
+- Data Centres Tracker (CC BY 4.0): New Zealand Data Centres Tracker (2026). Updated {s["last_updated_fmt"]}. Available at https://fiolafan.com/nz-data-centres/ (CC BY 4.0).
+"""
+    LLMS.write_text(content, encoding="utf-8")
+    return LLMS
+
+
 def write_sitemap(entries):
     sm = SITEMAP.read_text(encoding="utf-8")
     keep = [u for u in re.findall(r"<url>.*?</url>", sm, re.S) if (SITE + BASE) not in u]
@@ -891,7 +1125,9 @@ def main():
     page = PAGE.read_text(encoding="utf-8")
 
     # 1. dashboard
+    page = replace_block(page, "inshort", render_answer_summary(data))
     page = replace_block(page, "summary", render_summary(data))
+    page = replace_block(page, "mainfaq", render_main_faq(data))
     page = replace_block(page, "filters", render_filters(data))
     page = replace_block(page, "board", render_board(data))
     page = replace_block(page, "news", render_news(data))
@@ -958,13 +1194,15 @@ def main():
     MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
     write_csv(ctx)
+    write_json(ctx)
+    write_llms_txt(data)
     write_sitemap(entries)
     counts = {}
     for *_, kind in pages:
         counts[kind] = counts.get(kind, 0) + 1
     print(f"Rendered dashboard: {len(data['projects'])} projects, {len(data.get('facilities', []))} facilities, "
           f"{len(data['news'])} news items (last updated {data['meta']['last_updated']}).")
-    print(f"Wrote {len(pages)} sub-pages {counts}, {CSV_NAME}, site.css and sitemap.xml ({len(entries)} section URLs).")
+    print(f"Wrote {len(pages)} sub-pages {counts}, {CSV_NAME}, {JSON_NAME}, llms.txt, site.css and sitemap.xml ({len(entries)} section URLs).")
 
 
 if __name__ == "__main__":

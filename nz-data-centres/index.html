@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fiolafan.com/nz-data-centres/">
     <meta property="og:locale" content="en_NZ">
-    <meta property="og:updated_time" content="2026-12-14">
+    <meta property="og:updated_time" content="2026-12-21">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="New Zealand Data Centres: NZ Data Centre Projects and News Tracker">
     <meta name="twitter:description" content="New-build and expansion data centre projects across New Zealand, with capacity (MW), status and source links, plus recent industry news.">
@@ -32,7 +32,7 @@
       "name": "New Zealand Data Centres: Projects and News Tracker",
       "description": "Tracker of New Zealand data centre projects (new builds and expansions) and recent news, with capacity in MW, status and source links.",
       "inLanguage": "en-NZ",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-21",
       "isPartOf": {
         "@type": "WebSite",
         "name": "fiolafan.com",
@@ -132,7 +132,7 @@
       "@type": "Dataset",
       "@id": "https://fiolafan.com/nz-data-centres/#dataset",
       "name": "New Zealand data centre projects and facilities",
-      "description": "Hand-compiled dataset of 13 New Zealand data centre projects (new builds and expansions) and 13 operating facilities: operator, region, location, status, capacity in MW as published, status notes and a public source link for every row. Updated weekly.",
+      "description": "Hand-compiled dataset of 13 New Zealand data centre projects (new builds and expansions) and 15 operating facilities: operator, region, location, status, capacity in MW as published, status notes and a public source link for every row. Updated weekly.",
       "url": "https://fiolafan.com/nz-data-centres/",
       "keywords": [
         "New Zealand",
@@ -146,7 +146,7 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
       "inLanguage": "en-NZ",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-21",
       "spatialCoverage": {
         "@type": "Place",
         "name": "New Zealand"
@@ -171,7 +171,61 @@
         {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
-          "contentUrl": "https://fiolafan.com/nz-data-centres/data.json"
+          "contentUrl": "https://fiolafan.com/nz-data-centres/nz-data-centres.json"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fiolafan.com/nz-data-centres/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many data centres are there in New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 21 Dec 2026, this tracker documents 15 operating facility entries (covering 25 individual sites once TenPeaks' 11-site network is counted) and 13 new-build or expansion projects, each linked to a public primary source. There is no official government count; industry directories list between 18 and 67 sites depending on whether small telco exchanges and edge rooms are included (BMI counted 62 in Q3 2026)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much data centre capacity does New Zealand have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 21 Dec 2026, disclosed operating capacity in this tracker totals 148 MW across 8 operating entries with published figures (7 operating entries including Microsoft, AWS, DCI AKL01, Datacom Highbrook and Data Vault do not disclose MW). BMI estimated 172 MW of live capacity in Q3 2026. In the project pipeline, 340 MW of disclosed design capacity is under construction, 265 MW is in consenting, and 112 MW is disclosed across planned projects (figures reflect each operator's stated basis; substation MVA is not summed with MW)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the largest data centre in New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 21 Dec 2026, the largest operating data centre with a published figure is CDC Data Centres Hobsonville Campus Two in Auckland at 54 MW operating capacity. The largest project under construction is Datagrid Makarewa AI data centre campus in Southland at 300 MW design capacity (240 MW IT in its consent summary; 360 MVA substation agreement with Transpower), followed by CDC Data Centres and Contact Energy's proposed 250 MW Stratford project in Taranaki."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which data centres and operators are in Auckland?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 21 Dec 2026, Auckland accounts for 10 operating facility entries and 10 tracked expansion or new-build projects. Major Auckland operators include CDC Data Centres (98 MW operating across Silverdale Campus One and Hobsonville Campuses One and Two), Microsoft (New Zealand North region at Westgate), AWS (Asia Pacific New Zealand Region), DCI Data Centers (AKL01 operating; AKL02 staged build in Albany), TenPeaks Data Centres (South/Takanini, Central/Aotea, North/Dairy Flat), Datacom (Orbit and Highbrook), Data Vault, Goodman NZ, NEXTDC and RP Financial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which data centres are under construction in New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 21 Dec 2026, 3 projects are under construction (340 MW disclosed design capacity): Datagrid's Makarewa AI data centre campus in Southland (300 MW design; earthworks underway and Transpower substation agreement signed Dec 2026), DCI Data Centers' staged AKL02 campus in Albany, Auckland (40 MW ultimate design; Stage 1 of 10 MW data hall / 5 MW fitted out completed, site still listed under Sites In Development by DCI), and Microsoft's second Westgate data centre in Auckland (capacity not disclosed; Icon Construction building for 2028 completion)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are operators building data centres in New Zealand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of 21 Dec 2026, developers cite New Zealand's high-renewable electricity grid, cool climate, subsea fibre connectivity, and local sovereign cloud demand from Microsoft, AWS and domestic operators. However, grid connection queues (Transpower reported nearly 6,000 MW of data centre connection inquiries, with 1,830 MW at application stage or beyond in December 2026) and resource consenting remain the main delivery bottlenecks."
+          }
         }
       ]
     },
@@ -793,6 +847,23 @@
           .dc-side .profile-name { font-size: 1.5em; }
           .dc-side .sidebar-section h3 { display: none; }
         }
+
+        /* In-short answer block, embedded FAQ, citation box */
+        .inshort { background: #F4F9F8; border-left: 4px solid var(--primary-color); border-radius: 6px; padding: 16px 20px; margin: 18px 0 24px; line-height: 1.65; font-size: 0.96em; color: var(--text-dark); }
+        .inshort strong.kicker { display: block; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color); margin-bottom: 6px; }
+        .inshort p { margin: 0 0 8px; }
+        .inshort p:last-child { margin-bottom: 0; }
+        .inshort .inshort-note { font-size: 0.86em; color: var(--text-light); }
+        .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .faq-card { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 18px 20px; border-top: 3px solid var(--secondary-color); }
+        .faq-card h3 { font-size: 1.02em; color: var(--primary-color); margin: 0 0 8px; line-height: 1.35; }
+        .faq-card p { font-size: 0.92em; line-height: 1.6; color: var(--text-dark); margin: 0 0 10px; }
+        .faq-card .faq-more { font-size: 0.86em; font-weight: 600; color: var(--accent-color); text-decoration: none; }
+        .faq-card .faq-more:hover { text-decoration: underline; }
+        .cite-box { margin-top: 20px; background: #F7F9FA; border: 1px solid #DCE4E7; border-radius: 8px; padding: 14px 18px; font-size: 0.9em; line-height: 1.55; }
+        .cite-box strong { color: var(--primary-color); }
+        .cite-box code { display: block; margin-top: 6px; padding: 8px 10px; background: var(--white); border: 1px solid #E2E8EA; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--text-dark); white-space: pre-wrap; user-select: all; }
+        @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
     </style>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -806,7 +877,7 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
             <p class="profile-name"><a href="/nz-data-centres/">NZ Data Centres</a></p>
             <p class="profile-title">Projects, operators, consents and power, compiled from public sources</p>
         </div>
-        <nav class="sidebar-section" aria-label="Section"><h3>Explore</h3><ul class="skill-list"><li class="skill-item"><a class="toc-link" href="/nz-data-centres/">Dashboard</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/questions/">Questions</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/operators/">Operators</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/regions/">Regions</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/updates/">Updates</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/nz-data-centres.csv">Download CSV</a></li></ul></nav>
+        <nav class="sidebar-section" aria-label="Section"><h3>Explore</h3><ul class="skill-list"><li class="skill-item"><a class="toc-link" href="/nz-data-centres/">Dashboard</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/questions/">Questions</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/operators/">Operators</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/regions/">Regions</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/updates/">Updates</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/nz-data-centres.csv">Download CSV</a></li><li class="skill-item"><a class="toc-link" href="/nz-data-centres/nz-data-centres.json">Download JSON</a></li></ul></nav>
         <div class="sidebar-section side-related"><h3>Related</h3><ul class="skill-list"><li class="skill-item"><a class="toc-link" href="/research/nz-data-centre-development-risk/">Research: data centre development risk</a></li></ul></div>
         <p class="back-link"><a href="/">&larr; fiolafan.com home</a></p>
     </aside>
@@ -820,13 +891,19 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
             <p class="disclaimer">Compiled by hand from public sources only: company releases, regulator documents and news reports. Summaries are my own words; follow the links for the original reporting. This is a personal project. The views are my own and do not represent any employer.</p>
         </header>
 
+        <section id="in-short" aria-label="In short">
+<!--BEGIN:inshort-->
+<div class="inshort"><strong class="kicker">In short &middot; Updated 21 Dec 2026</strong><p>As of 21 Dec 2026, this tracker documents <strong>28 entries</strong> across New Zealand: <strong>15 operating facility entries</strong> (totalling <strong>148 MW</strong> of disclosed operating capacity across 8 entries with published figures, including TenPeaks&rsquo; 11-site portfolio; 7 operating entries such as Microsoft, AWS and DCI AKL01 do not disclose MW) and <strong>13 new-build or expansion projects</strong> &mdash; <strong>3 under construction</strong> (340 MW disclosed design capacity, including DCI AKL02 staged build), <strong>2 in consenting</strong> (265 MW), and <strong>8 planned</strong> (112 MW disclosed across projects with published figures). The largest operating facility with published capacity is <strong>CDC Data Centres Hobsonville Campus Two (54 MW operating, Auckland)</strong>, and the largest project under construction is <strong>Datagrid Makarewa AI data centre campus (300 MW design, Southland)</strong> (followed by CDC &amp; Contact&rsquo;s proposed 250 MW Stratford project).</p><p class="inshort-note">Capacity basis note: operator figures mix operating capacity, IT load, design capacity and campus potential; substation MVA ratings are never summed with MW. Download the structured dataset as <a href="/nz-data-centres/nz-data-centres.csv" download>CSV</a> or <a href="/nz-data-centres/nz-data-centres.json" download>JSON</a> (CC BY 4.0).</p></div>
+<!--END:inshort-->
+        </section>
+
         <section id="summary" aria-label="Summary">
             <div class="stat-row">
 <!--BEGIN:summary-->
 <div class="stat"><div class="big">13</div><div class="lbl"><strong>Projects tracked</strong><br>New builds and expansions</div></div>
 <div class="stat"><div class="big">717 MW</div><div class="lbl"><strong>Announced capacity</strong><br>Indicative; see notes below</div></div>
-<div class="stat"><div class="big">2</div><div class="lbl"><strong>Under construction</strong><br>Projects with works underway</div></div>
-<div class="stat"><div class="big">14 Dec 2026</div><div class="lbl"><strong>Last updated</strong><br>Data checked against sources</div></div>
+<div class="stat"><div class="big">3</div><div class="lbl"><strong>Under construction</strong><br>Projects with works underway</div></div>
+<div class="stat"><div class="big">21 Dec 2026</div><div class="lbl"><strong>Last updated</strong><br>Data checked against sources</div></div>
 <!--END:summary-->
             </div>
         </section>
@@ -836,9 +913,9 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
 <div class="xgrid"><a class="xtile" href="/nz-data-centres/questions/"><strong>Questions answered</strong><span>11 common questions, from how many data centres NZ has to how they connect to the grid</span></a>
 <a class="xtile" href="/nz-data-centres/operators/"><strong>Operators</strong><span>12 operators and developers, with every site they run or plan</span></a>
 <a class="xtile" href="/nz-data-centres/regions/"><strong>Regions</strong><span>Auckland, Hamilton, Wellington, Christchurch, Southland and more (7 regions)</span></a>
-<a class="xtile" href="#facilities"><strong>Operating data centres</strong><span>13 operating facilities with published capacity</span></a>
+<a class="xtile" href="#facilities"><strong>Operating data centres</strong><span>15 operating facilities with published capacity</span></a>
 <a class="xtile" href="/nz-data-centres/updates/"><strong>Update log</strong><span>What changed in the data, and when</span></a>
-<a class="xtile" href="/nz-data-centres/nz-data-centres.csv" download><strong>Download the data (CSV)</strong><span>All 26 projects and facilities, free to reuse with attribution (CC BY 4.0)</span></a></div>
+<a class="xtile" href="/nz-data-centres/nz-data-centres.csv" download><strong>Download the data (CSV / JSON)</strong><span>All 28 projects and facilities in CSV (and JSON below), CC BY 4.0</span></a></div>
 <!--END:explore-->
         </section>
 
@@ -854,11 +931,12 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
             </div>
             <div class="board" id="board">
 <!--BEGIN:board-->
-<div class="col" data-col="under_construction"><div class="col-head s-under_construction"><h3>Under construction</h3><span>2 projects &middot; 300 MW</span></div>
+<div class="col" data-col="under_construction"><div class="col-head s-under_construction"><h3>Under construction</h3><span>3 projects &middot; 340 MW</span></div>
 <article class="pcard s-under_construction" id="datagrid-makarewa"><h4 class="pname"><a href="/nz-data-centres/datagrid-makarewa/">Makarewa AI data centre campus</a></h4><p class="pop" translate="no">Datagrid</p><p class="ploc">Makarewa, Southland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">300 MW</dd></div><div><dt>Type</dt><dd>New build</dd></div></dl><p class="pnote">Horizontal works began 18 August 2026. Consented March 2026; full build still subject to a final investment decision.</p><p class="pnote muted">Design capacity in Datagrid&#x27;s November 2026 release; earlier releases said 280 MW, and the council consent summary says up to 240 MW of IT capacity. Grid substation equipment is rated 360 MVA.</p><p class="ptarget">First phase targeted for 2028</p><div class="pfoot"><span class="pdate">Last update: 14 Dec 2026</span><a class="pmore" href="/nz-data-centres/datagrid-makarewa/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.datagrid.nz/pr1-rc" target="_blank" rel="noopener">Source: Datagrid &#8599;</a></div></article>
-<article class="pcard s-under_construction" id="microsoft-westgate-second"><h4 class="pname"><a href="/nz-data-centres/microsoft-westgate-second/">Second Westgate data centre (NZ North region expansion)</a></h4><p class="pop" translate="no">Microsoft</p><p class="ploc">Westgate, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">n/a</dd></div><div><dt>Type</dt><dd>Expansion</dd></div></dl><p class="pnote">Construction began in September 2026, in front of Microsoft&#x27;s first Westgate data centre.</p><p class="pnote muted">Microsoft has not published a capacity for the second building.</p><p class="ptarget">Completion due 2028</p><div class="pfoot"><span class="pdate">Last update: 25 Nov 2026</span><a class="pmore" href="/nz-data-centres/microsoft-westgate-second/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/" target="_blank" rel="noopener">Source: NZ Herald &#8599;</a></div></article></div>
+<article class="pcard s-under_construction" id="microsoft-westgate-second"><h4 class="pname"><a href="/nz-data-centres/microsoft-westgate-second/">Second Westgate data centre (NZ North region expansion)</a></h4><p class="pop" translate="no">Microsoft</p><p class="ploc">Westgate, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">n/a</dd></div><div><dt>Type</dt><dd>Expansion</dd></div></dl><p class="pnote">Construction began in September 2026, in front of Microsoft&#x27;s first Westgate data centre.</p><p class="pnote muted">Microsoft has not published a capacity for the second building.</p><p class="ptarget">Completion due 2028</p><div class="pfoot"><span class="pdate">Last update: 25 Nov 2026</span><a class="pmore" href="/nz-data-centres/microsoft-westgate-second/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/" target="_blank" rel="noopener">Source: NZ Herald &#8599;</a></div></article>
+<article class="pcard s-under_construction" id="dci-akl02"><h4 class="pname"><a href="/nz-data-centres/dci-akl02/">AKL02</a></h4><p class="pop" translate="no">DCI Data Centers</p><p class="ploc">North Shore, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">40 MW design (Stage 1: 10 MW / 5 MW fitted out)</dd></div><div><dt>Type</dt><dd>Expansion (staged build)</dd></div></dl><p class="pnote">Staged build: Stage 1 (10 MW data hall, 5 MW fitted out) completed per RDT Pacific; DCI still lists AKL02 under Sites In Development with construction underway toward the 40 MW ultimate design.</p><p class="pnote muted">First stage provides 10 MW of data hall capacity (5 MW fitted out, completed in 2025 per RDT Pacific). The 40 MW figure is ultimate campus design capacity, not live operating IT load.</p><div class="pfoot"><span class="pdate">Last update: 21 Dec 2026</span><a class="pmore" href="/nz-data-centres/dci-akl02/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/" target="_blank" rel="noopener">Source: RDT Pacific &#8599;</a></div></article></div>
 <div class="col" data-col="consenting"><div class="col-head s-consenting"><h3>Consenting</h3><span>2 projects &middot; 265 MW</span></div>
-<article class="pcard s-consenting" id="cdc-contact-stratford"><h4 class="pname"><a href="/nz-data-centres/cdc-contact-stratford/">Stratford data centre</a></h4><p class="pop" translate="no">CDC Data Centres &amp; Contact Energy</p><p class="ploc">Stratford, Taranaki</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">250 MW</dd></div><div><dt>Type</dt><dd>New build</dd></div></dl><p class="pnote">Resource consent application lodged with Stratford District Council on 9 November 2026; independent commissioner appointed.</p><p class="pnote muted">Proposed project scale.</p><p class="ptarget">Final investment decision targeted for mid-to-late 2027</p><div class="pfoot"><span class="pdate">Last update: 14 Dec 2026</span><a class="pmore" href="/nz-data-centres/cdc-contact-stratford/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.stratford.govt.nz/our-services/resource-consents" target="_blank" rel="noopener">Source: Stratford District Council &#8599;</a></div></article>
+<article class="pcard s-consenting" id="cdc-contact-stratford"><h4 class="pname"><a href="/nz-data-centres/cdc-contact-stratford/">Stratford data centre</a></h4><p class="pop" translate="no">CDC Data Centres &amp; Contact Energy</p><p class="ploc">Stratford, Taranaki</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">250 MW</dd></div><div><dt>Type</dt><dd>New build</dd></div></dl><p class="pnote">Resource consent lodged with Stratford District Council (9 Nov 2026); independent commissioner appointed, no notification decision yet. Opponents (Energy Watch Taranaki, Climate Justice Taranaki, and a 9 Dec 2026 petition) seek public notification.</p><p class="pnote muted">Proposed project scale.</p><p class="ptarget">Final investment decision targeted for mid-to-late 2027</p><div class="pfoot"><span class="pdate">Last update: 14 Dec 2026</span><a class="pmore" href="/nz-data-centres/cdc-contact-stratford/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.stratford.govt.nz/our-services/resource-consents" target="_blank" rel="noopener">Source: Stratford District Council &#8599;</a></div></article>
 <article class="pcard s-consenting" id="rp-financial-wynyard"><h4 class="pname"><a href="/nz-data-centres/rp-financial-wynyard/">Wynyard Quarter data centre (100 Halsey Street)</a></h4><p class="pop" translate="no">RP Financial</p><p class="ploc">Wynyard Quarter, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">15 MW IT capacity</dd></div><div><dt>Type</dt><dd>New build</dd></div></dl><p class="pnote">Substantive fast-track application found complete on 13 November 2026 and passed to the panel convener.</p><p class="pnote muted">Standalone data centre (Building 2) in a mixed office and data centre fast-track proposal.</p><p class="ptarget">Buildings 1–3 programmed for 2028–2030</p><div class="pfoot"><span class="pdate">Last update: 27 Nov 2026</span><a class="pmore" href="/nz-data-centres/rp-financial-wynyard/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.fasttrack.govt.nz/projects/100-halsey-street" target="_blank" rel="noopener">Source: Fast-track (EPA) &#8599;</a></div></article></div>
 <div class="col" data-col="planned"><div class="col-head s-planned"><h3>Planned</h3><span>8 projects &middot; 112 MW</span></div>
 <article class="pcard s-planned" id="cdc-silverdale-expansion"><h4 class="pname"><a href="/nz-data-centres/cdc-silverdale-expansion/">Silverdale Campus One expansion</a></h4><p class="pop" translate="no">CDC Data Centres</p><p class="ploc">Silverdale, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">22 MW now, 60 MW+ planned</dd></div><div><dt>Type</dt><dd>Expansion</dd></div></dl><p class="pnote">Expansion announced by CDC; no construction start publicly confirmed.</p><p class="pnote muted">CDC says the campus provides 22 MW of operating capacity and is expected to grow to 60 MW+.</p><div class="pfoot"><span class="pdate"></span><a class="pmore" href="/nz-data-centres/cdc-silverdale-expansion/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://cdc.com/locations/new-zealand/" target="_blank" rel="noopener">Source: CDC Data Centres &#8599;</a></div></article>
@@ -869,8 +947,8 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
 <article class="pcard s-planned" id="nextdc-ak1"><h4 class="pname"><a href="/nz-data-centres/nextdc-ak1/">AK1 central Auckland</a></h4><p class="pop" translate="no">NEXTDC</p><p class="ploc">Central Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">15 MW</dd></div><div><dt>Type</dt><dd>New build</dd></div></dl><p class="pnote">On hold. Consent application withdrawn in October 2026; NEXTDC has paused uncontracted development projects.</p><p class="pnote muted">Planned total of about 15 MW.</p><div class="pfoot"><span class="pdate">Last update: 29 Oct 2026</span><a class="pmore" href="/nz-data-centres/nextdc-ak1/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.businessdesk.co.nz/infrastructure/nextdc-puts-auckland-data-centre-on-hold-amid-capital-review/3S7W3OWBCRE45BF3I4AD7TBVMY/" target="_blank" rel="noopener">Source: BusinessDesk &#8599;</a></div></article>
 <article class="pcard s-planned" id="data-vault-north-shore"><h4 class="pname"><a href="/nz-data-centres/data-vault-north-shore/">North Shore data centre</a></h4><p class="pop" translate="no">Data Vault</p><p class="ploc">North Shore, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">3 MW</dd></div><div><dt>Type</dt><dd>New build (fit-out of acquired building)</dd></div></dl><p class="pnote">Building secured; fit-out scheduled to begin in 2027.</p><p class="pnote muted">Part of a programme targeting about 6 MW of additional capacity across Auckland, Hamilton and Wellington.</p><p class="ptarget">First stage due in the second half of 2027</p><div class="pfoot"><span class="pdate">Last update: 20 Oct 2026</span><a class="pmore" href="/nz-data-centres/data-vault-north-shore/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html" target="_blank" rel="noopener">Source: Reseller News &#8599;</a></div></article>
 <article class="pcard s-planned" id="data-igloo-karioi"><h4 class="pname"><a href="/nz-data-centres/data-igloo-karioi/">Karioi data centre campus (former pulp mill)</a></h4><p class="pop" translate="no">Data Igloo</p><p class="ploc">Karioi, Ruapehu District</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">n/a</dd></div><div><dt>Type</dt><dd>New build</dd></div></dl><p class="pnote">Site bought for a planned data centre campus; no data centre consent application has been reported.</p><p class="pnote muted">No capacity published. The site has an existing grid connection (two Transpower transformers, 120 MVA in total).</p><div class="pfoot"><span class="pdate">Last update: 31 Oct 2026</span><a class="pmore" href="/nz-data-centres/data-igloo-karioi/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.nzherald.co.nz/whanganui-chronicle/news/data-igloo-buys-karioi-mill-site-for-data-centre-and-wood-pellet-factory/5QVRZL3KNFDSNOVZU3DSGNRXGE/" target="_blank" rel="noopener">Source: NZ Herald &#8599;</a></div></article></div>
-<div class="col" data-col="operational"><div class="col-head s-operational"><h3>Operational</h3><span>1 project &middot; 40 MW</span></div>
-<article class="pcard s-operational" id="dci-akl02"><h4 class="pname"><a href="/nz-data-centres/dci-akl02/">AKL02</a></h4><p class="pop" translate="no">DCI Data Centers</p><p class="ploc">North Shore, Auckland</p><dl class="pfacts"><div><dt>Capacity</dt><dd class="cap">40 MW ultimate design</dd></div><div><dt>Type</dt><dd>Expansion (staged build)</dd></div></dl><p class="pnote">First stage complete (RDT Pacific). DCI lists AKL02 under sites in development, with construction underway.</p><p class="pnote muted">First stage provides 10 MW of data hall capacity (5 MW fitted out). Figure is the ultimate design, not added capacity.</p><div class="pfoot"><span class="pdate"></span><a class="pmore" href="/nz-data-centres/dci-akl02/">Consent, builder, power and timeline &rarr;</a><a class="psrc" href="https://www.rdtpacific.co.nz/project/dci-data-centers-akl02/" target="_blank" rel="noopener">Source: RDT Pacific &#8599;</a></div></article></div>
+<div class="col" data-col="operational"><div class="col-head s-operational"><h3>Operational</h3><span>0 projects</span></div>
+<p class="empty">No projects in this status.</p></div>
 <!--END:board-->
             </div>
         </section>
@@ -881,7 +959,9 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
 <!--BEGIN:facilities-->
 <div class="tbl-wrap"><table class="dtable"><thead><tr><th>Facility</th><th>Operator</th><th>Location</th><th>Capacity</th><th>Source</th></tr></thead><tbody>
 <tr><td><a href="/nz-data-centres/cdc-hobsonville-campus-two/">Hobsonville Campus Two</a></td><td translate="no">CDC Data Centres</td><td>Hobsonville, Auckland</td><td class="num">54 MW operating</td><td><a href="https://cdc.com/locations/new-zealand/" target="_blank" rel="noopener">CDC Data Centres &#8599;</a></td></tr>
+<tr><td><a href="/nz-data-centres/tenpeaks-operating-portfolio/">TenPeaks operating network (11 facilities nationwide)</a></td><td translate="no">TenPeaks Data Centres</td><td>Nationwide (11 sites; anchored by Auckland campuses)</td><td class="num">23 MW+ (11 sites aggregate)</td><td><a href="https://www.datacenterdynamics.com/en/news/spark-nz-completes-sale-of-data-center-business-unit-renamed-to-tenpeaks/" target="_blank" rel="noopener">DCD (citing Spark) &#8599;</a></td></tr>
 <tr><td><a href="/nz-data-centres/cdc-hobsonville-campus-one/">Hobsonville Campus One</a></td><td translate="no">CDC Data Centres</td><td>Hobsonville, Auckland</td><td class="num">22 MW operating</td><td><a href="https://cdc.com/locations/new-zealand/" target="_blank" rel="noopener">CDC Data Centres &#8599;</a></td></tr>
+<tr><td><a href="/nz-data-centres/cdc-silverdale-campus-one/">Silverdale Campus One</a></td><td translate="no">CDC Data Centres</td><td>Silverdale, Auckland</td><td class="num">22 MW operating</td><td><a href="https://cdc.com/locations/new-zealand/" target="_blank" rel="noopener">CDC Data Centres &#8599;</a></td></tr>
 <tr><td><a href="/nz-data-centres/datacom-kapua-hamilton/">Kapua data centre</a></td><td translate="no">Datacom</td><td>Hamilton, Waikato</td><td class="num">14 MW</td><td><a href="https://datacom.com/nz/en/products/data-centres/locations/kapua-hamilton" target="_blank" rel="noopener">Datacom &#8599;</a></td></tr>
 <tr><td><a href="/nz-data-centres/datacom-orbit-albany/">Orbit data centre</a></td><td translate="no">Datacom</td><td>Albany, Auckland</td><td class="num">10 MW</td><td><a href="https://datacom.com/nz/en/products/data-centres/locations/orbit-auckland" target="_blank" rel="noopener">Datacom &#8599;</a></td></tr>
 <tr><td><a href="/nz-data-centres/datacom-abel-wellington/">Abel data centre</a></td><td translate="no">Datacom</td><td>Central Wellington</td><td class="num">2 MW</td><td><a href="https://datacom.com/nz/en/products/data-centres/locations/abel-wellington" target="_blank" rel="noopener">Datacom &#8599;</a></td></tr>
@@ -895,6 +975,21 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
 <tr><td><a href="/nz-data-centres/data-vault-wellington/">Wellington data centre (former Vital site)</a></td><td translate="no">Data Vault</td><td>Wellington</td><td class="num">Not disclosed</td><td><a href="https://www.reseller.co.nz/article/4236899/data-vault-to-build-north-shore-data-centre-with-11-launch-partners-onboard.html" target="_blank" rel="noopener">Reseller News &#8599;</a></td></tr>
 </tbody></table></div>
 <!--END:facilities-->
+        </section>
+
+        <section id="faq" style="margin-top:60px;">
+            <h2>Key questions answered</h2>
+<!--BEGIN:mainfaq-->
+<div class="faq-grid">
+<article class="faq-card"><h3>How many data centres are there in New Zealand?</h3><p>As of 21 Dec 2026, this tracker documents 15 operating facility entries (covering 25 individual sites once TenPeaks&#x27; 11-site network is counted) and 13 new-build or expansion projects, each linked to a public primary source. There is no official government count; industry directories list between 18 and 67 sites depending on whether small telco exchanges and edge rooms are included (BMI counted 62 in Q3 2026).</p><a class="faq-more" href="/nz-data-centres/questions/how-many-data-centres-in-new-zealand/">See full count comparison &rarr;</a></article>
+<article class="faq-card"><h3>How much data centre capacity does New Zealand have?</h3><p>As of 21 Dec 2026, disclosed operating capacity in this tracker totals 148 MW across 8 operating entries with published figures (7 operating entries including Microsoft, AWS, DCI AKL01, Datacom Highbrook and Data Vault do not disclose MW). BMI estimated 172 MW of live capacity in Q3 2026. In the project pipeline, 340 MW of disclosed design capacity is under construction, 265 MW is in consenting, and 112 MW is disclosed across planned projects (figures reflect each operator&#x27;s stated basis; substation MVA is not summed with MW).</p><a class="faq-more" href="/nz-data-centres/questions/new-zealand-data-centre-capacity-mw/">See capacity breakdown &amp; caveats &rarr;</a></article>
+<article class="faq-card"><h3>What is the largest data centre in New Zealand?</h3><p>As of 21 Dec 2026, the largest operating data centre with a published figure is CDC Data Centres Hobsonville Campus Two in Auckland at 54 MW operating capacity. The largest project under construction is Datagrid Makarewa AI data centre campus in Southland at 300 MW design capacity (240 MW IT in its consent summary; 360 MVA substation agreement with Transpower), followed by CDC Data Centres and Contact Energy&#x27;s proposed 250 MW Stratford project in Taranaki.</p><a class="faq-more" href="/nz-data-centres/questions/largest-data-centre-in-new-zealand/">Compare New Zealand&#x27;s largest sites &rarr;</a></article>
+<article class="faq-card"><h3>Which data centres and operators are in Auckland?</h3><p>As of 21 Dec 2026, Auckland accounts for 10 operating facility entries and 10 tracked expansion or new-build projects. Major Auckland operators include CDC Data Centres (98 MW operating across Silverdale Campus One and Hobsonville Campuses One and Two), Microsoft (New Zealand North region at Westgate), AWS (Asia Pacific New Zealand Region), DCI Data Centers (AKL01 operating; AKL02 staged build in Albany), TenPeaks Data Centres (South/Takanini, Central/Aotea, North/Dairy Flat), Datacom (Orbit and Highbrook), Data Vault, Goodman NZ, NEXTDC and RP Financial.</p><a class="faq-more" href="/nz-data-centres/regions/auckland/">Browse all Auckland data centres &rarr;</a></article>
+<article class="faq-card"><h3>Which data centres are under construction in New Zealand?</h3><p>As of 21 Dec 2026, 3 projects are under construction (340 MW disclosed design capacity): Datagrid&#x27;s Makarewa AI data centre campus in Southland (300 MW design; earthworks underway and Transpower substation agreement signed Dec 2026), DCI Data Centers&#x27; staged AKL02 campus in Albany, Auckland (40 MW ultimate design; Stage 1 of 10 MW data hall / 5 MW fitted out completed, site still listed under Sites In Development by DCI), and Microsoft&#x27;s second Westgate data centre in Auckland (capacity not disclosed; Icon Construction building for 2028 completion).</p><a class="faq-more" href="/nz-data-centres/questions/data-centre-construction-auckland/">See Auckland construction details &rarr;</a></article>
+<article class="faq-card"><h3>Why are operators building data centres in New Zealand?</h3><p>As of 21 Dec 2026, developers cite New Zealand&#x27;s high-renewable electricity grid, cool climate, subsea fibre connectivity, and local sovereign cloud demand from Microsoft, AWS and domestic operators. However, grid connection queues (Transpower reported nearly 6,000 MW of data centre connection inquiries, with 1,830 MW at application stage or beyond in December 2026) and resource consenting remain the main delivery bottlenecks.</p><a class="faq-more" href="/nz-data-centres/questions/data-centre-power-grid-connection-nz/">How grid connections work in NZ &rarr;</a></article>
+</div>
+<div class="cite-box"><strong>How to cite this dataset (CC BY 4.0):</strong> Free to quote and reuse with attribution.<code>New Zealand Data Centres Tracker (2026). Updated 21 Dec 2026. Available at https://fiolafan.com/nz-data-centres/ (CC BY 4.0).</code></div>
+<!--END:mainfaq-->
         </section>
 
         <section id="news" style="margin-top:60px;">
@@ -931,9 +1026,9 @@ posthog.init('phc_3GVU4iRzAeiro80Z8FPanyb1fkuAKo0M4TdkKtgvVNv',{api_host:'https:
             <h2>Notes on the data</h2>
             <div class="notes" id="notes-body">
 <!--BEGIN:notes-->
-<p>Capacity figures are as publicly stated by each operator or in the linked source. They mix IT load and design capacity, and some are campus potentials, so the total is indicative only. Projects with no published capacity are counted in the project total but not in the MW total.</p>
+<p>Capacity figures are as publicly stated by each operator or linked primary source. Operator figures may represent IT load, design capacity, or campus potential; substation MVA ratings are never summed with MW. Projects or facilities with no published MW figure are counted in facility/project totals but excluded from MW sums.</p>
 <!--END:notes-->
-                <p>Entries are added only when a public source can be linked. Fields with no published figure show &ldquo;n/a&rdquo; rather than an estimate. The full dataset is free to download as a <a href="/nz-data-centres/nz-data-centres.csv">CSV file</a> (CC BY 4.0), and every change is recorded in the <a href="/nz-data-centres/updates/">update log</a>.</p>
+                <p>Entries are added only when a public source can be linked. Fields with no published figure show &ldquo;n/a&rdquo; rather than an estimate. The full dataset is free to download as <a href="/nz-data-centres/nz-data-centres.csv" download>CSV</a> or <a href="/nz-data-centres/nz-data-centres.json" download>JSON</a> (CC BY 4.0), and every change is recorded in the <a href="/nz-data-centres/updates/">update log</a>.</p>
             </div>
         </section>
     </main>
