@@ -617,6 +617,32 @@ sup.cite a { text-decoration: none; }
   .kv div { grid-template-columns: 1fr; gap: 2px; }
   .plist { grid-template-columns: 1fr; }
 }
+
+        /* === Mobile section header (dashboard + sub-pages); desktop sidebar unchanged === */
+        .dc-side .side-home { display: none; }
+        @media (max-width: 992px) {
+          .dc-side { padding: 14px 18px 14px; }
+          .dc-side .profile-section { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; text-align: left; }
+          .dc-side .profile-name { font-size: 1.55em; line-height: 1.05; margin-bottom: 0; }
+          .dc-side .profile-title { display: none; }
+          .dc-side .side-home { display: inline-block; flex: none; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.92); text-decoration: none; padding: 4px 11px; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; line-height: 1.3; }
+          .dc-side .sidebar-section { margin-bottom: 0; }
+          .dc-side .sidebar-section h3 { display: none; }
+          .dc-side nav.sidebar-section .skill-list { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+          .dc-side nav.sidebar-section .skill-item { margin: 0; padding: 5px 12px; font-size: 13px; line-height: 1.35; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.10); }
+          .dc-side nav.sidebar-section .skill-item:nth-child(n+6) { display: none; }
+          .dc-side .skill-item:hover, .dc-side .skill-item:active, .dc-side .skill-item:focus, .dc-side .skill-item:focus-within { transform: none; }
+          .dc-side .side-related, .dc-side .back-link { display: none; }
+          .main-content.dash { padding: 24px 18px 24px; }
+          .dash header .eyebrow { margin-bottom: 6px; }
+          h1.page-title { font-size: 2.2em; margin-bottom: 12px; }
+          .dash .lede { font-size: 1.02em; line-height: 1.65; }
+          .dash .disclaimer { margin-bottom: 18px; padding: 10px 14px; }
+          .inshort { padding: 14px 16px; margin: 14px 0 18px; font-size: 0.95em; }
+          .stat-row { gap: 10px; margin-bottom: 18px; }
+          .stat { padding: 12px 14px; }
+          html, body { overflow-x: clip; }
+        }
 """
 
 DASH_CSS = r"""
@@ -680,6 +706,7 @@ class Shell:
             '        <div class="profile-section">\n'
             f'            <p class="profile-name"><a href="{BASE}">NZ Data Centres</a></p>\n'
             '            <p class="profile-title">Projects, operators, consents and power, compiled from public sources</p>\n'
+            '            <a class="side-home" href="/">&larr; Home</a>\n'
             '        </div>\n'
             f'        <nav class="sidebar-section" aria-label="Section"><h3>Explore</h3><ul class="skill-list">{lis}</ul></nav>\n'
             '        <div class="sidebar-section side-related"><h3>Related</h3><ul class="skill-list"><li class="skill-item">'
