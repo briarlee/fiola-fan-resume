@@ -180,7 +180,7 @@
       "status": "under_construction",
       "status_note": "Construction began in September 2026, in front of Microsoft's first Westgate data centre.",
       "target": "Completion due 2028",
-      "last_update": "2026-11-25",
+      "last_update": "2026-12-21",
       "source_name": "NZ Herald",
       "source_url": "https://www.nzherald.co.nz/business/microsoft-building-a-second-massive-data-centre-at-aucklands-westgate-tech-insider/premium/FRRTHFEVDNGKRHJVG23NFUJQP4/",
       "region": "auckland",
@@ -199,6 +199,10 @@
         {
           "name": "B2B News: Microsoft's second Westgate data centre (25 Nov 2026)",
           "url": "https://b2bnews.co.nz/news/microsofts-second-1bn-westgate-data-centre-who-plans/"
+        },
+        {
+          "name": "B2B News: Microsoft builds a second Auckland data centre at Westgate (19 Dec 2026)",
+          "url": "https://b2bnews.co.nz/articles/microsoft-second-auckland-data-centre-consent/"
         }
       ],
       "owner": "Microsoft. The building expands its New Zealand North datacentre region. [1]",
@@ -210,15 +214,27 @@
         {
           "stage": "Floor area (consent documents)",
           "value": "10,879.8 m² over two storeys [1]"
+        },
+        {
+          "stage": "Building consent scope (2 Oct 2026)",
+          "value": "Administrative building and 8 data halls (4 per level); $290 million project value [4]"
         }
       ],
-      "consent": "Auckland Council granted consent without public notification. The council said it assessed the application against the Resource Management Act and the Auckland Unitary Plan rules that decide whether notification is needed. [1]",
+      "consent": "Auckland Council granted resource consent without public notification, saying the development's effects were assessed as 'no more than minor' under the Resource Management Act and the Auckland Unitary Plan. [1][4] An earlier building consent issued in August 2025 covered bulk earthworks for what council records call 'Microsoft Data Centre AKL03', and a building consent issued on 2 October 2026 lists a two-storey data centre with a project value of $290 million, covering an administrative building and eight data halls (four on each level). [4]",
       "contractor": "Icon Construction is building the facility, according to the NZ Herald and B2B News. [1][3] Microsoft's construction page gives an Icon email address for community questions. [2]",
       "power": "Microsoft has not published a power figure. The NZ Herald reports that the building will have its own power supply and backup, separate from the first data centre, for failover and redundancy. [1]",
       "timeline": [
         {
+          "date": "2025-08",
+          "text": "Auckland Council issues building consent for bulk earthworks on the site, referred to in council records as 'Microsoft Data Centre AKL03'. [4]"
+        },
+        {
           "date": "2026-09",
           "text": "Construction starts. Works include site establishment, piling, earthworks, excavation, concrete and crane work. [2]"
+        },
+        {
+          "date": "2026-10-02",
+          "text": "Auckland Council issues building consent for the two-storey data centre (administrative building and eight data halls, four per level; $290 million project value). [4]"
         },
         {
           "date": "2026-11-24",
@@ -235,7 +251,7 @@
         "data-centre-resource-consent-nz"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "cdc-contact-stratford",
@@ -246,17 +262,17 @@
       "type": "New build",
       "capacity_mw": 250,
       "capacity_label": "250 MW",
-      "capacity_note": "Proposed project scale.",
+      "capacity_note": "Proposed project scale (~250 MW); LINZ Overseas Investment Office decision (case 202600686, published 17 Dec 2026) specifies a minimum of 120 MW and up to approximately 240–280 MW of IT capacity load.",
       "status": "consenting",
-      "status_note": "Resource consent lodged with Stratford District Council (9 Nov 2026); independent commissioner appointed, no notification decision yet. Opponents (Energy Watch Taranaki, Climate Justice Taranaki, and a 9 Dec 2026 petition) seek public notification.",
+      "status_note": "Overseas Investment Office consent granted 4 Nov 2026 (published 17 Dec 2026) for land acquisition and business establishment, passing the national interest test. Resource consent lodged with Stratford District Council (9 Nov 2026); independent commissioner appointed, no notification decision yet. Opponents (Energy Watch Taranaki, Climate Justice Taranaki, and a 9 Dec 2026 petition) seek public notification.",
       "target": "Final investment decision targeted for mid-to-late 2027",
-      "last_update": "2026-12-14",
+      "last_update": "2026-12-21",
       "source_name": "Stratford District Council",
       "source_url": "https://www.stratford.govt.nz/our-services/resource-consents",
       "region": "taranaki",
       "h1": "Stratford data centre (CDC and Contact Energy): 250 MW plan, consent and timeline",
       "seo_title": "Stratford Data Centre (CDC and Contact Energy): 250 MW Consent Status",
-      "summary": "CDC Data Centres and Contact Energy propose a 250 MW data centre at Stratford in Taranaki, beside Contact's retired Taranaki Combined Cycle gas power station. The resource consent application was lodged with Stratford District Council on 9 November 2026, and a final investment decision is targeted for mid-to-late 2027.",
+      "summary": "CDC Data Centres and Contact Energy propose a hyperscale data centre at Stratford in Taranaki, beside Contact's retired Taranaki Combined Cycle gas power station. Overseas Investment Office consent was granted on 4 November 2026 (published 17 December 2026) for a facility with a minimum of 120 MW and up to approximately 240–280 MW of IT capacity load. A resource consent application was lodged with Stratford District Council on 9 November 2026, and a final investment decision is targeted for mid-to-late 2027.",
       "sources": [
         {
           "name": "Stratford District Council: Resource consents (data centre application)",
@@ -277,19 +293,35 @@
         {
           "name": "MinterEllisonRuddWatts: Bring your own power (legal update, 2 Dec 2026)",
           "url": "https://minterellison.co.nz/insights/bring-your-own-power-how-data-centre-reform-can-impact-the-energy-sector"
+        },
+        {
+          "name": "LINZ: Overseas investment decision for case 202600686 — Contact Energy Limited and CDC Data Centres NZ Limited (decided 4 Nov 2026, published 17 Dec 2026)",
+          "url": "https://www.linz.govt.nz/our-work/overseas-investment-regulation/decisions/2026-11/202600686"
+        },
+        {
+          "name": "NZ Herald: CDC and Contact clear a hurdle for their proposed Taranaki data centre (20 Dec 2026)",
+          "url": "https://www.nzherald.co.nz/business/cdc-and-contact-clear-a-hurdle-for-their-proposed-taranaki-data-centre-with-a-surprise-minimum-tech-insider/premium/BVM2ZARS4JHHHHIWMDMS3X3THI/"
         }
       ],
       "owner": "A proposed joint development of Contact Energy and CDC Data Centres. CDC is part-owned by Infratil. [3]",
       "capacity_stages": [
         {
-          "stage": "Proposed",
+          "stage": "Proposed (media / Contact)",
           "value": "250 MW [2]"
+        },
+        {
+          "stage": "OIO consent IT capacity range",
+          "value": "Minimum 120 MW, up to approx. 240–280 MW IT load [6]"
         }
       ],
-      "consent": "Stratford District Council received the application on 9 November 2026. [1] The proposal needs land use and subdivision consents. An independent commissioner has been appointed, and no decision on public notification had been made when the council last updated its page. [1][2] The council has published the assessment of environmental effects and its appendices. These include written approvals from Transpower, PowerCo and NZTA, plus civil, flood, traffic, acoustic and ecological reports. [1] Energy Watch Taranaki and Climate Justice Taranaki have asked the district and regional councils to notify the applications publicly. [3] On 9 December 2026 the Stratford People Against Data Centres group presented councillors with a petition, said to have hundreds of signatures, asking for the application to be publicly notified. The mayor said the independent commissioner, not elected members, will decide the application, and the council agreed to pass the petition to the commissioner. [4]",
-      "contractor": "Not publicly disclosed. Contact says the build could create about 600 construction jobs at peak. [2]",
+      "consent": "On 4 November 2026 (published 17 December 2026), Toitū Te Whenua Land Information New Zealand granted Overseas Investment Office consent (case 202600686) to Contact Energy and CDC Data Centres NZ to establish a business and acquire a leasehold (and subsequently freehold) interest in Stratford land subdivided from a wider 464-hectare dairy farm, whose remainder is being developed into a solar farm. The application passed both the benefit-to-New-Zealand and national interest assessments, and LINZ noted that resource consent is still required before development. [6][7] Stratford District Council received the resource consent application on 9 November 2026. [1] The proposal needs land use and subdivision consents. An independent commissioner has been appointed, and no decision on public notification had been made when the council last updated its page. [1][2] The council has published the assessment of environmental effects and its appendices. These include written approvals from Transpower, PowerCo and NZTA, plus civil, flood, traffic, acoustic and ecological reports. [1] Energy Watch Taranaki and Climate Justice Taranaki have asked the district and regional councils to notify the applications publicly. [3] On 9 December 2026 the Stratford People Against Data Centres group presented councillors with a petition, said to have hundreds of signatures, asking for the application to be publicly notified. The mayor said the independent commissioner, not elected members, will decide the application, and the council agreed to pass the petition to the commissioner. [4]",
+      "contractor": "Not publicly disclosed. The OIO decision cites approximately 600 roles during construction and at least 100 direct ongoing operational jobs. [2][6]",
       "power": "The site is next to Contact's existing grid connection at the retired TCC plant. Contact also has 500 MW of consented grid-scale batteries there and a proposed solar farm. [3] A closed-loop water cooling system is proposed. [2][3] A December 2026 legal update from MinterEllisonRuddWatts named the project, alongside Datagrid's Makarewa campus, as an example of how proposed 'bring your own power' rules for large data centres could affect the energy sector. [5]",
       "timeline": [
+        {
+          "date": "2026-11-04",
+          "text": "LINZ grants Overseas Investment Office consent (case 202600686; published 17 December 2026) for land acquisition and business establishment, specifying a minimum 120 MW and up to approx. 240–280 MW IT capacity load. [6][7]"
+        },
         {
           "date": "2026-11-09",
           "text": "Resource consent application lodged with Stratford District Council. [1]"
@@ -982,6 +1014,22 @@
     }
   ],
   "news": [
+    {
+      "headline": "CDC and Contact Energy win OIO consent for Stratford data centre",
+      "source_name": "LINZ (Overseas Investment Office)",
+      "date": "2026-12-17",
+      "summary": "LINZ published its 4 November 2026 decision (case 202600686) granting Contact Energy and CDC Data Centres NZ consent to acquire land in Stratford for a hyperscale data centre with a minimum 120 MW and up to approx. 240–280 MW of IT capacity load. Resource consent is still required.",
+      "url": "https://www.linz.govt.nz/our-work/overseas-investment-regulation/decisions/2026-11/202600686",
+      "tag": "Consenting"
+    },
+    {
+      "headline": "Auckland Council building consent lists $290m project value and eight data halls for Microsoft's second Westgate data centre",
+      "source_name": "B2B News",
+      "date": "2026-12-19",
+      "summary": "Council records show a 2 October 2026 building consent for a two-storey data centre with eight data halls and a $290 million project value, following an August 2025 bulk earthworks consent referencing 'Microsoft Data Centre AKL03'.",
+      "url": "https://b2bnews.co.nz/articles/microsoft-second-auckland-data-centre-consent/",
+      "tag": "Projects"
+    },
     {
       "headline": "Datagrid signs Transpower agreement to connect Makarewa campus to the grid",
       "source_name": "Datagrid",
@@ -2922,6 +2970,14 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-21",
+      "title": "Weekly update: Stratford OIO consent published, Microsoft Westgate AKL03 building consent details",
+      "items": [
+        "Updated {{rec:cdc-contact-stratford|Stratford data centre}}: LINZ published Overseas Investment Office decision 202600686 (decided 4 November 2026, published 17 December 2026) granting Contact Energy and CDC Data Centres NZ consent to acquire land and establish the business, disclosing a minimum 120 MW and up to approx. 240–280 MW of IT capacity load (resource consent from Stratford District Council is still pending).",
+        "Updated {{rec:microsoft-westgate-second|Microsoft's second Westgate data centre}}: added Auckland Council building consent details reported on 19 December 2026 — an August 2025 bulk earthworks consent referring to 'Microsoft Data Centre AKL03' and a 2 October 2026 building consent listing a $290 million project value, administrative building, and eight data halls across two levels."
+      ]
+    },
     {
       "date": "2026-12-21",
       "title": "Data accuracy and machine-readability update: operating totals reconciled, DCI AKL02 reclassified, JSON dataset added",
