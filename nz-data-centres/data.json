@@ -2,8 +2,9 @@
   "meta": {
     "title": "New Zealand Data Centre Tracker",
     "last_updated": "2026-12-21",
-    "capacity_note": "Capacity figures are as publicly stated by each operator or linked primary source. Operator figures may represent IT load, design capacity, or campus potential; substation MVA ratings are never summed with MW. Projects or facilities with no published MW figure are counted in facility/project totals but excluded from MW sums.",
-    "site_url": "https://fiolafan.com/nz-data-centres/"
+    "capacity_note": "Capacity figures are as publicly stated by each operator or linked primary source. Operator figures may represent IT load, design capacity, or campus potential; substation MVA ratings are never summed with MW. Projects or facilities with no published MW figure are counted in facility/project totals but excluded from MW sums. Planned total: the 112 MW shown for the 8 planned projects sums only the 6 planned projects with a disclosed MW figure (15 + 15 + 40 + 24 + 15 + 3). CDC Silverdale Campus One expansion (labelled “22 MW now, 60 MW+ planned”) is left out of that sum because it is an expansion of an operating campus already counted at 22 MW in the operating table, and CDC gives only a “60 MW+” campus potential; Data Igloo Karioi has no published MW figure. Announced project capacity of 717 MW = 340 MW under construction + 265 MW consenting + 112 MW planned. It mixes IT load, design capacity and campus potential, so it is indicative only.",
+    "site_url": "https://fiolafan.com/nz-data-centres/",
+    "inclusion_note": "Inclusion scope: the 15 operating entries cover named commercial, colocation and hyperscale data centre facilities in New Zealand that publish a capacity figure or have recent public updates. One entry, the TenPeaks operating network, groups 11 sites. Small regional telecommunications exchanges, enterprise server rooms and micro edge or DNS nodes are not included; broader directories that count them reach 60 or more sites. Operating data centres that later appear as expansion projects (for example CDC Silverdale Campus One and DCI AKL02) are listed in the operating table and, for the expansion, in the project tracker."
   },
   "statuses": [
     {
@@ -35,7 +36,7 @@
       "capacity_label": "300 MW",
       "capacity_note": "Design capacity in Datagrid's November 2026 release; earlier releases said 280 MW, and the council consent summary says up to 240 MW of IT capacity. Grid substation equipment is rated 360 MVA.",
       "status": "under_construction",
-      "status_note": "Horizontal works began 18 August 2026. Consented March 2026; full build still subject to a final investment decision.",
+      "status_note": "Horizontal works began 18 August 2026. Consented March 2026; full build still subject to a final investment decision. Datagrid's CEO has said the company expects to reach a final investment decision most probably in early 2027 (W.Media, 9 December 2026).",
       "target": "First phase targeted for 2028",
       "last_update": "2026-12-14",
       "source_name": "Datagrid",
@@ -76,6 +77,10 @@
         {
           "name": "DCD: Datagrid signs deal with Transpower to build substation (9 Dec 2026)",
           "url": "https://www.datacenterdynamics.com/en/news/datagrid-signs-deal-with-transpower-to-build-substation-for-planned-300mw-data-center-campus-in-southland-new-zealand/"
+        },
+        {
+          "name": "W.Media: Datagrid signs Transpower agreement for 360MVA grid connection (9 Dec 2026)",
+          "url": "https://w.media/datagrid-signs-transpower-agreement-for-360mva-grid-connection/"
         }
       ],
       "owner": "Datagrid Holding Group NZ Ltd. Mercury bought a 12.7% stake for US$30 million in July 2026, and Meridian Energy bought 11.27% for US$30 million in November 2026. [1]",
@@ -146,6 +151,10 @@
           "text": "Transpower Development Agreement signed for the on-site 220/33 kV grid substation. [7][8]"
         },
         {
+          "date": "2026-12-09",
+          "text": "W.Media reports that Datagrid CEO Remi Galasso previously said the company expected to reach a final investment decision in the coming months, most probably early 2027. [9]"
+        },
+        {
           "date": "2027",
           "text": "Transpower construction on site due to start early 2027; first transformer commissioning scheduled for late 2027. [7]"
         },
@@ -165,7 +174,7 @@
         "data-centres-south-island"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-14"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "microsoft-westgate-second",
@@ -702,9 +711,9 @@
       "capacity_label": "24 MW IT load",
       "capacity_note": "Design IT load per consent documents reported by BusinessDesk.",
       "status": "planned",
-      "status_note": "Resource consent granted 11 February 2026; a 32 MVA power connection works agreement is signed. Goodman has not committed to building.",
+      "status_note": "Resource consent granted 11 February 2026; a 32 MVA power connection works agreement is signed. In its 23 November 2026 interim results Goodman said demolition is complete and earthworks have commenced, committed an additional $10 million to detailed design, and described a measured approach that keeps the site's option for future data centre use. Goodman has not committed to building.",
       "target": "On-site power connection expected in the first half of 2028",
-      "last_update": "2026-11-12",
+      "last_update": "2026-11-23",
       "source_name": "BusinessDesk",
       "source_url": "https://www.businessdesk.co.nz/infrastructure/goodman-nz-eyes-data-centre-opportunity-at-penrose/LOXPXMMCWFGTTIBK5M7PNWIDFY/",
       "region": "auckland",
@@ -719,6 +728,10 @@
         {
           "name": "Goodman NZ: Annual Meeting address, NZX release (27 Jul 2026, PDF)",
           "url": "https://media.businessdesk.co.nz/file/x2Qq2otv.pdf"
+        },
+        {
+          "name": "Goodman NZ: Interim results for the six months to 30 September 2026, NZX announcement via BusinessDesk (23 Nov 2026)",
+          "url": "https://www.businessdesk.co.nz/nzx-announcements/goodman-nz-prop-staple/484160/"
         }
       ],
       "owner": "Goodman NZ, the NZX-listed property group. [1]",
@@ -749,6 +762,10 @@
           "text": "Goodman's annual meeting: preliminary design and infrastructure works committed, and the 32 MVA works agreement signed. [2]"
         },
         {
+          "date": "2026-11-23",
+          "text": "Interim results: demolition complete and earthworks commenced at Penrose Industrial Estate, power on track for the first half of 2028; an additional $10 million committed to detailed design and other workstreams, with a measured approach to the data centre opportunity. [3]"
+        },
+        {
           "date": "2028",
           "text": "On-site power connection expected in the first half of 2028. [2]"
         }
@@ -759,7 +776,7 @@
         "data-centre-resource-consent-nz"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "rp-financial-wynyard",
@@ -854,9 +871,9 @@
       "capacity_label": "15 MW",
       "capacity_note": "Planned total of about 15 MW.",
       "status": "planned",
-      "status_note": "On hold. Consent application withdrawn in October 2026; NEXTDC has paused uncontracted development projects.",
+      "status_note": "On hold. Consent application withdrawn in October 2026. At its 20 November 2026 AGM, NEXTDC said uncontracted development projects and new land acquisitions remain on hold, to be considered only with customer contracts at returns above its cost of capital, sufficiently advanced power and planning, and incremental funding in place.",
       "target": "",
-      "last_update": "2026-10-29",
+      "last_update": "2026-11-20",
       "source_name": "BusinessDesk",
       "source_url": "https://www.businessdesk.co.nz/infrastructure/nextdc-puts-auckland-data-centre-on-hold-amid-capital-review/3S7W3OWBCRE45BF3I4AD7TBVMY/",
       "region": "auckland",
@@ -871,6 +888,10 @@
         {
           "name": "BusinessDesk: NextDC puts Auckland data centre on hold (28 Oct 2026)",
           "url": "https://www.businessdesk.co.nz/infrastructure/nextdc-puts-auckland-data-centre-on-hold-amid-capital-review/3S7W3OWBCRE45BF3I4AD7TBVMY/"
+        },
+        {
+          "name": "NEXTDC: 2026 AGM – Chairman and CEO's Address, ASX release (20 Nov 2026, PDF)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03164247-2A1711791"
         }
       ],
       "owner": "NEXTDC, listed on the ASX. [1]",
@@ -895,6 +916,10 @@
         {
           "date": "2026-10-21",
           "text": "NEXTDC market update puts all new development projects and land acquisitions on hold. [2]"
+        },
+        {
+          "date": "2026-11-20",
+          "text": "AGM addresses: uncontracted development projects and new land acquisitions remain on hold, to be considered only when supported by customer contracts at returns above the cost of capital, where power and planning are sufficiently advanced, and where incremental funding is in place. [3]"
         }
       ],
       "related_faqs": [
@@ -902,7 +927,7 @@
         "data-centre-construction-auckland"
       ],
       "record_type": "project",
-      "last_checked": "2026-12-08"
+      "last_checked": "2026-12-21"
     },
     {
       "id": "data-vault-north-shore",
@@ -1197,6 +1222,30 @@
       "summary": "Newly formed TenPeaks, spun out of Spark, said it operates 23 MW across 11 facilities and has a development pipeline of more than 130 MW on owned land.",
       "url": "https://www.reseller.co.nz/article/4137537/tenpeaks-reveals-investment-plans-following-spark-spinoff.html",
       "tag": "Investment"
+    },
+    {
+      "headline": "Cisco Umbrella DNS goes live at a new edge data centre in Auckland",
+      "source_name": "Cisco Community",
+      "date": "2026-12-16",
+      "summary": "Cisco says Umbrella DNS went live at its new edge data centre in Auckland on 16 December 2026, making Auckland the 49th DNS data centre in the Umbrella global network. This is a DNS edge node, not a large commercial or colocation facility, and its capacity is not disclosed; it is listed here as news only and is not counted among the operating facilities.",
+      "url": "https://community.cisco.com/t5/umbrella-announcements/umbrella-dns-now-available-in-auckland-new-zealand/ta-p/5590728",
+      "tag": "Edge/DNS"
+    },
+    {
+      "headline": "Simon Bridges calls for a national data centre strategy",
+      "source_name": "NZ Herald (opinion)",
+      "date": "2026-12-10",
+      "summary": "In an NZ Herald opinion piece, Auckland Business Chamber chief executive Simon Bridges argues that New Zealand needs more data centres and says that, while the Government has a national AI strategy, it needs something similar specifically for data centres.",
+      "url": "https://www.nzherald.co.nz/nz/new-zealand-needs-more-data-centres-to-grow-our-economy-well-be-paying-for-them-regardless-simon-bridges/premium/WHMV5GE6YFGH7FL4QMCJSAHYYE/",
+      "tag": "Policy"
+    },
+    {
+      "headline": "University of Auckland researchers call for a national AI infrastructure plan",
+      "source_name": "University of Auckland",
+      "date": "2026-12-10",
+      "summary": "A University of Auckland commentary by Dr Kerry McInerney, Dr Karly Burch and Dr Nicole Wegner says that without a clearly articulated national plan for responsible AI data centre development, New Zealand could be locked into an unsustainable future, and calls for a clear national AI infrastructure plan.",
+      "url": "https://www.auckland.ac.nz/en/news/2026/12/10/nz-extraction-site-big-tech.html",
+      "tag": "Policy"
     }
   ],
   "facilities": [
@@ -2306,7 +2355,8 @@
         {
           "h2": "What this site tracks",
           "paras": [
-            "This dataset currently lists {n_projects} new-build and expansion projects and {n_facilities} operating facilities, each with a linked source. See the {{dash:|dashboard}} or download the {{csv:|full CSV}}."
+            "This dataset currently lists {n_projects} new-build and expansion projects and {n_facilities} operating facility entries, each with a linked source. See the {{dash:|dashboard}} or download the {{csv:|full CSV}}.",
+            "Inclusion scope for the {n_facilities} operating entries: named commercial, colocation and hyperscale data centre facilities with a published capacity or recent public updates. One entry, the TenPeaks operating network, groups 11 sites. Small regional telecommunications exchanges, enterprise server rooms and micro edge or DNS nodes are not included; broader directories that count them reach 60 or more sites. For example, the Cisco Umbrella DNS edge data centre that went live in Auckland on 16 December 2026 is recorded in the news feed only, not as an operating facility."
           ]
         }
       ],
@@ -2845,7 +2895,8 @@
         {
           "h2": "This dataset",
           "paras": [
-            "The operating facilities listed here publish {fac_mw} MW between them. The projects tracked on the {{dash:|dashboard}} add up to {proj_mw} MW of announced capacity, which mixes IT load, design capacity and campus potential, so treat it as indicative."
+            "The operating facilities listed here publish {fac_mw} MW between them. The projects tracked on the {{dash:|dashboard}} add up to {proj_mw} MW of announced capacity, which mixes IT load, design capacity and campus potential, so treat it as indicative.",
+            "Of the projects on the dashboard, the 8 planned projects show 112 MW. That figure sums the 6 planned projects with a disclosed MW figure (15 + 15 + 40 + 24 + 15 + 3). The CDC Silverdale Campus One expansion (“22 MW now, 60 MW+ planned”) adds nothing to it, because it expands an operating campus already counted at 22 MW in the operating table and CDC gives only a “60 MW+” campus potential. Data Igloo Karioi has no published MW figure. Announced project capacity of 717 MW = 340 MW under construction + 265 MW consenting + 112 MW planned."
           ]
         }
       ],
@@ -2970,6 +3021,18 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-21",
+      "title": "Tracker refinements: status headings, scope and planned-total notes, public updates",
+      "items": [
+        "Hid status groups with no projects in the project tracker (the empty “Operational” group and its filter). Each remaining group keeps its own visible heading above its cards.",
+        "Explained the planned total: 112 MW sums the 6 planned projects with a disclosed MW figure; the CDC Silverdale Campus One expansion is excluded to avoid double-counting an operating campus. Announced project capacity of 717 MW = 340 + 265 + 112.",
+        "Stated the inclusion scope for the 15 operating entries: named commercial, colocation and hyperscale facilities with published capacity or recent public updates, excluding small telco exchanges, enterprise server rooms and micro edge or DNS nodes.",
+        "Added news: Cisco Umbrella DNS edge data centre live in Auckland (16 December 2026, news only), Simon Bridges calling for a national data centre strategy (10 December 2026), and University of Auckland researchers calling for a national AI infrastructure plan (10 December 2026).",
+        "Updated {{rec:goodman-penrose|Goodman Penrose}} with the 23 November 2026 interim results (demolition complete, earthworks commenced, additional $10 million for detailed design; still planned), {{rec:datagrid-makarewa|Datagrid Makarewa}} with the CEO's expectation of a final investment decision most probably in early 2027, and {{rec:nextdc-ak1|NEXTDC AK1}} with the 20 November 2026 AGM statement on paused uncontracted projects.",
+        "Added published research findings on Auckland consenting timelines and Transpower connection waits to the “Why are operators building data centres in New Zealand?” answer."
+      ]
+    },
     {
       "date": "2026-12-21",
       "title": "Weekly update: Stratford OIO consent published, Microsoft Westgate AKL03 building consent details",

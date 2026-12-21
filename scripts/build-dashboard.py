@@ -265,7 +265,8 @@ def build_main_faq_items(data):
             "q": "How many data centres are there in New Zealand?",
             "a": (f"As of {d_str}, this tracker documents {s['n_facilities']} operating facility entries "
                   f"(covering 25 individual sites once TenPeaks' 11-site network is counted) and {s['n_projects']} new-build or expansion projects, "
-                  "each linked to a public primary source. There is no official government count; industry directories list between 18 and 67 sites depending on whether small telco exchanges and edge rooms are included (BMI counted 62 in Q3 2026)."),
+                  "each linked to a public primary source. Inclusion scope: the operating entries cover named commercial, colocation and hyperscale data centre facilities with published capacity or recent public updates (the TenPeaks entry groups 11 sites); "
+                  "small regional telco exchanges, enterprise server rooms and micro edge or DNS nodes are excluded. There is no official government count; industry directories list between 18 and 67 sites depending on whether such small sites are included (BMI counted 62 in Q3 2026)."),
             "href": q_url("how-many-data-centres-in-new-zealand"),
             "link_text": "See full count comparison",
         },
@@ -274,7 +275,9 @@ def build_main_faq_items(data):
             "a": (f"As of {d_str}, disclosed operating capacity in this tracker totals {fmt_mw(s['op_mw'])} MW across {s['n_op_disclosed']} operating entries with published figures "
                   f"({s['n_op_undisclosed']} operating entries including Microsoft, AWS, DCI AKL01, Datacom Highbrook and Data Vault do not disclose MW). "
                   f"BMI estimated 172 MW of live capacity in Q3 2026. In the project pipeline, {fmt_mw(s['uc_mw'])} MW of disclosed design capacity is under construction, "
-                  f"{fmt_mw(s['con_mw'])} MW is in consenting, and {fmt_mw(s['plan_mw'])} MW is disclosed across planned projects (figures reflect each operator's stated basis; substation MVA is not summed with MW)."),
+                  f"{fmt_mw(s['con_mw'])} MW is in consenting, and {fmt_mw(s['plan_mw'])} MW is disclosed across planned projects (figures reflect each operator's stated basis; substation MVA is not summed with MW). "
+                  f"The {fmt_mw(s['plan_mw'])} MW planned figure sums the 6 planned projects with a disclosed MW figure (15 + 15 + 40 + 24 + 15 + 3); the CDC Silverdale Campus One expansion (22 MW now, 60 MW+ planned) is excluded because it expands an operating campus already counted at 22 MW, and Data Igloo Karioi has no published MW figure. "
+                  f"Announced project capacity totals {fmt_mw(s['uc_mw'] + s['con_mw'] + s['plan_mw'])} MW = {fmt_mw(s['uc_mw'])} + {fmt_mw(s['con_mw'])} + {fmt_mw(s['plan_mw'])}."),
             "href": q_url("new-zealand-data-centre-capacity-mw"),
             "link_text": "See capacity breakdown & caveats",
         },
@@ -307,9 +310,13 @@ def build_main_faq_items(data):
         {
             "q": "Why are operators building data centres in New Zealand?",
             "a": (f"As of {d_str}, developers cite New Zealand's high-renewable electricity grid, cool climate, subsea fibre connectivity, and local sovereign cloud demand from Microsoft, AWS and domestic operators. "
-                  "However, grid connection queues (Transpower reported nearly 6,000 MW of data centre connection inquiries, with 1,830 MW at application stage or beyond in December 2026) and resource consenting remain the main delivery bottlenecks."),
-            "href": q_url("data-centre-power-grid-connection-nz"),
-            "link_text": "How grid connections work in NZ",
+                  "However, grid connection queues (Transpower reported nearly 6,000 MW of data centre connection inquiries, with 1,830 MW at application stage or beyond in December 2026) and resource consenting remain the main delivery bottlenecks. "
+                  "Research findings (Master's research summary, University of Auckland, 2026): in the publicly available Auckland consent records reviewed, bundled consents typically took around six months, and most were processed non-notified; "
+                  "in the Transpower connection data obtained for the research, waits from first enquiry to the start of formal investigation ranged from weeks to around three years. "
+                  "Scope: the consent evidence covers publicly available Auckland records only, not every council, and the connection data has gaps. "
+                  "See the accompanying research note on NZ data centre consenting and grid-connection timelines."),
+            "href": "/research/nz-data-centre-development-risk/",
+            "link_text": "Read the research note",
         },
     ]
 
@@ -356,6 +363,8 @@ def render_summary(data):
 def render_filters(data):
     chips = ['<button type="button" class="chip is-active" data-status="all" aria-pressed="true">All</button>']
     for sid in STATUS_ORDER:
+        if not any(p["status"] == sid for p in data["projects"]):
+            continue
         chips.append(
             f'<button type="button" class="chip" data-status="{esc(sid)}" aria-pressed="false">{esc(status_label(data, sid))}</button>'
         )
@@ -403,17 +412,33 @@ def render_board(data):
     cols = []
     for sid in STATUS_ORDER:
         ps = [p for p in data["projects"] if p["status"] == sid]
+        if not ps:
+            continue  # never render an empty status group
         mw = total_mw(ps)
         meta = f"{len(ps)} project{'s' if len(ps) != 1 else ''}"
         if mw:
             meta += f" &middot; {fmt_mw(mw)} MW"
-        body = "\n".join(render_card(p, data) for p in ps) if ps else '<p class="empty">No projects in this status.</p>'
+        body = "\n".join(render_card(p, data) for p in ps)
         cols.append(
             f'<div class="col" data-col="{esc(sid)}">'
             f'<div class="col-head s-{esc(sid)}"><h3>{esc(status_label(data, sid))}</h3><span>{meta}</span></div>\n'
+            f"{planned_footnote(ps) if sid == 'planned' else ''}"
             f"{body}</div>"
         )
     return "\n".join(cols)
+
+
+def planned_footnote(ps):
+    """Explain the planned MW sum: rows without a numeric MW are excluded (see meta.capacity_note)."""
+    known = [p for p in ps if p.get("capacity_mw") is not None]
+    unknown = [p for p in ps if p.get("capacity_mw") is None]
+    if not unknown:
+        return ""
+    parts = " + ".join(fmt_mw(p["capacity_mw"]) for p in known)
+    skipped = "; ".join(f'{p["operator"]} {p["name"]} (&ldquo;{esc(p["capacity_label"] or "n/a")}&rdquo;)' for p in unknown)
+    return (f'<p class="col-note">The {fmt_mw(total_mw(ps))} MW planned total sums the {len(known)} planned projects with a disclosed MW figure '
+            f'({parts}). Not included: {skipped}. Expansions of operating campuses are not added here, to avoid double-counting capacity already in the operating table, '
+            f'and projects with no published MW figure cannot be summed. See <a href="#notes">notes on the data</a>.</p>\n')
 
 
 def render_news(data):
@@ -1161,7 +1186,10 @@ def main():
     page = replace_block(page, "explore", render_explore(data))
     page = replace_block(page, "facilities", render_facilities_table(data))
     page = replace_block(page, "ldjson", render_ldjson(data))
-    page = replace_block(page, "notes", "<p>" + esc(data["meta"]["capacity_note"]) + "</p>")
+    notes_html = "<p>" + esc(data["meta"]["capacity_note"]) + "</p>"
+    if data["meta"].get("inclusion_note"):
+        notes_html += "\n<p>" + esc(data["meta"]["inclusion_note"]) + "</p>"
+    page = replace_block(page, "notes", notes_html)
     page = re.sub(r'(<meta property="og:updated_time" content=")[^"]*(")', rf"\g<1>{data['meta']['last_updated']}\g<2>", page)
     PAGE.write_text(page, encoding="utf-8")
 

@@ -510,6 +510,8 @@
         
         .col-head.s-planned { border-bottom-color: #90A4AE; }
         .col-head.s-operational { border-bottom-color: var(--primary-color); }
+        .col-note { grid-column: 1 / -1; font-size: 0.86em; line-height: 1.55; color: var(--text-light); margin: -6px 0 0; }
+        .col-note a { color: var(--primary-color); }
         .pcard { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 16px 14px; border-left: 4px solid var(--secondary-color); display: flex; flex-direction: column; }
         .pcard.s-under_construction { border-left-color: var(--accent-color); }
         .pcard.s-consenting { border-left-color: var(--secondary-color); }
