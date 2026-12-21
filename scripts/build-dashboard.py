@@ -770,7 +770,10 @@ class Shell:
     <meta property="og:type" content="article">
     <meta property="og:url" content="{esc(canonical)}">
     <meta property="og:locale" content="en_NZ">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{SITE}/assets/og-nz-data-centres.png">
+    <meta property="og:image:alt" content="New Zealand Data Centres Tracker">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{SITE}/assets/og-nz-data-centres.png">
     <script type="application/ld+json">
 {json.dumps(graph, indent=1, ensure_ascii=False)}
     </script>
@@ -894,17 +897,39 @@ def build_record(ctx, shell, r):
     return path, title, shell.render(path, title, desc, "\n".join(body), ld, crumbs)
 
 
+def glance_html(ctx, recs, label):
+    """Compact data-driven summary so region/operator pages are not thin."""
+    if not recs:
+        return ""
+    parts = []
+    for sid in STATUS_ORDER:
+        part = [x for x in recs if x["status"] == sid]
+        if part:
+            m = total_mw(part)
+            parts.append(f'{len(part)} {esc(status_label(ctx.data, sid).lower())}' + (f' ({fmt_mw(m)} MW published, mixed measures)' if m else ''))
+    ops = sorted({x["operator_group"] for x in recs})
+    links = "".join(f'<li><a href="{esc(rec_url(x["id"]))}">{esc(x["name"])}</a></li>' for x in recs)
+    faqs = "".join(f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a></li>' for q in list(ctx.faqs.values())[:5])
+    return ('        <section><h2>At a glance</h2>'
+            f'<p>{esc(label)} currently lists {len(recs)} site{"s" if len(recs)!=1 else ""} and project{"s" if len(recs)!=1 else ""} from {len(ops)} operator{"s" if len(ops)!=1 else ""}: '
+            + "; ".join(parts) + '. Capacity figures are only shown where an operator, regulator or council has published them; MVA is never added to MW, and unpublished values are labelled "Not publicly disclosed".</p>'
+            f'<ul class="blist">{links}</ul>'
+            f'<h3>Related questions</h3><ul class="blist">{faqs}</ul></section>')
+
+
 def build_operator(ctx, shell, o):
     recs = sort_recs([x for x in ctx.records.values() if x["operator_group"] == o["group"]])
     n = len(o.get("sources", []))
     mw = total_mw(recs)
     projects = [x for x in recs if x["record_type"] == "project"]
     facs = [x for x in recs if x["record_type"] == "facility"]
-    title = f'{o["name"]} data centres in New Zealand: sites, projects and capacity'
+    _nm = o["name"]
+    title = (f'{_nm}: NZ sites, projects and capacity' if re.search(r'data\s*cent', _nm, re.I)
+             else f'{_nm} data centres in NZ: sites and capacity')
     desc = meta_desc(f'{len(recs)} {o["name"]} data centre sites and projects in New Zealand, with status, capacity, consent and source links. ' + strip_markup(o["about"]))
     body = ['        <header>',
             '            <p class="eyebrow">Operator</p>',
-            f'            <h1 class="page-title"><span translate="no">{esc(o["name"])}</span> data centres in New Zealand</h1>',
+            f'            <h1 class="page-title"><span translate="no">{esc(o["name"])}</span>' + ('' if re.search(r'data\s*cent', o["name"], re.I) else ' data centres') + ' in New Zealand</h1>',
             f'            <p class="lede">{ctx.rich(o["about"], n, o["slug"])}</p>',
             f'            <p class="checked">{len(projects)} project{"s" if len(projects)!=1 else ""} and {len(facs)} operating facilit{"ies" if len(facs)!=1 else "y"} listed'
             + (f' &middot; {fmt_mw(mw)} MW published in total (mixed measures)' if mw else '') + '</p>',
@@ -913,6 +938,7 @@ def build_operator(ctx, shell, o):
         body.append('        <section><h2>Operating facilities</h2>' + plist(ctx, facs) + '</section>')
     if projects:
         body.append('        <section><h2>Projects</h2>' + plist(ctx, projects) + '</section>')
+    body.append(glance_html(ctx, recs, o["name"]))
     if o.get("website"):
         body.append(f'        <section><h2>Official site</h2><p><a href="{esc(o["website"])}" target="_blank" rel="noopener nofollow">{esc(urlparse(o["website"]).netloc)}</a></p></section>')
     if o.get("sources"):
@@ -943,6 +969,7 @@ def build_region(ctx, shell, g):
         part = [x for x in recs if x["status"] == sid]
         if part:
             body.append(f'        <section><h2>{esc(status_label(ctx.data, sid))}</h2>' + plist(ctx, part) + '</section>')
+    body.append(glance_html(ctx, recs, g["name"]))
     if g.get("sources"):
         body.append("        " + sources_html(g["sources"]))
     path = reg_url(g["slug"])
@@ -970,7 +997,7 @@ def build_faq(ctx, shell, q):
             inner += '<ul class="blist">' + "".join(f"<li>{ctx.rich(li, n, w)}</li>" for li in s["list"]) + "</ul>"
         body.append(f'        <section><h2>{esc(s["h2"])}</h2>{inner}</section>')
     rel = [ctx.records[x] for x in q.get("related", []) if x in ctx.records]
-    others = [x for x in ctx.faqs.values() if x["slug"] != q["slug"]][:6]
+    others = [x for x in ctx.faqs.values() if x["slug"] != q["slug"]]
     relhtml = ""
     if rel:
         relhtml += '<h3 class="relh">Projects and facilities mentioned</h3>' + plist(ctx, rel)
