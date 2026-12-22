@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://fiolafan.com/nz-data-centres/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -187,6 +187,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fiolafan.com/nz-data-centres/datacentre220-queen-street/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/chorus-edgecentre-network/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fiolafan.com/nz-data-centres/operators/datagrid/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -254,6 +266,18 @@
   </url>
   <url>
     <loc>https://fiolafan.com/nz-data-centres/operators/data-igloo/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/operators/datacentre220/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/operators/chorus/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -365,6 +389,36 @@
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/questions/ai-data-centres-new-zealand/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/questions/colocation-data-centres-new-zealand/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/questions/data-centre-electricity-demand-new-zealand/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/questions/data-centre-water-use-cooling-new-zealand/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fiolafan.com/nz-data-centres/report/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fiolafan.com/nz-data-centres/operators/</loc>

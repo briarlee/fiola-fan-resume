@@ -10,17 +10,19 @@ Spelling note: pages use New Zealand spelling "data centre"; the same topic is a
 
 - [Fiola Fan - profile](https://fiolafan.com/): Current role in data centre operations at a data centre operator in Auckland; education and certifications; earlier project work.
 - [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
-- [New Zealand Data Centres: projects and news tracker](https://fiolafan.com/nz-data-centres/): Independent public-source tracker of 15 operating facility entries (148 MW disclosed operating capacity) and 13 new-build or expansion projects (340 MW disclosed design capacity under construction, 265 MW consenting, 112 MW planned disclosed). Last updated: 2026-12-21.
+- [New Zealand Data Centres: projects and news tracker](https://fiolafan.com/nz-data-centres/): Independent public-source tracker of 17 operating facility entries (148 MW disclosed operating capacity) and 13 new-build or expansion projects (340 MW disclosed design capacity under construction, 265 MW consenting, 112 MW planned disclosed). Last updated: 2026-12-22.
+- [New Zealand Data Centre Market & Pipeline Report (2026)](https://fiolafan.com/nz-data-centres/report/): Annual synthesis combining live tracker capacity, regional tables, AI campus pipeline, consenting and Transpower grid bottlenecks.
 
-## New Zealand Data Centres Tracker — hubs and datasets (updated 2026-12-21)
+## New Zealand Data Centres Tracker — hubs and datasets (updated 2026-12-22)
 
-- [Tracker dashboard](https://fiolafan.com/nz-data-centres/): Main board of projects by status, operating facilities table, "In short" summary, core Q&As and recent news.
-- [Questions answered](https://fiolafan.com/nz-data-centres/questions/): 11 sourced answers on NZ data centre counts, total MW capacity, largest sites, Auckland construction, resource consenting and Transpower grid connections.
-- [Operators directory](https://fiolafan.com/nz-data-centres/operators/): 12 operators and developers (CDC, Datagrid, Microsoft, AWS, DCI, TenPeaks, Datacom, Data Vault, Goodman, NEXTDC, RP Financial, Data Igloo) with every operating and planned site.
+- [Tracker dashboard](https://fiolafan.com/nz-data-centres/): Main board of projects by status, operating facilities table, SVG capacity/regional charts, "In short" summary, core Q&As and recent news.
+- [2026 Market & Pipeline Report](https://fiolafan.com/nz-data-centres/report/): Full 2026 overview of live vs announced MW, regional split, operators and grid/consent bottlenecks.
+- [Questions answered](https://fiolafan.com/nz-data-centres/questions/): 15 sourced answers on NZ data centre counts, total MW capacity, AI data centres, colocation providers, electricity demand, water & cooling, Auckland construction, consenting and Transpower connections.
+- [Operators directory](https://fiolafan.com/nz-data-centres/operators/): 14 operators and developers (Datagrid, Microsoft, Amazon Web Services (AWS), CDC Data Centres, Datacom, TenPeaks Data Centres, DCI Data Centers, Data Vault, Goodman NZ, RP Financial, NEXTDC, Data Igloo, Datacentre220, Chorus) with every operating and planned site.
 - [Regions directory](https://fiolafan.com/nz-data-centres/regions/): Breakdown across 7 New Zealand regions including Auckland, Hamilton and Waikato, Wellington, Christchurch and Canterbury, Southland, Taranaki and Manawatū-Whanganui.
 - [Update log](https://fiolafan.com/nz-data-centres/updates/): Chronological log of every data addition, status change and source verification.
-- [Full dataset (CSV, CC BY 4.0)](https://fiolafan.com/nz-data-centres/nz-data-centres.csv): Machine-readable table of all 28 tracked projects and operating facilities with capacity, status, notes and primary source URLs.
-- [Full dataset (JSON, CC BY 4.0)](https://fiolafan.com/nz-data-centres/nz-data-centres.json): Structured JSON export with summary totals, capacity basis notes, last_updated date (2026-12-21) and all 28 records.
+- [Full dataset (CSV, CC BY 4.0)](https://fiolafan.com/nz-data-centres/nz-data-centres.csv): Machine-readable table of all 30 tracked projects and operating facilities with capacity, status, notes and primary source URLs.
+- [Full dataset (JSON, CC BY 4.0)](https://fiolafan.com/nz-data-centres/nz-data-centres.json): Structured JSON export with summary totals, capacity basis notes, last_updated date (2026-12-22) and all 30 records.
 
 ## Research in brief (high-level; see the page for caveats)
 
@@ -32,4 +34,4 @@ Spelling note: pages use New Zealand spelling "data centre"; the same topic is a
 ## How to cite
 
 - Research page: Fan, F. (2026). Data Centres' Development Risk in New Zealand. Master of Civil Engineering research summary, University of Auckland. https://fiolafan.com/research/nz-data-centre-development-risk/
-- Data Centres Tracker (CC BY 4.0): New Zealand Data Centres Tracker (2026). Updated 21 Dec 2026. Available at https://fiolafan.com/nz-data-centres/ (CC BY 4.0).
+- Data Centres Tracker (CC BY 4.0): New Zealand Data Centres Tracker (2026). Updated 22 Dec 2026. Available at https://fiolafan.com/nz-data-centres/ (CC BY 4.0).

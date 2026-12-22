@@ -264,16 +264,16 @@ def build_main_faq_items(data):
         {
             "q": "How many data centres are there in New Zealand?",
             "a": (f"As of {d_str}, this tracker documents {s['n_facilities']} operating facility entries "
-                  f"(covering 25 individual sites once TenPeaks' 11-site network is counted) and {s['n_projects']} new-build or expansion projects, "
-                  "each linked to a public primary source. Inclusion scope: the operating entries cover named commercial, colocation and hyperscale data centre facilities with published capacity or recent public updates (the TenPeaks entry groups 11 sites); "
-                  "small regional telco exchanges, enterprise server rooms and micro edge or DNS nodes are excluded. There is no official government count; industry directories list between 18 and 67 sites depending on whether such small sites are included (BMI counted 62 in Q3 2026)."),
+                  f"(including TenPeaks' 11-site network and Chorus's EdgeCentre colocation network) and {s['n_projects']} new-build or expansion projects, "
+                  "each linked to a public primary source. Inclusion scope: the operating entries cover named commercial, colocation and hyperscale data centre facilities with published capacity, major carrier-neutral hubs, or recent public updates; "
+                  "small regional telco exchanges without commercial colocation, enterprise server rooms and micro DNS nodes are excluded. There is no official government count; industry directories list between 18 and 67 sites depending on whether such small sites are included (BMI counted 62 in Q3 2026)."),
             "href": q_url("how-many-data-centres-in-new-zealand"),
             "link_text": "See full count comparison",
         },
         {
             "q": "How much data centre capacity does New Zealand have?",
             "a": (f"As of {d_str}, disclosed operating capacity in this tracker totals {fmt_mw(s['op_mw'])} MW across {s['n_op_disclosed']} operating entries with published figures "
-                  f"({s['n_op_undisclosed']} operating entries including Microsoft, AWS, DCI AKL01, Datacom Highbrook and Data Vault do not disclose MW). "
+                  f"({s['n_op_undisclosed']} operating entries including Microsoft, AWS, DCI AKL01, Datacom Highbrook, Data Vault, Datacentre220 and Chorus EdgeCentre do not disclose MW). "
                   f"BMI estimated 172 MW of live capacity in Q3 2026. In the project pipeline, {fmt_mw(s['uc_mw'])} MW of disclosed design capacity is under construction, "
                   f"{fmt_mw(s['con_mw'])} MW is in consenting, and {fmt_mw(s['plan_mw'])} MW is disclosed across planned projects (figures reflect each operator's stated basis; substation MVA is not summed with MW). "
                   f"The {fmt_mw(s['plan_mw'])} MW planned figure sums the 6 planned projects with a disclosed MW figure (15 + 15 + 40 + 24 + 15 + 3); the CDC Silverdale Campus One expansion (22 MW now, 60 MW+ planned) is excluded because it expands an operating campus already counted at 22 MW, and Data Igloo Karioi has no published MW figure. "
@@ -294,7 +294,7 @@ def build_main_faq_items(data):
             "a": (f"As of {d_str}, Auckland accounts for {s['n_akl_fs']} operating facility entries and {s['n_akl_ps']} tracked expansion or new-build projects. "
                   "Major Auckland operators include CDC Data Centres (98 MW operating across Silverdale Campus One and Hobsonville Campuses One and Two), Microsoft (New Zealand North region at Westgate), "
                   "AWS (Asia Pacific New Zealand Region), DCI Data Centers (AKL01 operating; AKL02 staged build in Albany), TenPeaks Data Centres (South/Takanini, Central/Aotea, North/Dairy Flat), "
-                  "Datacom (Orbit and Highbrook), Data Vault, Goodman NZ, NEXTDC and RP Financial."),
+                  "Datacom (Orbit and Highbrook), Datacentre220 (220 Queen Street), Chorus EdgeCentre, Data Vault, Goodman NZ, NEXTDC and RP Financial."),
             "href": reg_url("auckland"),
             "link_text": "Browse all Auckland data centres",
         },
@@ -452,6 +452,90 @@ def planned_footnote(ps):
             f'and projects with no published MW figure cannot be summed. See <a href="#notes">notes on the data</a>.</p>\n')
 
 
+def render_charts(data):
+    """Inline SVG charts for disclosed MW by stage and tracked entries by region (zero external JS)."""
+    s = compute_stats(data)
+    ps = data["projects"]
+    fs = data.get("facilities", [])
+    uc_known = sum(1 for p in ps if p["status"] == "under_construction" and p.get("capacity_mw") is not None)
+    con_known = sum(1 for p in ps if p["status"] == "consenting" and p.get("capacity_mw") is not None)
+    plan_known = sum(1 for p in ps if p["status"] == "planned" and p.get("capacity_mw") is not None)
+
+    stage_rows = [
+        ("Operating (disclosed)", s["op_mw"], f'{s["n_op_disclosed"]}/{s["n_facilities"]} entries', "#00796B"),
+        ("Under construction", s["uc_mw"], f'{uc_known}/{s["n_uc"]} projects', "#FF6F00"),
+        ("Consenting", s["con_mw"], f'{con_known}/{s["n_con"]} projects', "#26A69A"),
+        ("Planned (disclosed)", s["plan_mw"], f'{plan_known}/{s["n_plan"]} projects', "#607D8B"),
+    ]
+    max_mw = max((r[1] for r in stage_rows), default=1) or 1
+    bar_x, bar_max_w = 152, 235
+    s_svg = [
+        '<svg class="chart-svg" viewBox="0 0 520 196" role="img" aria-labelledby="chart-stage-title chart-stage-desc">',
+        '<title id="chart-stage-title">Disclosed New Zealand data centre capacity (MW) by stage</title>',
+        '<desc id="chart-stage-desc">Horizontal bar chart comparing disclosed operating capacity against under construction, consenting, and planned project MW.</desc>',
+    ]
+    for i, (lbl, mw, sub, color) in enumerate(stage_rows):
+        y = 18 + i * 44
+        w = max(4, round((mw / max_mw) * bar_max_w))
+        s_svg.append(f'<text x="0" y="{y + 15}" font-size="12.5" font-weight="600" fill="#263238">{esc(lbl)}</text>')
+        s_svg.append(f'<text x="0" y="{y + 30}" font-size="10.5" fill="#546E7A">{esc(sub)}</text>')
+        s_svg.append(f'<rect x="{bar_x}" y="{y + 4}" width="{bar_max_w}" height="20" rx="4" fill="#ECEFF1"/>')
+        s_svg.append(f'<rect x="{bar_x}" y="{y + 4}" width="{w}" height="20" rx="4" fill="{color}"/>')
+        s_svg.append(f'<text x="{bar_x + w + 8}" y="{y + 18}" font-size="12.5" font-weight="700" fill="#00796B">{esc(fmt_mw(mw))} MW</text>')
+    s_svg.append("</svg>")
+
+    # Chart 2: entries (operating vs pipeline) + disclosed MW by region
+    reg_rows = []
+    for g in data.get("regions", []):
+        rf = [x for x in fs if x.get("region") == g["slug"]]
+        rp = [x for x in ps if x.get("region") == g["slug"]]
+        rmw = total_mw(rf) + total_mw(rp)
+        reg_rows.append((g["name"], len(rf), len(rp), rmw))
+    reg_rows.sort(key=lambda r: (-(r[1] + r[2]), -r[3], r[0]))
+    max_cnt = max((r[1] + r[2] for r in reg_rows), default=1) or 1
+    r_bar_x, r_bar_max_w = 180, 220
+    r_svg = [
+        '<svg class="chart-svg" viewBox="0 0 540 226" role="img" aria-labelledby="chart-reg-title chart-reg-desc">',
+        '<title id="chart-reg-title">Tracked New Zealand data centres and projects by region</title>',
+        '<desc id="chart-reg-desc">Stacked horizontal bar chart of operating facility entries and pipeline projects across seven New Zealand regions.</desc>',
+    ]
+    for i, (name, nf, np_, rmw) in enumerate(reg_rows):
+        y = 12 + i * 30
+        tot = nf + np_
+        wf = round((nf / max_cnt) * r_bar_max_w)
+        wp = round((np_ / max_cnt) * r_bar_max_w)
+        if tot and wf + wp < 4:
+            if nf:
+                wf = 4
+            else:
+                wp = 4
+        mw_lbl = f"{fmt_mw(rmw)} MW" if rmw else "n/a MW"
+        r_svg.append(f'<text x="0" y="{y + 15}" font-size="12" font-weight="600" fill="#263238">{esc(name)}</text>')
+        r_svg.append(f'<rect x="{r_bar_x}" y="{y + 3}" width="{r_bar_max_w}" height="16" rx="3" fill="#ECEFF1"/>')
+        if wf:
+            r_svg.append(f'<rect x="{r_bar_x}" y="{y + 3}" width="{wf}" height="16" rx="3" fill="#00796B"/>')
+        if wp:
+            r_svg.append(f'<rect x="{r_bar_x + wf}" y="{y + 3}" width="{wp}" height="16" rx="3" fill="#FF6F00"/>')
+        r_svg.append(f'<text x="{r_bar_x + wf + wp + 8}" y="{y + 15}" font-size="11.5" font-weight="600" fill="#263238">{tot} &middot; {esc(mw_lbl)}</text>')
+    r_svg.append("</svg>")
+
+    return (
+        '<div class="chart-grid">\n'
+        '  <figure class="chart-card">'
+        '<h3>Disclosed capacity by stage (MW)</h3>'
+        + "".join(s_svg) +
+        '<figcaption class="chart-cap">Sums published MW figures only; substation MVA is excluded and sites without disclosed MW are omitted from MW bars.</figcaption>'
+        '</figure>\n'
+        '  <figure class="chart-card">'
+        '<h3>Tracked entries &amp; disclosed MW by region</h3>'
+        '<p class="chart-legend"><span class="lg-op">Operating entries</span> <span class="lg-pl">Pipeline projects</span></p>'
+        + "".join(r_svg) +
+        '<figcaption class="chart-cap">Counts operating entries plus new-build/expansion projects per region; MW shows combined disclosed figures (mixed bases).</figcaption>'
+        '</figure>\n'
+        '</div>'
+    )
+
+
 def _match_news_links(n, data):
     """Return up to 3 relevant internal (href, label) links for a news item."""
     hay = (n.get("headline", "") + " " + n.get("summary", "")).lower()
@@ -473,6 +557,8 @@ def _match_news_links(n, data):
         ("tenpeaks", "tenpeaks-data-centres", "TenPeaks"),
         ("dci", "dci-data-centers", "DCI Data Centers"),
         ("datacom", "datacom", "Datacom"),
+        ("datacentre220", "datacentre220", "Datacentre220"),
+        ("chorus", "chorus", "Chorus"),
         ("data vault", "data-vault", "Data Vault"),
         ("goodman", "goodman-nz", "Goodman NZ"),
         ("nextdc", "nextdc", "NEXTDC"),
@@ -511,11 +597,13 @@ def _match_news_links(n, data):
         if slug in valid_regs and re.search(r"\b" + re.escape(term) + r"\b", hay):
             add(reg_url(slug), lbl)
 
-    # Match key policy/grid FAQs if still room
+    # Match key policy/grid/AI FAQs if still room
     if len(links) < 3 and any(k in hay for k in ("compact", "rules", "moratorium", "pause", "protest", "guidelines")):
         add(q_url("data-centre-rules-new-zealand"), "NZ data centre rules")
-    if len(links) < 3 and any(k in hay for k in ("grid", "transpower", "bring your own power", "generation", "power")):
-        add(q_url("data-centre-power-grid-connection-nz"), "Power & grid connection")
+    if len(links) < 3 and any(k in hay for k in ("grid", "transpower", "bring your own power", "generation", "power", "electricity")):
+        add(q_url("data-centre-electricity-demand-new-zealand"), "NZ electricity demand")
+    if len(links) < 3 and any(k in hay for k in ("ai ", "ai-", "artificial intelligence")):
+        add(q_url("ai-data-centres-new-zealand"), "AI data centres in NZ")
     if len(links) < 3 and any(k in hay for k in ("consent", "fast-track")):
         add(q_url("data-centre-resource-consent-nz"), "Resource consenting")
     return links
@@ -544,10 +632,10 @@ def render_news(data):
 def render_explore(data):
     n = len(data["projects"]) + len(data.get("facilities", []))
     tiles = [
-        (BASE + "questions/", "Questions answered", f'{len(data.get("faqs", []))} common questions, from how many data centres NZ has to how they connect to the grid'),
+        (BASE + "report/", "2026 Market & Pipeline Report", "Full NZ data centre snapshot: live vs planned MW, AI builds, grid and consent bottlenecks"),
+        (BASE + "questions/", "Questions answered", f'{len(data.get("faqs", []))} sourced guides covering AI campuses, colocation, power, water, consents and rules'),
         (BASE + "operators/", "Operators", f'{len(data.get("operators", []))} operators and developers, with every site they run or plan'),
         (BASE + "regions/", "Regions", f'Auckland, Hamilton, Wellington, Christchurch, Southland and more ({len(data.get("regions", []))} regions)'),
-        ("#facilities", "Operating data centres", f'{len(data.get("facilities", []))} operating facilities with published capacity'),
         (BASE + "updates/", "Update log", "What changed in the data, and when"),
         (BASE + CSV_NAME, "Download the data (CSV / JSON)", f"All {n} projects and facilities in CSV (and JSON below), CC BY 4.0"),
     ]
@@ -771,6 +859,16 @@ DASH_CSS = r"""
         .nsrc a:hover { border-bottom-style: solid; }
         .pmore { color: var(--accent-color); font-weight: 600; text-decoration: none; align-self: flex-start; margin: 2px 0 2px; }
         .pmore:hover { text-decoration: underline; }
+        .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 26px; }
+        .chart-card { background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 18px 20px 14px; border-top: 3px solid var(--primary-color); margin: 0; }
+        .chart-card h3 { font-size: 1.02em; font-weight: 700; color: var(--primary-color); margin: 0 0 8px; }
+        .chart-svg { width: 100%; height: auto; display: block; font-family: 'Roboto', sans-serif; }
+        .chart-legend { display: flex; gap: 16px; font-size: 0.8em; color: var(--text-light); margin: 0 0 6px; }
+        .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .chart-legend span::before { content: ''; width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+        .chart-legend .lg-op::before { background: #00796B; }
+        .chart-legend .lg-pl::before { background: #FF6F00; }
+        .chart-cap { font-size: 0.8em; color: var(--text-light); line-height: 1.5; margin-top: 8px; }
         .xgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
         .xtile { display: block; background: var(--white); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 18px; border-top: 3px solid var(--secondary-color); text-decoration: none; color: var(--text-dark); }
         .xtile strong { display: block; color: var(--primary-color); margin-bottom: 4px; }
@@ -782,13 +880,18 @@ DASH_CSS = r"""
         .dtable td { padding: 10px 14px; border-bottom: 1px solid #ECEFF1; vertical-align: top; }
         .dtable td.num { white-space: nowrap; font-weight: 600; color: var(--primary-color); }
         .dtable a { color: var(--primary-color); text-decoration: none; border-bottom: 1px dotted rgba(0,121,107,0.5); }
-        @media (max-width: 992px) { .xgrid { grid-template-columns: 1fr; } }
+        @media (max-width: 992px) { .xgrid, .chart-grid { grid-template-columns: 1fr; } }
 """
+
+BASE_CSS = ROOT / "scripts" / "base.css"
 
 
 def extract_style(page):
-    m = re.search(r"<style>(.*?)</style>", page, re.S)
-    base = m.group(1)
+    if BASE_CSS.exists():
+        base = BASE_CSS.read_text(encoding="utf-8")
+    else:
+        m = re.search(r"<style>(.*?)</style>", page, re.S)
+        base = m.group(1) if m else ""
     base = base.replace(DASH_CSS, "")
     return base.strip() + "\n" + DASH_CSS + SUB_CSS
 
@@ -809,11 +912,13 @@ class Shell:
         # Same footer markup as the rest of the site, without the personal name line.
         self.footer = ('<footer>\n        <p>&copy; 2026 fiolafan.com &bull; <a href="/" style="color: var(--primary-color);">Home</a> &bull; '
                        f'<a href="{BASE}" style="color: var(--primary-color);">NZ data centres</a> &bull; '
+                       f'<a href="{BASE}report/" style="color: var(--primary-color);">2026 Report</a> &bull; '
                        '<a href="/research/nz-data-centre-development-risk/" style="color: var(--primary-color);">Research</a></p>\n    </footer>')
 
     def sidebar(self):
         items = [
             (BASE, "Dashboard"),
+            (BASE + "report/", "2026 Report"),
             (BASE + "questions/", "Questions"),
             (BASE + "operators/", "Operators"),
             (BASE + "regions/", "Regions"),
@@ -1335,8 +1440,131 @@ def write_json(ctx):
     return path
 
 
+def build_report(ctx, shell):
+    """Flagship market & pipeline summary report combining tracker data with consenting/grid research."""
+    d = ctx.data
+    s = compute_stats(d)
+    ps = d["projects"]
+    fs = d.get("facilities", [])
+    pipe_mw = s["uc_mw"] + s["con_mw"] + s["plan_mw"]
+
+    # Regional breakdown table
+    reg_rows = []
+    for g in d.get("regions", []):
+        rf = [x for x in fs if x.get("region") == g["slug"]]
+        rp = [x for x in ps if x.get("region") == g["slug"]]
+        omw = total_mw(rf)
+        pmw = total_mw(rp)
+        reg_rows.append(
+            f'<tr><td><a href="{esc(reg_url(g["slug"]))}">{esc(g["name"])}</a></td>'
+            f'<td class="num">{len(rf)}</td><td class="num">{fmt_mw(omw) + " MW" if omw else "n/a"}</td>'
+            f'<td class="num">{len(rp)}</td><td class="num">{fmt_mw(pmw) + " MW" if pmw else "n/a"}</td></tr>'
+        )
+
+    # Top projects table
+    top_proj = sorted(ps, key=lambda p: (-(p.get("capacity_mw") or 0), p["name"]))[:8]
+    proj_rows = []
+    for p in top_proj:
+        op_s = ctx.op_by_group[p["operator_group"]]["slug"]
+        proj_rows.append(
+            f'<tr><td><a href="{esc(rec_url(p["id"]))}">{esc(p["name"])}</a></td>'
+            f'<td translate="no"><a href="{esc(op_url(op_s))}">{esc(p["operator"])}</a></td>'
+            f'<td><a href="{esc(reg_url(p["region"]))}">{esc(ctx.regs[p["region"]]["name"])}</a></td>'
+            f'<td>{esc(status_label(d, p["status"]))}</td>'
+            f'<td class="num">{esc(p["capacity_label"] or "n/a")}</td></tr>'
+        )
+
+    op_links = ", ".join(
+        f'<a href="{esc(op_url(o["slug"]))}" translate="no">{esc(o["name"])}</a>'
+        for o in sorted(ctx.ops.values(), key=lambda x: x["name"].lower())
+    )
+
+    body = [
+        '        <header>',
+        '            <p class="eyebrow">Annual market overview &middot; Public-source synthesis</p>',
+        '            <h1 class="page-title">New Zealand Data Centre Market &amp; Pipeline Report (2026)</h1>',
+        f'            <p class="lede">An independent, public-source snapshot of New Zealand&rsquo;s data centre (also written data center) market as of {esc(s["last_updated_fmt"])}: live operating capacity, the {fmt_mw(pipe_mw)} MW announced project pipeline, AI-scale campus proposals, and the consenting and Transpower grid bottlenecks shaping what actually gets built.</p>',
+        f'            <p class="checked">Updated {esc(s["last_updated_fmt"])} &middot; {s["n_total"]} tracked entries ({s["n_facilities"]} operating, {s["n_projects"]} projects) &middot; CC BY 4.0 open data</p>',
+        '            <p class="disclaimer">Compiled from public company releases, council consent records, Transpower and MBIE publications, and news reporting. This is a personal project; views and summaries are independent and do not represent any employer.</p>',
+        '        </header>',
+
+        '        <div class="answer"><strong class="lbl">Executive summary</strong>'
+        f'As of {esc(s["last_updated_fmt"])}, New Zealand has <strong>{fmt_mw(s["op_mw"])} MW of disclosed operating capacity</strong> across {s["n_op_disclosed"]} published operating entries (out of {s["n_facilities"]} tracked operating entries; {s["n_op_undisclosed"]} entries including Microsoft, AWS, DCI AKL01, Datacentre220 and Chorus EdgeCentre do not disclose MW). '
+        f'BMI estimated 172 MW of live capacity in Q3 2026, while MBIE estimated live electricity demand at roughly 104 MW in 2025, forecast to exceed 400 MW by 2035. '
+        f'Against that base sits <strong>{fmt_mw(pipe_mw)} MW of disclosed announced project capacity</strong> across {s["n_projects"]} tracked projects &mdash; {fmt_mw(s["uc_mw"])} MW under construction, {fmt_mw(s["con_mw"])} MW in consenting and {fmt_mw(s["plan_mw"])} MW planned &mdash; heavily skewed toward two multi-hundred-megawatt regional campuses (<a href="{esc(rec_url("datagrid-makarewa"))}">Datagrid Makarewa</a> and <a href="{esc(rec_url("cdc-contact-stratford"))}">Stratford</a>).</div>',
+
+        '        <section id="visuals"><h2>Capacity and regional snapshot</h2>',
+        render_charts(d),
+        '        </section>',
+
+        '        <section id="pipeline-vs-reality"><h2>1. Announced pipeline vs energised capacity</h2>',
+        f'            <p>Headline megawatt totals can overstate near-term electricity draw. Of the <strong>{fmt_mw(pipe_mw)} MW</strong> disclosed across New Zealand&rsquo;s {s["n_projects"]} tracked projects, two proposed regional campuses &mdash; <a href="{esc(rec_url("datagrid-makarewa"))}">Datagrid&rsquo;s Makarewa AI campus</a> (300 MW design; 240 MW IT in consent documents; 360 MVA Transpower substation agreement) and <a href="{esc(rec_url("cdc-contact-stratford"))}">CDC &amp; Contact Energy&rsquo;s Stratford proposal</a> (250 MW) &mdash; represent more than three-quarters of the disclosed pipeline.</p>',
+        '            <p>Multiple gating factors separate an announcement from live IT load: staged multi-year hall fit-out (such as <a href="/nz-data-centres/dci-akl02/">DCI AKL02</a>, where Stage 1 delivers 10 MW data hall / 5 MW fitted out within a 40 MW ultimate design), final investment decisions (FID) tied to anchor customer contracts (Datagrid expects FID most probably in early 2027), and capital discipline on uncontracted sites (seen in <a href="/nz-data-centres/nextdc-ak1/">NEXTDC AK1</a> being placed on hold in October 2026 and <a href="/nz-data-centres/goodman-penrose/">Goodman Penrose</a> retaining development optionality without committing to build).</p>',
+        '            <div class="tbl-wrap"><table class="dtable"><thead><tr><th>Project</th><th>Operator</th><th>Region</th><th>Status</th><th>Published capacity</th></tr></thead><tbody>'
+        + "".join(proj_rows) + '</tbody></table></div>',
+        '        </section>',
+
+        '        <section id="regional-split"><h2>2. Regional landscape: Auckland concentration vs greenfield corridors</h2>',
+        f'            <p>Live commercial and hyperscale capacity remains heavily anchored in <a href="{esc(reg_url("auckland"))}">Auckland</a> ({s["n_akl_fs"]} operating entries and {s["n_akl_ps"]} tracked projects), driven by international subsea cable landings, enterprise proximity, and the Microsoft New Zealand North and AWS Asia Pacific (New Zealand) cloud regions. Secondary colocation hubs operate in <a href="{esc(reg_url("waikato"))}">Hamilton (Waikato)</a>, <a href="{esc(reg_url("wellington"))}">Wellington</a> and <a href="{esc(reg_url("canterbury"))}">Christchurch (Canterbury)</a>.</p>',
+        '            <p>By contrast, New Zealand&rsquo;s largest AI-scale proposals are targeting regional sites close to renewable generation, cooler ambient climates and available high-voltage transmission &mdash; notably <a href="/nz-data-centres/regions/southland/">Southland</a> (Makarewa), <a href="/nz-data-centres/regions/taranaki/">Taranaki</a> (Stratford) and <a href="/nz-data-centres/regions/manawatu-whanganui/">Manawatū-Whanganui</a> (Karioi).</p>',
+        '            <div class="tbl-wrap"><table class="dtable"><thead><tr><th>Region</th><th>Operating entries</th><th>Disclosed operating MW</th><th>Pipeline projects</th><th>Disclosed pipeline MW</th></tr></thead><tbody>'
+        + "".join(reg_rows) + '</tbody></table></div>',
+        '        </section>',
+
+        '        <section id="operators-overview"><h2>3. Operator &amp; colocation landscape</h2>',
+        f'            <p>This tracker follows {len(ctx.ops)} organisations across four main market segments: global hyperscalers (<a href="{esc(op_url("microsoft"))}">Microsoft</a>, <a href="{esc(op_url("amazon-web-services"))}">AWS</a>), wholesale and government-approved campus operators (<a href="{esc(op_url("cdc-data-centres"))}">CDC Data Centres</a>, <a href="{esc(op_url("dci-data-centers"))}">DCI Data Centers</a>), domestic enterprise, carrier-neutral and edge colocation networks (<a href="{esc(op_url("datacom"))}">Datacom</a>, <a href="{esc(op_url("tenpeaks-data-centres"))}">TenPeaks Data Centres</a>, <a href="{esc(op_url("data-vault"))}">Data Vault</a>, <a href="{esc(op_url("datacentre220"))}">Datacentre220</a>, <a href="{esc(op_url("chorus"))}">Chorus</a>), and greenfield campus developers (<a href="{esc(op_url("datagrid"))}">Datagrid</a>, <a href="{esc(op_url("goodman-nz"))}">Goodman NZ</a>, <a href="{esc(op_url("rp-financial"))}">RP Financial</a>, <a href="{esc(op_url("nextdc"))}">NEXTDC</a>, <a href="{esc(op_url("data-igloo"))}">Data Igloo</a>).</p>',
+        f'            <p>Browse all {len(ctx.ops)} operator profiles: {op_links}. For buyer and colocation comparisons, see <a href="{esc(q_url("colocation-data-centres-new-zealand"))}">colocation providers in New Zealand</a> and <a href="{esc(q_url("ai-data-centres-new-zealand"))}">AI data centres in New Zealand</a>.</p>',
+        '        </section>',
+
+        '        <section id="bottlenecks"><h2>4. Delivery bottlenecks: consenting, grid timing, power &amp; water</h2>',
+        '            <ul class="blist">'
+        '<li><strong>Planning and resource consenting:</strong> Research reviewing publicly available Auckland consent records found bundled data centre consents typically took around six months, with most processed non-notified. However, regional greenfield campuses face sharper scrutiny over water abstraction and environmental effects. See <a href="/research/nz-data-centre-development-risk/">NZ data centre development risk research</a> and <a href="/nz-data-centres/questions/data-centre-resource-consent-nz/">how consenting works</a>.</li>'
+        '<li><strong>Transpower grid connection &amp; critical path:</strong> In Transpower connection data analysed in the accompanying research, waits from initial enquiry to the start of formal investigation ranged from weeks to around three years. Where a substantial transmission upgrade is required, grid delivery and long-lead electrical equipment can become the project critical path, adding roughly a year compared with the facility build alone.</li>'
+        '<li><strong>Electricity demand &amp; &ldquo;bring your own power&rdquo;:</strong> MBIE&rsquo;s July 2026 briefing projected data centre load rising from 104 MW (2025) to over 400 MW by 2035, while Transpower&rsquo;s connection enquiry queue sits far higher. Policymakers and gentailers are pushing large projects toward new firmed renewable generation partnerships &mdash; see <a href="/nz-data-centres/questions/data-centre-electricity-demand-new-zealand/">NZ electricity demand</a> and <a href="/nz-data-centres/questions/data-centre-rules-new-zealand/">proposed national rules</a>.</li>'
+        '<li><strong>Water use &amp; cooling scrutiny:</strong> New Zealand&rsquo;s cool climate supports air and closed-loop liquid cooling, but large evaporative or groundwater cooling permits draw close attention &mdash; exemplified by Environment Southland&rsquo;s March 2026 consent allowing Datagrid Makarewa up to 220 million litres per year. See <a href="/nz-data-centres/questions/data-centre-water-use-cooling-new-zealand/">water use and cooling in NZ</a>.</li>'
+        '</ul>',
+        '        </section>',
+
+        '        <section id="methodology"><h2>5. Methodology, open data &amp; citation</h2>',
+        f'            <p>{esc(d["meta"]["capacity_note"])}</p>',
+        f'            <p>{esc(d["meta"].get("inclusion_note", ""))}</p>',
+        f'            <p>Download the complete structured dataset under CC BY 4.0: <a href="{BASE}{CSV_NAME}" download>CSV ({s["n_total"]} records)</a> &middot; <a href="{BASE}{JSON_NAME}" download>JSON (with summary totals)</a> &middot; <a href="{BASE}updates/">Update log</a> &middot; <a href="{BASE}">Live project tracker</a>.</p>',
+        '            <div class="cite-box"><strong>How to cite this report (CC BY 4.0):</strong>'
+        f'<code>New Zealand Data Centres Tracker (2026). New Zealand Data Centre Market &amp; Pipeline Report (2026). Updated {esc(s["last_updated_fmt"])}. Available at {SITE}{BASE}report/ (CC BY 4.0).</code></div>',
+        '        </section>',
+    ]
+
+    path = BASE + "report/"
+    title = "New Zealand Data Centre Market & Pipeline Report (2026)"
+    desc = "2026 New Zealand data centre market and pipeline report: live vs planned MW, AI campus build-out, consenting and Transpower grid risks, and regional data."
+    ld = [{
+        "@type": "Article",
+        "@id": SITE + path + "#article",
+        "headline": title,
+        "name": title,
+        "description": desc,
+        "url": SITE + path,
+        "mainEntityOfPage": SITE + path,
+        "inLanguage": "en-NZ",
+        "datePublished": "2026-12-22",
+        "dateModified": s["last_updated"],
+        "image": SITE + "/assets/og-nz-data-centres.png",
+        "isAccessibleForFree": True,
+        "isPartOf": {"@id": URL + "#page"},
+        "publisher": {"@type": "Organization", "name": "fiolafan.com", "url": SITE + "/"},
+        "about": [
+            {"@type": "Thing", "name": "New Zealand data centre market"},
+            {"@type": "Thing", "name": "AI data centres in New Zealand"},
+            {"@type": "Thing", "name": "Data centre capacity MW New Zealand"},
+        ],
+    }]
+    crumbs = [("/", "Home"), (BASE, "NZ data centres"), (path, "2026 Market Report")]
+    return path, title, shell.render(path, title, desc, "\n".join(body), ld, crumbs)
+
+
 def write_llms_txt(data):
     s = compute_stats(data)
+    op_names = ", ".join(o["name"] for o in data.get("operators", []))
     content = f"""# Fiola Fan
 
 > Fiola Fan is a Graduate Technical Operations Engineer at a data centre operator in Auckland, New Zealand, working in a live data-centre environment. She completed a Master of Civil Engineering at the University of Auckland in June 2026 and holds a PMP (issued February 2026). Her earlier career includes 14 years of capital-project work in data centre, semiconductor and manufacturing facilities (including Intel and Goodyear). She also teaches project management at the University of Auckland as a Graduate Teaching Assistant and serves on the PMI New Zealand committee.
@@ -1350,12 +1578,14 @@ Spelling note: pages use New Zealand spelling "data centre"; the same topic is a
 - [Fiola Fan - profile](https://fiolafan.com/): Current role in data centre operations at a data centre operator in Auckland; education and certifications; earlier project work.
 - [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
 - [New Zealand Data Centres: projects and news tracker](https://fiolafan.com/nz-data-centres/): Independent public-source tracker of {s["n_facilities"]} operating facility entries ({fmt_mw(s["op_mw"])} MW disclosed operating capacity) and {s["n_projects"]} new-build or expansion projects ({fmt_mw(s["uc_mw"])} MW disclosed design capacity under construction, {fmt_mw(s["con_mw"])} MW consenting, {fmt_mw(s["plan_mw"])} MW planned disclosed). Last updated: {s["last_updated"]}.
+- [New Zealand Data Centre Market & Pipeline Report (2026)](https://fiolafan.com/nz-data-centres/report/): Annual synthesis combining live tracker capacity, regional tables, AI campus pipeline, consenting and Transpower grid bottlenecks.
 
 ## New Zealand Data Centres Tracker — hubs and datasets (updated {s["last_updated"]})
 
-- [Tracker dashboard](https://fiolafan.com/nz-data-centres/): Main board of projects by status, operating facilities table, "In short" summary, core Q&As and recent news.
-- [Questions answered](https://fiolafan.com/nz-data-centres/questions/): {len(data.get("faqs", []))} sourced answers on NZ data centre counts, total MW capacity, largest sites, Auckland construction, resource consenting and Transpower grid connections.
-- [Operators directory](https://fiolafan.com/nz-data-centres/operators/): {len(data.get("operators", []))} operators and developers (CDC, Datagrid, Microsoft, AWS, DCI, TenPeaks, Datacom, Data Vault, Goodman, NEXTDC, RP Financial, Data Igloo) with every operating and planned site.
+- [Tracker dashboard](https://fiolafan.com/nz-data-centres/): Main board of projects by status, operating facilities table, SVG capacity/regional charts, "In short" summary, core Q&As and recent news.
+- [2026 Market & Pipeline Report](https://fiolafan.com/nz-data-centres/report/): Full 2026 overview of live vs announced MW, regional split, operators and grid/consent bottlenecks.
+- [Questions answered](https://fiolafan.com/nz-data-centres/questions/): {len(data.get("faqs", []))} sourced answers on NZ data centre counts, total MW capacity, AI data centres, colocation providers, electricity demand, water & cooling, Auckland construction, consenting and Transpower connections.
+- [Operators directory](https://fiolafan.com/nz-data-centres/operators/): {len(data.get("operators", []))} operators and developers ({op_names}) with every operating and planned site.
 - [Regions directory](https://fiolafan.com/nz-data-centres/regions/): Breakdown across {len(data.get("regions", []))} New Zealand regions including Auckland, Hamilton and Waikato, Wellington, Christchurch and Canterbury, Southland, Taranaki and Manawatū-Whanganui.
 - [Update log](https://fiolafan.com/nz-data-centres/updates/): Chronological log of every data addition, status change and source verification.
 - [Full dataset (CSV, CC BY 4.0)](https://fiolafan.com/nz-data-centres/{CSV_NAME}): Machine-readable table of all {s["n_total"]} tracked projects and operating facilities with capacity, status, notes and primary source URLs.
@@ -1397,6 +1627,7 @@ def main():
     # 1. dashboard
     page = replace_block(page, "inshort", render_answer_summary(data))
     page = replace_block(page, "summary", render_summary(data))
+    page = replace_block(page, "charts", render_charts(data))
     page = replace_block(page, "mainfaq", render_main_faq(data))
     page = replace_block(page, "filters", render_filters(data))
     page = replace_block(page, "board", render_board(data))
@@ -1429,6 +1660,7 @@ def main():
         pages.append(build_region(ctx, shell, g) + ("region",))
     for q in data.get("faqs", []):
         pages.append(build_faq(ctx, shell, q) + ("faq",))
+    pages.append(build_report(ctx, shell) + ("report",))
     pages.append(build_hub_operators(ctx, shell) + ("hub",))
     pages.append(build_hub_regions(ctx, shell) + ("hub",))
     pages.append(build_hub_questions(ctx, shell) + ("hub",))
@@ -1451,8 +1683,8 @@ def main():
         prev = manifest.get(path)
         lastmod = prev["lastmod"] if prev and prev["hash"] == h else TODAY
         manifest[path] = {"hash": h, "lastmod": lastmod}
-        freq = "weekly" if kind in ("hub", "faq") else "monthly"
-        prio = "0.7" if kind in ("hub", "faq") else "0.6"
+        freq = "weekly" if kind in ("hub", "faq", "report") else "monthly"
+        prio = "0.8" if kind == "report" else ("0.7" if kind in ("hub", "faq") else "0.6")
         entries.append((SITE + path, lastmod, freq, prio))
     # remove pages for records that no longer exist
     for stale in [p for p in manifest if p not in wanted]:
