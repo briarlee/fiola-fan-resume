@@ -1,78 +1,78 @@
 {
  "/nz-data-centres/aws-asia-pacific-new-zealand-region/": {
-  "hash": "1f17ddb320a9d746ea202912d7c9972e073201ee01fd4ca3bf396a406905ce98",
+  "hash": "f92eecbdb2bb37f5a3cc8c07e007a5b938efad84953f3f66285c1ee0b644ed88",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/cdc-contact-stratford/": {
-  "hash": "4c257ed03751949a42ccc26c57669c8c667a2f9ba9840f74559447c12ebd9508",
+  "hash": "abf965faa189794469679b488b3430f7e6a43a9a0a9d0918468b835bdb88d683",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/cdc-hobsonville-campus-one/": {
-  "hash": "d57912877bc73ca09ee74f28531e7c566384f891e02be36b3ddb1d5ac11846c9",
+  "hash": "fcdba8545f9c646a26bd978dbdb6d2b421301266493f0ebc12e64723e65f9063",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/cdc-hobsonville-campus-two/": {
-  "hash": "92cb553e720d697df4a9980c117d666380a22149b516d9b26ef934bbfa9cdcc7",
+  "hash": "ec0173ea75ae137f75cb0c55b4ac3937ef7b9e684323e575e42f3d9881959dad",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/cdc-silverdale-campus-one/": {
-  "hash": "2e9ace5dcc197e94be50587c6762657592345df8146e80ddbae9f3280e1db993",
+  "hash": "07b6721476d9000b844f4e8d4178e6b8613e7be5cea72b9e003d65c2c23e5728",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/cdc-silverdale-expansion/": {
-  "hash": "5e43d56c18398f1fdb35c1334c8ec2795b43e37eb05540946bb9c83fa72363cf",
+  "hash": "9dbdff394a10cc7eae9dad9f1032208d0ac63aa0aa09392ee9df3d155b71191e",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/data-igloo-karioi/": {
-  "hash": "0be0ec99ad22e6d7210aeaef22a69dbe984651ba1f280b308ced82586239110c",
+  "hash": "9eba1f7816b9ab87ba4c443ac034dc3a64faf2f3b1d458733a7c64d03515f501",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/data-vault-grafton/": {
-  "hash": "70442a8d73822fced50b268efd38f23b69bdc137922805e12fcf72dd770ec7ed",
+  "hash": "7e24b4ac586ab593e98732f7aaef0ff30da3ecde88b0cac54535201709253c08",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/data-vault-north-shore/": {
-  "hash": "28dfb5f454cc0e61c08c53e7487bda6264f770528e3768e9a962e1d9bd438653",
+  "hash": "98a10cbc6a81b39c72cba0f85c8ba73ab64df1fbfdee5e06dffe082d92f280f9",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/data-vault-te-rapa-hamilton/": {
-  "hash": "70387e767c5b4bedfeeaa9a74bb9d8fefa444bf09c938b9edd1b798e2a8a7634",
+  "hash": "145d4d9c06b2100d300ce7adb55a8356cf2d77b58c2bdd00aff19c4486a086d4",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/data-vault-wellington/": {
-  "hash": "af9ab62d813dc13b29178c8fae665a02deeca510cf32a1f6f72fa853782cc490",
+  "hash": "a39790ba258396b40fafd2987dd103dd7b718a9c62e128a8c3a96c78bbd01e50",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/datacom-abel-wellington/": {
-  "hash": "be84412437b882d2a93551890298e92a72b1fa11d7e767facd02eef920eac999",
+  "hash": "2e78c8fa8fc8b689d968425e28c6bce90141c111b2af9b8736a79a05f4cd5480",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/datacom-gloucester-christchurch/": {
-  "hash": "5f01eacc9376074645641653d9cfe07982031d2319293aeb9594d278f6a5977b",
+  "hash": "33b2194aa03559a2bbf0c6c177293e628a2227d096800b61cbb3bdc90cbb6df7",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/datacom-highbrook-east-tamaki/": {
-  "hash": "0ef6ec715527d6691dc2b31c770d8dbaabbcef86d4c0a42dada52be1717bc999",
+  "hash": "e329cf831a4cd45059f6a90aeee8266d951917cb93d8a126448c022a5388a3b3",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/datacom-kapua-hamilton/": {
-  "hash": "a9bc6b28fb933849f26e302339477f415eea6f099b2d3fb807fd85cc83ca6572",
+  "hash": "13b6db3f628fc4ccbbd265a5d4cab5254f91a045a220f8569f6543630c706a19",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/datacom-orbit-albany/": {
-  "hash": "a145638171897c498870ff65683a73bb2e468fd7e56a0384ba734296086b9ad3",
+  "hash": "6118b03441d41a671504544da3cb1a425f00c8c4a075359ab5b494bdcfe9bfb5",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/datagrid-makarewa/": {
-  "hash": "97d6a58a3be1cce94f4d8aabd25aa53e7a7d6ad80570aa5bfe01dd6f51f597d7",
+  "hash": "30895d593389f0ba59bc2fdcce28a0089fd9d3b95d8bf17636477144b24de258",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/dci-akl01/": {
-  "hash": "2025a048c14920b3b220fd95760f23c542936337f58c30fca10ab9237d80ba3e",
+  "hash": "715c6b1c03b8588a4bcc247a3c2e79a638700d31401be992dd4037b05a62d905",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/dci-akl02/": {
-  "hash": "119d1a955e8be4a028903e0b2822c2e54c006328289959aebeefcf5e7a9a5aab",
+  "hash": "ff2fab7b9ca79b34f4900c0aeeba0270e6902fe4cb4bf40a77978480ec10537b",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/goodman-penrose/": {
@@ -80,171 +80,171 @@
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/microsoft-new-zealand-north-westgate/": {
-  "hash": "0958d971e3cf44c52facea1c7c9cab64f378c61a4c1ec4e80002e4b99cc4d4bc",
+  "hash": "00782fe1fe1c350d520e8c8a62c854f3c1c889221c00ca46b718d7a073660042",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/microsoft-westgate-second/": {
-  "hash": "b6adc6c8fc1df8199f5d43eae86ad5fa74b06e0bace65247242dd3ee8abd2309",
+  "hash": "8f8ce4fa265bf80997ee14ea503a4c6e9b611bb33c2cc5b94f9b21f9465fd483",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/nextdc-ak1/": {
-  "hash": "f26cf41c0d946348666bf827ecff8633b89a819bf3cff33c5f322109a14710d1",
+  "hash": "313c121f0d742f230959eadae45008c36d442346beee7cb80fe3321086f741d6",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/": {
-  "hash": "e6a6d4b61cea4d4ffc9ce16eae03342b1d2f4d1f98efd78d6048c72e04b24784",
+  "hash": "9a0309fc000312ece91d358de2e5e25d954fbe6e56403ba2a74cc49af971bd2b",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/amazon-web-services/": {
-  "hash": "5b5026e2c1edbff6d88ae7bd28a6d8892c93bad816f353b289c46f9c1cff37f9",
+  "hash": "a5e89e25d114f537681568fea397fa2e47be216b2890212a4f8e532d8f1924be",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/cdc-data-centres/": {
-  "hash": "5513cd3e3a897b7724e086fb82e431fe1d6e54512bd37adcdf17da2d9d46e4d5",
+  "hash": "fa14c32583024135f65f653bfcf5b3381a959f268633748ea6b2fe081c4201ab",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/data-igloo/": {
-  "hash": "bb0dbc6cade0f4eb1ee04f25135a9be5bd44d3f184b3340b8659baddc16a5ff1",
+  "hash": "f483ccdc525dd03386ff11dfc195ffd6c37a5c06d113cb00afbfb1bee59d752d",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/data-vault/": {
-  "hash": "6a995ddf90d85dcef897a9a1ddfeede5cc4e55f62fd354131dae7e19024fb0fe",
+  "hash": "2cdb1045a810cf0608615e8f2474186c15b5c548c3f69ede89506a71a1540cb4",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/datacom/": {
-  "hash": "99b2f39fa26a6e4ce47e3152f1c0d5c046592a316ec96cdd890c40d1c2500e77",
+  "hash": "d253966bbaa0b3a2e2db2f7c7fdd1dd939f34300590d535fd8835140834ce369",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/datagrid/": {
-  "hash": "289f127830a3f87c8ec9c2bc77a5e2f2b069b6412c795fb7c6e41ee17406e286",
+  "hash": "1ab751c5cf01e24c235b23aa982f2b1b2a140495cf0d208703f34048f56752d2",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/dci-data-centers/": {
-  "hash": "dc9c747aa036b3bf7f0f3ff45ad15e43c943c1abe37830dc38a8d4d10a7e7f46",
+  "hash": "ca5f11285ceb248de99bba376fae6a4bb044bc8c19efce2c5f5abe4b0237df0d",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/goodman-nz/": {
-  "hash": "85b505d923d85b96c2a2765d4a240bf974cdb0ed1d396faddc01a2919da3903a",
+  "hash": "51f9bee9445b8599576ee8f9726b816767c82bfc6b706e24ab8942c6ad3a804d",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/microsoft/": {
-  "hash": "99a1dabf66b3ec032c51242bb39e1670f13c29950bbd6fb1abe6ef74f370f535",
+  "hash": "c4f393a78b493e723efea752d5e481448693d4f043dd56ed5163deb400e8da1b",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/nextdc/": {
-  "hash": "7e2a983cce0155d3f8d01c7ff11fd683108e20bbaf99bcc1b07683a0abca7b88",
+  "hash": "a5da8c096fb65fdcc950501860c98b689e2554a9834cecbd39451d63e2896098",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/rp-financial/": {
-  "hash": "7851e7458e295a73511bf559422e909a137525d30cd908f032f299cfd06fe150",
+  "hash": "b5aa7b53402380eed521ddfc4e4d78969a224a72877498746a215e237e85097a",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/operators/tenpeaks-data-centres/": {
-  "hash": "c83b5d5033f9b1ea11f43d5c65a646cf6c6eca4375b95b7b1418bccede9091d4",
+  "hash": "99bf6caac9779d50afbbb478e92f39a420cf927398808ab731d93ec69fa1d8d0",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/": {
-  "hash": "a2bcc1435c650bd1b55ed8111ac78fd726a7d365a101c465320dc0e7a1070031",
+  "hash": "af4e92a9bdbde5a5d8e8b999dd7d9754bece7a57bcdae05b715a8473074f7bb6",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/aws-new-zealand-region/": {
-  "hash": "8c9e1d38bdc89d07b30126365e1a76538fed27d9663feede2ff4c196408622e3",
+  "hash": "6e5337b1d371905e564fb0860142ebacda4e8afd93c83b91d588eb7263f42f74",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/data-centre-construction-auckland/": {
-  "hash": "7617bcaddbce0db4cd03be025d22a24f95b3bd4070d8d2ea4dc2eb7e17fc80ba",
+  "hash": "4cdaaa2ee7b24a31453a912bb6f8f5fe8db3016710afe4c401c9b45f0b9f05c8",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/data-centre-power-grid-connection-nz/": {
-  "hash": "ef83dd985aca95c3f416b14efe6f0328f53cdd229fa80505c94a5a3035cacf2b",
+  "hash": "683219261c5556c1195c8fc5087382d6057730464d09cf5de5fbec2c1b19bb91",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/data-centre-resource-consent-nz/": {
-  "hash": "c79b4631286aeb831138c929f0929a170898aae037c4b47e9e359866ac03f980",
+  "hash": "44461c34d9c702157413cb01e60e2208d3733aafaf9dab1208ecc5c468fcf001",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/data-centre-rules-new-zealand/": {
-  "hash": "a19fb23c2f1c0e9fc7368f04746a95f8264b3d21762005d9dfe7b768c8e477e6",
+  "hash": "2f5c0b0092d85fdea465afc445c22159219f9b56180340c584f0d4a4d787a8d3",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/data-centres-south-island/": {
-  "hash": "2940d573e6439671b6ce9a651255835d87196a25fdef64d2aec9ee493df0dfb6",
+  "hash": "0be6ae4b773f58938c79898d3e9155cb9a0a5216940a7e2e3a72b4421a006ddc",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/datagrid-makarewa-status/": {
-  "hash": "da69b98685332b4be13b97391834e491c9b3cff8aec62eaad27ec08646d82c80",
+  "hash": "c053708300b018e3a3ad5fb536939e542624ef527e112d8ff01a2f2f29477838",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/how-many-data-centres-in-new-zealand/": {
-  "hash": "0d72e185ef366cb393fc6935b910e864624d65fcee9416f27e39512eb9057ef8",
+  "hash": "62b471fcc2a643f6d9a7f0d889d55f01fb830e1cda90e5edc61cb1b1a34969d4",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/largest-data-centre-in-new-zealand/": {
-  "hash": "652b0cb071738172b377a193dc6e6f4f49044f25bfc17e409a89196a4e7833a0",
+  "hash": "d4510bdac422ab07a3602d05655506f71b85761a53e517a380d70cba1807b449",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/microsoft-data-centre-new-zealand-location/": {
-  "hash": "936a0af243afec2d03b669deae53f42df567022b2bc2bd2090949bbe45a25758",
+  "hash": "d16582b0de2c6214cdbe6fddb0fb8034999150b44c7f06a700c6a851f5a359ab",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/questions/new-zealand-data-centre-capacity-mw/": {
-  "hash": "e8db6620df7c62870afeb4882fe85b0712b76172764e3b0f1438fac9e815965b",
+  "hash": "85be053a36381d15ab673291859efd00916cd132ecd2818435627c457e41c779",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/": {
-  "hash": "bbf6980b85c7d2e70f3f7607a8d9a03ca694278f75a513ff6b86feff25debde1",
+  "hash": "b9ba2ac4bb3f64c05b4429bfbbb80f994ab772af94ba48315dc9b3b61a5bae6f",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/auckland/": {
-  "hash": "5cd10eb4f66987bc7f9bb024d1e0da9db71de1e907c94949e34fd5201eb81a57",
+  "hash": "d2eb79d024dbef14057ebaf66ddd73d78ffaa0e10803ede27c26dde558cc771e",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/canterbury/": {
-  "hash": "2804b4881363345adf9ddbd526fe68a7ddfebee48467ac3804204d85902d0587",
+  "hash": "f5959aaafe1d9be06888714b55b50dce7309dab5624d61e9f71c6bf7bfe87392",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/manawatu-whanganui/": {
-  "hash": "1b28c420827d8239fcf257dc30e53611a33765dac343e7ba3a7ecbdd83291b8f",
+  "hash": "234827fe0649c9c5c1252ef867904627db4f6959dcc279100b78c40914e7266e",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/southland/": {
-  "hash": "25454964dc3e24a363cfc9cb4bfae25f37074a60d8b2c82425e37f44b6146cbb",
+  "hash": "c352d7bb98ddc8ea05217a1fdc19ff29f994df801e7a2e7d5a289030308824ff",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/taranaki/": {
-  "hash": "075bf0764f3b419a4925bb5f5c4ad7f7e7f0c646d1e744867f9bc53a1698df8a",
+  "hash": "2d688656a3830a09058a44a73b36ca9db72869d0e09b33f6d218b20f8e706086",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/waikato/": {
-  "hash": "89c7a3911fd55086d8d29a3a21c74334b0beaa1022ffa02e2d98cef7dcdfbb49",
+  "hash": "d3a44fbb063c0b9575d4e571b505e4ff520fc08faf2eb3101c2fd6c649369b25",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/regions/wellington/": {
-  "hash": "3190db7b237708bb79c0f1542be7365dd5f355c36e15a8150ef040f2c426425b",
+  "hash": "dd14164f4380228242f96b6d56217f8efda04cfc25c34f53bd036594ad8ba572",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/rp-financial-wynyard/": {
-  "hash": "418a19b880607e83e792a83b4f5030c0907a2adc92f6c05e2aaf61e0c86f4fe3",
+  "hash": "914f48d1f2e6c18856e01314b2f81e4cc60fdd833b2ababf6437796ec04b4d49",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/tenpeaks-central-aotea/": {
-  "hash": "1080ac43a9a1fef011b7f742e0ead7c0cfd8abdc14ce079518788a0b725a2bfa",
+  "hash": "150acd40b60a69691f259e3414691fb657c4830774e2e5f061e43dad49ec0c5b",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/tenpeaks-north-dairy-flat/": {
-  "hash": "270f6d8cfd3c909625d4b1aed4fde99f7bde2a53395bcb082ac0864d22250423",
+  "hash": "cf20c28000e8314c92be5fff15b3a05b155c1b2823d861cc613da77688295ecf",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/tenpeaks-operating-portfolio/": {
-  "hash": "6fd4bc6e1236d34a85ea500a2e7580b88e814c8ddb2458a03e09b52909298cc7",
+  "hash": "08de72152b7339bd242d1622ab1af1a703430dcc3814fa1b8f5d9156cd4c53ba",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/tenpeaks-south-takanini/": {
-  "hash": "26c33be919da35a0ce1f583b9a9b473e2af2e18c5fed86fd626e0619828482d3",
+  "hash": "252857794ca961718843b36f42a4a981c77ee33b8907c1926db64e28800e1853",
   "lastmod": "2026-12-22"
  },
  "/nz-data-centres/updates/": {
-  "hash": "2ad70b027591bf2f7849dbc42bbffcd3d60467d900c1a10cf84e3f4a2e8e8ec1",
+  "hash": "75649be9a4a3be70bfb221c6852b564b1ce15cad1bc82249483486db71df4594",
   "lastmod": "2026-12-22"
  }
 }

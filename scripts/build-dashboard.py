@@ -178,19 +178,19 @@ class Ctx:
 
 
 def meta_desc(text, limit=158):
-    text = strip_markup(text)
+    text = re.sub(r"\s+", " ", strip_markup(text)).strip()
     if len(text) <= limit:
         return text
     sentences = re.split(r"(?<=[.!?])\s+", text)
     out = ""
     for s in sentences:
-        if len(out) + len(s) + 1 > limit:
+        if len(out) + len(s) + (1 if out else 0) > limit:
             break
         out = (out + " " + s).strip()
-    if out:
+    if len(out) >= 95:
         return out
     cut = text[: limit - 1].rsplit(" ", 1)[0]
-    return cut.rstrip(",;:") + "…"
+    return cut.rstrip(",;:. ") + "…"
 
 
 # ---------------------------------------------------------------- dashboard blocks
@@ -377,14 +377,25 @@ def render_filters(data):
     )
 
 
+def _op_slug_map(data):
+    return {o["group"]: o["slug"] for o in data.get("operators", [])}
+
+
+def _reg_map(data):
+    return {r["slug"]: r for r in data.get("regions", [])}
+
+
 def render_card(p, data):
-    # Keep in step with renderCard() in nz-data-centres/index.html.
     sid = p["status"]
     href = rec_url(p["id"])
-    parts = [f'<article class="pcard s-{esc(sid)}" id="{esc(p["id"])}">']
+    op_slug = _op_slug_map(data).get(p["operator_group"])
+    reg_slug = p.get("region")
+    op_html = (f'<a href="{esc(op_url(op_slug))}">{esc(p["operator"])}</a>' if op_slug else esc(p["operator"]))
+    loc_html = (f'<a href="{esc(reg_url(reg_slug))}">{esc(p["location"])}</a>' if reg_slug in _reg_map(data) else esc(p["location"]))
+    parts = [f'<article class="pcard s-{esc(sid)}" id="{esc(p["id"])}" data-status="{esc(sid)}" data-op="{esc(p["operator_group"])}">']
     parts.append(f'<h4 class="pname"><a href="{esc(href)}">{esc(p["name"])}</a></h4>')
-    parts.append(f'<p class="pop" translate="no">{esc(p["operator"])}</p>')
-    parts.append(f'<p class="ploc">{esc(p["location"])}</p>')
+    parts.append(f'<p class="pop" translate="no">{op_html}</p>')
+    parts.append(f'<p class="ploc">{loc_html}</p>')
     cap = p["capacity_label"] or "n/a"
     parts.append(
         '<dl class="pfacts">'
@@ -441,17 +452,90 @@ def planned_footnote(ps):
             f'and projects with no published MW figure cannot be summed. See <a href="#notes">notes on the data</a>.</p>\n')
 
 
+def _match_news_links(n, data):
+    """Return up to 3 relevant internal (href, label) links for a news item."""
+    hay = (n.get("headline", "") + " " + n.get("summary", "")).lower()
+    links = []
+    seen = set()
+
+    def add(href, label):
+        if href not in seen and len(links) < 3:
+            seen.add(href)
+            links.append((href, label))
+
+    # Match operators first
+    op_terms = [
+        ("cdc", "cdc-data-centres", "CDC Data Centres"),
+        ("datagrid", "datagrid", "Datagrid"),
+        ("microsoft", "microsoft", "Microsoft"),
+        ("aws", "amazon-web-services", "AWS"),
+        ("amazon web services", "amazon-web-services", "AWS"),
+        ("tenpeaks", "tenpeaks-data-centres", "TenPeaks"),
+        ("dci", "dci-data-centers", "DCI Data Centers"),
+        ("datacom", "datacom", "Datacom"),
+        ("data vault", "data-vault", "Data Vault"),
+        ("goodman", "goodman-nz", "Goodman NZ"),
+        ("nextdc", "nextdc", "NEXTDC"),
+        ("rp financial", "rp-financial", "RP Financial"),
+        ("wynyard", "rp-financial", "RP Financial"),
+        ("data igloo", "data-igloo", "Data Igloo"),
+        ("karioi", "data-igloo", "Data Igloo"),
+    ]
+    valid_ops = {o["slug"] for o in data.get("operators", [])}
+    for term, slug, lbl in op_terms:
+        if slug in valid_ops and re.search(r"\b" + re.escape(term) + r"\b", hay):
+            add(op_url(slug), lbl)
+
+    # Match regions
+    reg_terms = [
+        ("auckland", "auckland", "Auckland"),
+        ("westgate", "auckland", "Auckland"),
+        ("silverdale", "auckland", "Auckland"),
+        ("hobsonville", "auckland", "Auckland"),
+        ("penrose", "auckland", "Auckland"),
+        ("southland", "southland", "Southland"),
+        ("makarewa", "southland", "Southland"),
+        ("invercargill", "southland", "Southland"),
+        ("taranaki", "taranaki", "Taranaki"),
+        ("stratford", "taranaki", "Taranaki"),
+        ("hamilton", "waikato", "Waikato"),
+        ("waikato", "waikato", "Waikato"),
+        ("wellington", "wellington", "Wellington"),
+        ("christchurch", "canterbury", "Canterbury"),
+        ("canterbury", "canterbury", "Canterbury"),
+        ("ruapehu", "manawatu-whanganui", "Manawatū-Whanganui"),
+        ("karioi", "manawatu-whanganui", "Manawatū-Whanganui"),
+    ]
+    valid_regs = {r["slug"] for r in data.get("regions", [])}
+    for term, slug, lbl in reg_terms:
+        if slug in valid_regs and re.search(r"\b" + re.escape(term) + r"\b", hay):
+            add(reg_url(slug), lbl)
+
+    # Match key policy/grid FAQs if still room
+    if len(links) < 3 and any(k in hay for k in ("compact", "rules", "moratorium", "pause", "protest", "guidelines")):
+        add(q_url("data-centre-rules-new-zealand"), "NZ data centre rules")
+    if len(links) < 3 and any(k in hay for k in ("grid", "transpower", "bring your own power", "generation", "power")):
+        add(q_url("data-centre-power-grid-connection-nz"), "Power & grid connection")
+    if len(links) < 3 and any(k in hay for k in ("consent", "fast-track")):
+        add(q_url("data-centre-resource-consent-nz"), "Resource consenting")
+    return links
+
+
 def render_news(data):
     items = sorted(data["news"], key=lambda n: n["date"], reverse=True)
     out = []
     for n in items:
+        rel = _match_news_links(n, data)
+        rel_html = ""
+        if rel:
+            rel_html = ' &middot; Related: ' + ", ".join(f'<a href="{esc(h)}">{esc(l)}</a>' for h, l in rel)
         out.append(
             '<article class="ncard">'
             f'<div class="nmeta"><time datetime="{esc(n["date"])}">{esc(fmt_date(n["date"]))}</time>'
             f'<span class="ntag">{esc(n.get("tag", ""))}</span></div>'
             f'<h3 class="nhead"><a href="{esc(n["url"])}" target="_blank" rel="noopener">{esc(n["headline"])}</a></h3>'
             f'<p class="nsum">{esc(n["summary"])}</p>'
-            f'<p class="nsrc">Source: {esc(n["source_name"])}</p>'
+            f'<p class="nsrc">Source: {esc(n["source_name"])}{rel_html}</p>'
             "</article>"
         )
     return "\n".join(out)
@@ -475,11 +559,17 @@ def render_explore(data):
 
 
 def render_facilities_table(data):
+    op_map = _op_slug_map(data)
+    reg_map = _reg_map(data)
     rows = []
     for f in sorted(data.get("facilities", []), key=lambda f: (-(f["capacity_mw"] or 0), f["name"])):
+        op_slug = op_map.get(f["operator_group"])
+        op_cell = f'<a href="{esc(op_url(op_slug))}">{esc(f["operator"])}</a>' if op_slug else esc(f["operator"])
+        reg_slug = f.get("region")
+        loc_cell = f'<a href="{esc(reg_url(reg_slug))}">{esc(f["location"])}</a>' if reg_slug in reg_map else esc(f["location"])
         rows.append(
             f'<tr><td><a href="{esc(rec_url(f["id"]))}">{esc(f["name"])}</a></td>'
-            f'<td translate="no">{esc(f["operator"])}</td><td>{esc(f["location"])}</td>'
+            f'<td translate="no">{op_cell}</td><td>{loc_cell}</td>'
             f'<td class="num">{esc(f["capacity_label"])}</td>'
             f'<td><a href="{esc(f["source_url"])}" target="_blank" rel="noopener">{esc(f["source_name"])} &#8599;</a></td></tr>'
         )
@@ -497,11 +587,11 @@ def render_ldjson(data):
                 "@type": "CollectionPage",
                 "@id": URL + "#page",
                 "url": URL,
-                "name": "New Zealand Data Centres: Projects and News Tracker",
-                "description": "Tracker of New Zealand data centre projects (new builds and expansions) and recent news, with capacity in MW, status and source links.",
+                "name": "NZ Data Centres Tracker: Projects, MW & News",
+                "description": "Tracker of New Zealand data centres: new-build and expansion projects with capacity in MW, status and sources, plus NZ data centre news.",
                 "inLanguage": "en-NZ",
                 "dateModified": data["meta"]["last_updated"],
-                "isPartOf": {"@type": "WebSite", "name": "fiolafan.com", "url": SITE + "/"},
+                "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "fiolafan.com", "url": SITE + "/"},
                 "about": {"@type": "Thing", "name": "Data centres in New Zealand"},
                 "mainEntity": {
                     "@type": "ItemList",
@@ -528,6 +618,8 @@ def render_ldjson(data):
                 "dateModified": data["meta"]["last_updated"],
                 "spatialCoverage": {"@type": "Place", "name": "New Zealand"},
                 "creator": {"@type": "Organization", "name": "fiolafan.com", "url": SITE + "/"},
+                "maintainer": {"@id": SITE + "/#person"},
+                "isBasedOn": SITE + "/research/nz-data-centre-development-risk/",
                 "variableMeasured": ["status", "capacity_mw", "region", "operator"],
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": URL + CSV_NAME},
@@ -673,6 +765,10 @@ sup.cite a { text-decoration: none; }
 DASH_CSS = r"""
         .pname a { color: inherit; text-decoration: none; }
         .pname a:hover { color: var(--primary-color); text-decoration: underline; }
+        .pop a, .ploc a { color: inherit; text-decoration: none; border-bottom: 1px dotted rgba(0,121,107,0.4); }
+        .pop a:hover, .ploc a:hover { color: var(--primary-color); border-bottom-style: solid; }
+        .nsrc a { color: var(--primary-color); text-decoration: none; border-bottom: 1px dotted rgba(0,121,107,0.45); }
+        .nsrc a:hover { border-bottom-style: solid; }
         .pmore { color: var(--accent-color); font-weight: 600; text-decoration: none; align-self: flex-start; margin: 2px 0 2px; }
         .pmore:hover { text-decoration: underline; }
         .xgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -862,15 +958,32 @@ def build_record(ctx, shell, r):
                     '<div class="tbl-wrap"><table class="dtable"><thead><tr><th>Stage or measure</th><th>Figure</th></tr></thead>'
                     f'<tbody>{trs}</tbody></table></div>'
                     f'<p class="section-note" style="margin-top:12px">{esc(r.get("capacity_note") or d["meta"]["capacity_note"])}</p></section>')
-    body.append(f'        <section id="consent"><h2>Consent and approvals</h2><p>{ctx.rich(r.get("consent"), n, w)}</p></section>')
-    body.append(f'        <section id="construction"><h2>Construction and contractors</h2><p>{ctx.rich(r.get("contractor"), n, w)}</p></section>')
+    undisclosed = []
+    if r.get("consent"):
+        body.append(f'        <section id="consent"><h2>Consent and approvals</h2><p>{ctx.rich(r.get("consent"), n, w)}</p></section>')
+    else:
+        undisclosed.append("Consent and approvals")
+    if r.get("contractor"):
+        body.append(f'        <section id="construction"><h2>Construction and contractors</h2><p>{ctx.rich(r.get("contractor"), n, w)}</p></section>')
+    else:
+        undisclosed.append("Construction and contractors")
     tl = r.get("timeline") or []
     if tl:
         lis = "".join(f'<li><time>{esc(fmt_pdate(t["date"]))}</time><span>{ctx.rich(t["text"], n, w)}</span></li>' for t in tl)
         body.append(f'        <section id="timeline"><h2>Timeline</h2><ol class="timeline">{lis}</ol></section>')
     else:
-        body.append(f'        <section id="timeline"><h2>Timeline</h2><p>{esc(ND)}</p></section>')
-    body.append(f'        <section id="power"><h2>Power and grid connection</h2><p>{ctx.rich(r.get("power"), n, w)}</p></section>')
+        undisclosed.append("Project timeline")
+    if r.get("power"):
+        body.append(f'        <section id="power"><h2>Power and grid connection</h2><p>{ctx.rich(r.get("power"), n, w)}</p></section>')
+    else:
+        undisclosed.append("Power and grid connection")
+    if undisclosed:
+        items = ", ".join(undisclosed)
+        body.append(
+            f'        <section id="coverage"><h2>Public-source coverage</h2>'
+            f'<p>The following details are not publicly disclosed in the cited primary sources: {esc(items)}. '
+            f'This tracker records only verifiable public disclosures rather than estimates.</p></section>'
+        )
     body.append("        " + sources_html(srcs))
     # related
     same_op = [x for x in ctx.records.values() if x["operator_group"] == r["operator_group"] and x["id"] != r["id"]]
@@ -887,7 +1000,13 @@ def build_record(ctx, shell, r):
     body.append('        <section id="related"><h2>Related</h2>' + "".join(rel) + "</section>")
     body.append(f'        <p class="notes">Compiled from the public sources listed above. Where a fact is not in a public source it is marked &ldquo;not publicly disclosed&rdquo; rather than estimated. The full dataset is available as <a href="{BASE}{CSV_NAME}" download>CSV</a> or <a href="{BASE}{JSON_NAME}" download>JSON</a>.</p>')
     path = rec_url(r["id"])
-    desc = r.get("meta_description") or meta_desc(r.get("summary") or r["status_note"])
+    raw_desc = r.get("meta_description") or (r.get("summary") or r["status_note"])
+    if not r.get("meta_description"):
+        plain = strip_markup(raw_desc)
+        if len(plain) < 100:
+            cap_str = r["capacity_label"] or "capacity not disclosed"
+            raw_desc = f'{plain} Located in {r["location"]} ({reg["name"]}); status: {st.lower()}, {cap_str}. Tracked with consent, grid and source links.'
+    desc = meta_desc(raw_desc)
     place = {"@type": "Place", "name": f'{r["operator"]} {r["name"]}',
              "address": {"@type": "PostalAddress", "addressLocality": r["location"], "addressCountry": "NZ"}}
     ld = [{"@type": "WebPage", "@id": SITE + path + "#page", "url": SITE + path, "name": title, "description": desc,
@@ -897,8 +1016,8 @@ def build_record(ctx, shell, r):
     return path, title, shell.render(path, title, desc, "\n".join(body), ld, crumbs)
 
 
-def glance_html(ctx, recs, label):
-    """Compact data-driven summary so region/operator pages are not thin."""
+def glance_html(ctx, recs, label, kind="region", slug=None):
+    """Data-driven summary, related news and cross-links so region/operator pages stay informative and well-linked."""
     if not recs:
         return ""
     parts = []
@@ -908,13 +1027,53 @@ def glance_html(ctx, recs, label):
             m = total_mw(part)
             parts.append(f'{len(part)} {esc(status_label(ctx.data, sid).lower())}' + (f' ({fmt_mw(m)} MW published, mixed measures)' if m else ''))
     ops = sorted({x["operator_group"] for x in recs})
-    links = "".join(f'<li><a href="{esc(rec_url(x["id"]))}">{esc(x["name"])}</a></li>' for x in recs)
+    regs = sorted({x["region"] for x in recs})
+    out = ['        <section><h2>At a glance</h2>']
+    if kind == "operator":
+        reg_links = ", ".join(f'<a href="{esc(reg_url(rg))}">{esc(ctx.regs[rg]["name"])}</a>' for rg in regs if rg in ctx.regs)
+        out.append(
+            f'<p>{esc(label)} has {len(recs)} tracked site{"s" if len(recs)!=1 else ""} and project{"s" if len(recs)!=1 else ""} '
+            f'across {len(regs)} New Zealand region{"s" if len(regs)!=1 else ""} ({reg_links}): ' + "; ".join(parts) + '.</p>'
+        )
+    else:
+        op_links = ", ".join(f'<a href="{esc(op_url(ctx.op_by_group[o]["slug"]))}" translate="no">{esc(o)}</a>' for o in ops if o in ctx.op_by_group)
+        out.append(
+            f'<p>{esc(label)} currently lists {len(recs)} tracked site{"s" if len(recs)!=1 else ""} and project{"s" if len(recs)!=1 else ""} '
+            f'from {len(ops)} operator{"s" if len(ops)!=1 else ""} ({op_links}): ' + "; ".join(parts) + '.</p>'
+        )
+    out.append(
+        '<p>Capacity figures are included only where an operator, regulator or council has published a megawatt (MW) value. '
+        'Substation MVA ratings are never summed with MW, and unpublished values remain labelled &ldquo;Not publicly disclosed&rdquo;. '
+        f'You can download the full dataset as <a href="{BASE}{CSV_NAME}" download>CSV</a> or <a href="{BASE}{JSON_NAME}" download>JSON</a> (CC BY 4.0), '
+        'or read the accompanying <a href="/research/nz-data-centre-development-risk/">New Zealand data centre development risk research</a>.</p>'
+    )
+    # Related news items mentioning this operator or region
+    target_href = (op_url(slug) if kind == "operator" else reg_url(slug)) if slug else None
+    if target_href:
+        rel_news = []
+        for n in sorted(ctx.data.get("news", []), key=lambda x: x["date"], reverse=True):
+            matched_hrefs = {h for h, _ in _match_news_links(n, ctx.data)}
+            if target_href in matched_hrefs:
+                rel_news.append(n)
+            if len(rel_news) >= 4:
+                break
+        if rel_news:
+            nlis = "".join(
+                f'<li><strong>{esc(fmt_date(n["date"]))}</strong> &mdash; '
+                f'<a href="{esc(n["url"])}" target="_blank" rel="noopener">{esc(n["headline"])}</a> '
+                f'({esc(n["source_name"])})</li>'
+                for n in rel_news
+            )
+            out.append(f'<h3>Recent related news</h3><ul class="blist">{nlis}</ul>')
+    # Cross-links to other regions (on region pages) or key FAQs
+    if kind == "region":
+        other_regs = [g for g in ctx.regs.values() if g["slug"] != slug]
+        if other_regs:
+            rlis = " &middot; ".join(f'<a href="{esc(reg_url(g["slug"]))}">{esc(g["name"])}</a>' for g in other_regs)
+            out.append(f'<h3>Other New Zealand regions</h3><p>{rlis} &middot; <a href="{BASE}regions/">All regions</a></p>')
     faqs = "".join(f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a></li>' for q in list(ctx.faqs.values())[:5])
-    return ('        <section><h2>At a glance</h2>'
-            f'<p>{esc(label)} currently lists {len(recs)} site{"s" if len(recs)!=1 else ""} and project{"s" if len(recs)!=1 else ""} from {len(ops)} operator{"s" if len(ops)!=1 else ""}: '
-            + "; ".join(parts) + '. Capacity figures are only shown where an operator, regulator or council has published them; MVA is never added to MW, and unpublished values are labelled "Not publicly disclosed".</p>'
-            f'<ul class="blist">{links}</ul>'
-            f'<h3>Related questions</h3><ul class="blist">{faqs}</ul></section>')
+    out.append(f'<h3>Related questions</h3><ul class="blist">{faqs}</ul></section>')
+    return "\n".join(out)
 
 
 def build_operator(ctx, shell, o):
@@ -924,8 +1083,12 @@ def build_operator(ctx, shell, o):
     projects = [x for x in recs if x["record_type"] == "project"]
     facs = [x for x in recs if x["record_type"] == "facility"]
     _nm = o["name"]
-    title = (f'{_nm}: NZ sites, projects and capacity' if re.search(r'data\s*cent', _nm, re.I)
-             else f'{_nm} data centres in NZ: sites and capacity')
+    if re.search(r'data\s*cent', _nm, re.I):
+        title = f'{_nm}: NZ sites, projects and capacity'
+    else:
+        title = f'{_nm} data centres in NZ: sites and capacity'
+        if len(title) > 60:
+            title = f'{_nm}: NZ data centres & capacity'
     desc = meta_desc(f'{len(recs)} {o["name"]} data centre sites and projects in New Zealand, with status, capacity, consent and source links. ' + strip_markup(o["about"]))
     body = ['        <header>',
             '            <p class="eyebrow">Operator</p>',
@@ -938,13 +1101,14 @@ def build_operator(ctx, shell, o):
         body.append('        <section><h2>Operating facilities</h2>' + plist(ctx, facs) + '</section>')
     if projects:
         body.append('        <section><h2>Projects</h2>' + plist(ctx, projects) + '</section>')
-    body.append(glance_html(ctx, recs, o["name"]))
+    body.append(glance_html(ctx, recs, o["name"], kind="operator", slug=o["slug"]))
     if o.get("website"):
         body.append(f'        <section><h2>Official site</h2><p><a href="{esc(o["website"])}" target="_blank" rel="noopener nofollow">{esc(urlparse(o["website"]).netloc)}</a></p></section>')
     if o.get("sources"):
         body.append("        " + sources_html(o["sources"]))
     path = op_url(o["slug"])
     ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ",
+           "dateModified": ctx.data["meta"]["last_updated"], "isPartOf": {"@id": URL + "#page"},
            "about": {"@type": "Organization", "name": o["name"]},
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(recs), "itemListElement": [
                {"@type": "ListItem", "position": i + 1, "name": x["name"], "url": SITE + rec_url(x["id"])} for i, x in enumerate(recs)]}}]
@@ -956,7 +1120,10 @@ def build_region(ctx, shell, g):
     recs = sort_recs([x for x in ctx.records.values() if x["region"] == g["slug"]])
     n = len(g.get("sources", []))
     title = g.get("seo_title") or g["h1"]
-    desc = meta_desc(strip_markup(g["intro"]))
+    intro_plain = strip_markup(g["intro"])
+    if len(intro_plain) < 110:
+        intro_plain = f'{intro_plain} {len(recs)} tracked sites and projects in {g["name"]} with capacity, status and public sources.'
+    desc = meta_desc(intro_plain)
     ops = sorted({x["operator_group"] for x in recs})
     body = ['        <header>',
             '            <p class="eyebrow">Region</p>',
@@ -969,11 +1136,12 @@ def build_region(ctx, shell, g):
         part = [x for x in recs if x["status"] == sid]
         if part:
             body.append(f'        <section><h2>{esc(status_label(ctx.data, sid))}</h2>' + plist(ctx, part) + '</section>')
-    body.append(glance_html(ctx, recs, g["name"]))
+    body.append(glance_html(ctx, recs, g["name"], kind="region", slug=g["slug"]))
     if g.get("sources"):
         body.append("        " + sources_html(g["sources"]))
     path = reg_url(g["slug"])
     ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ",
+           "dateModified": ctx.data["meta"]["last_updated"], "isPartOf": {"@id": URL + "#page"},
            "about": {"@type": "Place", "name": g["name"] + ", New Zealand"},
            "mainEntity": {"@type": "ItemList", "numberOfItems": len(recs), "itemListElement": [
                {"@type": "ListItem", "position": i + 1, "name": x["name"], "url": SITE + rec_url(x["id"])} for i, x in enumerate(recs)]}}]
@@ -1007,12 +1175,12 @@ def build_faq(ctx, shell, q):
     body.append(f'        <section id="related"><h2>Related</h2>{relhtml}</section>')
     path = q_url(q["slug"])
     title = q["seo_title"]
-    desc = q["meta_description"]
+    desc = meta_desc(q["meta_description"])
     ans = strip_markup(ctx.rich(q["answer"], n, w))
     ans = re.sub(r"<[^>]+>", "", html.unescape(ans))
     ans = re.sub(r"\s*\[\d+\]", "", ans)
     ld = [{"@type": "FAQPage", "url": SITE + path, "name": title, "inLanguage": "en-NZ",
-           "dateModified": ctx.data["meta"]["last_updated"],
+           "dateModified": ctx.data["meta"]["last_updated"], "isPartOf": {"@id": URL + "#page"},
            "mainEntity": [{"@type": "Question", "name": q["question"],
                            "acceptedAnswer": {"@type": "Answer", "text": ans}}]}]
     crumbs = [("/", "Home"), (BASE, "NZ data centres"), (BASE + "questions/", "Questions"), (path, q["question"])]
@@ -1020,37 +1188,58 @@ def build_faq(ctx, shell, q):
 
 
 def build_hub_operators(ctx, shell):
+    s = compute_stats(ctx.data)
     rows = []
     for o in sorted(ctx.ops.values(), key=lambda o: o["name"].lower()):
         recs = [x for x in ctx.records.values() if x["operator_group"] == o["group"]]
         mw = total_mw(recs)
+        reg_links = ", ".join(
+            f'<a href="{esc(reg_url(rg))}">{esc(ctx.regs[rg]["name"])}</a>'
+            for rg in sorted({x["region"] for x in recs}) if rg in ctx.regs
+        )
         rows.append(f'<tr><td><a href="{esc(op_url(o["slug"]))}" translate="no">{esc(o["name"])}</a></td>'
                     f'<td class="num">{len(recs)}</td><td class="num">{fmt_mw(mw) + " MW" if mw else "n/a"}</td>'
-                    f'<td>{esc(", ".join(sorted({ctx.regs[x["region"]]["name"] for x in recs})))}</td></tr>')
+                    f'<td>{reg_links}</td></tr>')
+    faqs = "".join(f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a></li>' for q in list(ctx.faqs.values())[:5])
     body = ['        <header><p class="eyebrow">Operators</p><h1 class="page-title">New Zealand data centre operators and developers</h1>',
-            f'        <p class="lede">Every operator and developer in this dataset, with the number of sites and projects listed and the capacity they publish. The capacity figures mix IT load, design capacity and campus potential, so the totals are indicative only.</p></header>',
+            f'        <p class="lede">Every operator and developer in this dataset ({len(ctx.ops)} organisations across {s["n_total"]} tracked sites and projects), with published megawatt capacity and regional footprint. Capacity figures mix IT load, design capacity and campus potential, so totals are indicative only.</p></header>',
             '        <section><div class="tbl-wrap"><table class="dtable"><thead><tr><th>Operator</th><th>Sites and projects</th><th>Published MW</th><th>Regions</th></tr></thead><tbody>'
-            + "".join(rows) + '</tbody></table></div></section>']
+            + "".join(rows) + '</tbody></table></div></section>',
+            '        <section><h2>How operators are tracked</h2>'
+            '<p>This directory covers hyperscale cloud operators (such as Microsoft and Amazon Web Services), wholesale and colocation data centre operators (including CDC Data Centres, DCI Data Centers, TenPeaks Data Centres, Datacom, Data Vault and NEXTDC), and infrastructure developers advancing large-scale campuses in New Zealand (such as Datagrid, Goodman NZ, RP Financial and Data Igloo).</p>'
+            '<p>Each operator page links to every publicly disclosed operating facility, expansion and new-build project, along with primary sources. Where an operator does not publish a megawatt rating, the figure is recorded as &ldquo;Not publicly disclosed&rdquo; rather than estimated, and substation MVA ratings are never added to MW. '
+            f'Explore the full <a href="{BASE}">project tracker</a>, browse <a href="{BASE}regions/">data centres by region</a>, or download the dataset as <a href="{BASE}{CSV_NAME}" download>CSV</a> / <a href="{BASE}{JSON_NAME}" download>JSON</a>.</p>'
+            f'<h3>Related questions</h3><ul class="blist">{faqs}</ul></section>']
     path = BASE + "operators/"
     title = "New Zealand Data Centre Operators and Developers (2026 List)"
-    desc = f"List of {len(ctx.ops)} New Zealand data centre operators and developers, including CDC, Datacom, Microsoft, AWS, TenPeaks and Datagrid, with sites, capacity and regions."
-    ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ"}]
+    desc = meta_desc(f"List of {len(ctx.ops)} New Zealand data centre operators and developers, including CDC, Datacom, Microsoft, AWS, TenPeaks and Datagrid, with sites and capacity.")
+    ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ",
+           "dateModified": ctx.data["meta"]["last_updated"], "isPartOf": {"@id": URL + "#page"}}]
     return path, title, shell.render(path, title, desc, "\n".join(body), ld, [("/", "Home"), (BASE, "NZ data centres"), (path, "Operators")])
 
 
 def build_hub_regions(ctx, shell):
+    s = compute_stats(ctx.data)
     lis = []
     for g in ctx.regs.values():
         recs = [x for x in ctx.records.values() if x["region"] == g["slug"]]
+        mw = total_mw(recs)
         lis.append(f'<li class="s-operational"><a class="t" href="{esc(reg_url(g["slug"]))}">{esc(g["name"])}</a>'
-                   f'<span class="m">{len(recs)} sites and projects &middot; {fmt_mw(total_mw(recs))} MW published</span></li>')
+                   f'<span class="m">{len(recs)} sites and projects &middot; {fmt_mw(mw) + " MW published" if mw else "capacity not disclosed"}</span></li>')
+    faqs = "".join(f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a></li>' for q in list(ctx.faqs.values())[:5])
     body = ['        <header><p class="eyebrow">Regions</p><h1 class="page-title">Data centres by region in New Zealand</h1>',
-            '        <p class="lede">Find data centre projects and operating facilities by region, from Auckland to Southland.</p></header>',
-            '        <section><ul class="plist">' + "".join(lis) + '</ul></section>']
+            f'        <p class="lede">Find New Zealand data centre projects and operating facilities across {len(ctx.regs)} regions, from Auckland and Hamilton to Wellington, Christchurch and Southland.</p></header>',
+            '        <section><ul class="plist">' + "".join(lis) + '</ul></section>',
+            '        <section><h2>Regional distribution across New Zealand</h2>'
+            f'<p>New Zealand&rsquo;s existing commercial and hyperscale data centre footprint is concentrated in <a href="{esc(reg_url("auckland"))}">Auckland</a> ({s["n_akl_fs"]} operating entries and {s["n_akl_ps"]} tracked projects), supported by secondary colocation hubs in <a href="{esc(reg_url("waikato"))}">Hamilton (Waikato)</a>, <a href="{esc(reg_url("wellington"))}">Wellington</a> and <a href="{esc(reg_url("canterbury"))}">Christchurch (Canterbury)</a>.</p>'
+            f'<p>Larger greenfield proposals are increasingly looking beyond Auckland toward regions with available land, cooling advantages and renewable electricity generation or grid access, notably <a href="{esc(reg_url("southland"))}">Southland</a> (Datagrid&rsquo;s Makarewa campus), <a href="{esc(reg_url("taranaki"))}">Taranaki</a> (the proposed Stratford campus) and <a href="{esc(reg_url("manawatu-whanganui"))}">Manawatū-Whanganui</a> (Karioi). '
+            f'Browse <a href="{BASE}operators/">all {len(ctx.ops)} operators</a>, return to the <a href="{BASE}">NZ data centres tracker</a>, or read the <a href="/research/nz-data-centre-development-risk/">development risk research</a>.</p>'
+            f'<h3>Related questions</h3><ul class="blist">{faqs}</ul></section>']
     path = BASE + "regions/"
     title = "Data Centres by Region in New Zealand: Auckland to Southland"
-    desc = "New Zealand data centres by region: Auckland, Hamilton and Waikato, Wellington, Christchurch, Southland, Taranaki and Manawatū-Whanganui, with sites and capacity."
-    ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ"}]
+    desc = "New Zealand data centres by region: Auckland, Waikato, Wellington, Canterbury, Southland, Taranaki and Manawatū-Whanganui, with sites and capacity."
+    ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ",
+           "dateModified": ctx.data["meta"]["last_updated"], "isPartOf": {"@id": URL + "#page"}}]
     return path, title, shell.render(path, title, desc, "\n".join(body), ld, [("/", "Home"), (BASE, "NZ data centres"), (path, "Regions")])
 
 
@@ -1065,7 +1254,8 @@ def build_hub_questions(ctx, shell):
     path = BASE + "questions/"
     title = "New Zealand Data Centres: Questions Answered"
     desc = "Sourced answers on New Zealand data centres: how many there are, the largest, Microsoft and AWS locations, construction in Auckland, power, consents and rules."
-    ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ"}]
+    ld = [{"@type": "CollectionPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ",
+           "dateModified": ctx.data["meta"]["last_updated"], "isPartOf": {"@id": URL + "#page"}}]
     return path, title, shell.render(path, title, desc, "\n".join(body), ld, [("/", "Home"), (BASE, "NZ data centres"), (path, "Questions")])
 
 
@@ -1084,7 +1274,8 @@ def build_updates(ctx, shell):
     latest = fmt_date(ups[0]["date"]) if ups else ""
     desc = f"Dated log of changes to the New Zealand data centre tracker: new projects, status changes and corrections. Latest update {latest}."
     ld = [{"@type": "WebPage", "url": SITE + path, "name": title, "description": desc, "inLanguage": "en-NZ",
-           "dateModified": ups[0]["date"] if ups else ctx.data["meta"]["last_updated"]}]
+           "dateModified": ups[0]["date"] if ups else ctx.data["meta"]["last_updated"],
+           "isPartOf": {"@id": URL + "#page"}}]
     return path, title, shell.render(path, title, desc, "\n".join(body), ld, [("/", "Home"), (BASE, "NZ data centres"), (path, "Updates")])
 
 
