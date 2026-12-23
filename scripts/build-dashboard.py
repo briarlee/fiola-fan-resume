@@ -856,7 +856,6 @@ def render_ldjson(data):
                 "dateModified": data["meta"]["last_updated"],
                 "spatialCoverage": {"@type": "Place", "name": "New Zealand"},
                 "creator": {"@type": "Organization", "name": "fiolafan.com", "url": SITE + "/"},
-                "maintainer": {"@id": SITE + "/#person"},
                 "isBasedOn": SITE + "/research/nz-data-centre-development-risk/",
                 "variableMeasured": ["status", "capacity_mw", "region", "operator"],
                 "distribution": [
