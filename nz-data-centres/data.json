@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "New Zealand Data Centre Tracker",
-    "last_updated": "2026-12-22",
+    "last_updated": "2026-12-23",
     "capacity_note": "Capacity figures are as publicly stated by each operator or linked primary source. Operator figures may represent IT load, design capacity, or campus potential; substation MVA ratings are never summed with MW. Projects or facilities with no published MW figure are counted in facility/project totals but excluded from MW sums. Planned total: the 112 MW shown for the 8 planned projects sums only the 6 planned projects with a disclosed MW figure (15 + 15 + 40 + 24 + 15 + 3). CDC Silverdale Campus One expansion (labelled “22 MW now, 60 MW+ planned”) is left out of that sum because it is an expansion of an operating campus already counted at 22 MW in the operating table, and CDC gives only a “60 MW+” campus potential; Data Igloo Karioi has no published MW figure. Announced project capacity of 717 MW = 340 MW under construction + 265 MW consenting + 112 MW planned. It mixes IT load, design capacity and campus potential, so it is indicative only.",
     "site_url": "https://fiolafan.com/nz-data-centres/",
     "inclusion_note": "Inclusion scope: the 17 operating entries cover named commercial, colocation and hyperscale data centre facilities in New Zealand that publish a capacity figure, operate a major carrier-neutral hub, or have recent public updates. Two entries group multi-site networks: the TenPeaks operating network (11 sites) and the Chorus EdgeCentre colocation network (Auckland, Wellington and Christchurch exchanges). Small regional telephone exchanges without commercial colocation, private enterprise server rooms and micro DNS nodes are not included; broader directories that count them reach 60 or more sites. Operating data centres that later appear as expansion projects (for example CDC Silverdale Campus One and DCI AKL02) are listed in the operating table and, for the expansion, in the project tracker."
@@ -1039,6 +1039,22 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-15",
+      "tag": "Grid",
+      "headline": "New Zealand ends 2026 with 1,830 MW of formal Transpower data centre applications — 12 of 14 in Auckland",
+      "summary": "Year-end industry figures show almost 6 GW of data centre connection enquiries before Transpower, including 14 connections totalling 1,830 MW at formal application stage or beyond, 12 of them in Auckland.",
+      "source_name": "Certified Strategic",
+      "url": "https://certifiedstrategic.com/insights/new-zealand-data-centres-end-2026-6gw-enquiries"
+    },
+    {
+      "date": "2026-12-17",
+      "tag": "Policy",
+      "headline": "Bell Gully: post-election NZ data centre rules likely to focus on 'bring your own power' and social licence",
+      "summary": "A Bell Gully legal briefing noted that major-party 2026 campaign positions point to new data-centre-specific policy settings regardless of government formation, highlighting 'bring your own power' expectations and community social licence to operate.",
+      "source_name": "Bell Gully",
+      "url": "https://www.bellgully.com/insights/what-could-the-next-government-mean-for-new-zealand-data-centre-developments/"
+    },
     {
       "headline": "CDC and Contact Energy win OIO consent for Stratford data centre",
       "source_name": "LINZ (Overseas Investment Office)",
@@ -3381,6 +3397,17 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-23",
+      "title": "Added NZ MW Scale Calculator, Community Pulse poll, instant search, and Public Debate page",
+      "items": [
+        "Added interactive NZ MW Scale Calculator on the dashboard comparing announced campus sizes against New Zealand household electricity use, Tiwai Point aluminium smelter (~572 MW), and national demand (~40,000 GWh/yr).",
+        "Added 10-second anonymous NZ Community Pulse micro-poll on the dashboard, region pages, project pages and Community Debate page to gather local perspectives via anonymous PostHog events.",
+        "Added instant client-side search across projects and operating facilities, plus an anonymous question/update suggestion box.",
+        "Published the neutral Public Debate & Community Views page (/nz-data-centres/community/) summarising public submissions, petitions and policy commentary with primary source links.",
+        "Added news: Bell Gully post-election policy & social-licence briefing (17 Dec 2026) and Transpower formal application breakdown showing 12 of 14 formal applications in Auckland (15 Dec 2026)."
+      ]
+    },
     {
       "date": "2026-12-22",
       "title": "Added Datacentre220, Chorus EdgeCentre, 4 new Q&A guides, capacity charts and 2026 report",
