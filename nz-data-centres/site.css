@@ -727,7 +727,7 @@
         .dtable td.num { white-space: nowrap; font-weight: 600; color: var(--primary-color); }
         .dtable a { color: var(--primary-color); text-decoration: none; border-bottom: 1px dotted rgba(0,121,107,0.5); }
         @media (max-width: 1100px) { .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 992px) { .xgrid, .chart-grid, .debate-grid { grid-template-columns: 1fr; } .dc-search { width: 100%; min-width: 0; } }
+        @media (max-width: 992px) { .xgrid, .chart-grid, .debate-grid { grid-template-columns: 1fr; } .dc-search-wrap, .dc-search { width: 100%; min-width: 0; } }
         @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } }
 
 /* === Sub-pages (generated) === */
