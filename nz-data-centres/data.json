@@ -4,7 +4,7 @@
     "last_updated": "2026-12-23",
     "capacity_note": "Capacity figures are as publicly stated by each operator or linked primary source. Operator figures may represent IT load, design capacity, or campus potential; substation MVA ratings are never summed with MW. Projects or facilities with no published MW figure are counted in facility/project totals but excluded from MW sums. Planned total: the 112 MW shown for the 8 planned projects sums only the 6 planned projects with a disclosed MW figure (15 + 15 + 40 + 24 + 15 + 3). CDC Silverdale Campus One expansion (labelled “22 MW now, 60 MW+ planned”) is left out of that sum because it is an expansion of an operating campus already counted at 22 MW in the operating table, and CDC gives only a “60 MW+” campus potential; Data Igloo Karioi has no published MW figure. Announced project capacity of 717 MW = 340 MW under construction + 265 MW consenting + 112 MW planned. It mixes IT load, design capacity and campus potential, so it is indicative only.",
     "site_url": "https://fiolafan.com/nz-data-centres/",
-    "inclusion_note": "Inclusion scope: the 17 operating entries cover named commercial, colocation and hyperscale data centre facilities in New Zealand that publish a capacity figure, operate a major carrier-neutral hub, or have recent public updates. Two entries group multi-site networks: the TenPeaks operating network (11 sites) and the Chorus EdgeCentre colocation network (Auckland, Wellington and Christchurch exchanges). Small regional telephone exchanges without commercial colocation, private enterprise server rooms and micro DNS nodes are not included; broader directories that count them reach 60 or more sites. Operating data centres that later appear as expansion projects (for example CDC Silverdale Campus One and DCI AKL02) are listed in the operating table and, for the expansion, in the project tracker."
+    "inclusion_note": "Inclusion scope: the 17 operating entries cover named commercial, colocation and hyperscale data centre facilities in New Zealand that publish a capacity figure, operate a major carrier-neutral hub, or have recent public updates. Two entries group multi-site networks: the TenPeaks operating network (11 sites) and the Chorus EdgeCentre colocation network (Auckland, Tauranga, Wellington and Christchurch exchanges). Small regional telephone exchanges without commercial colocation, private enterprise server rooms and micro DNS nodes are not included; broader directories that count them reach 60 or more sites. Operating data centres that later appear as expansion projects (for example CDC Silverdale Campus One and DCI AKL02) are listed in the operating table and, for the expansion, in the project tracker."
   },
   "statuses": [
     {
@@ -2104,7 +2104,7 @@
       ],
       "consent": null,
       "contractor": null,
-      "power": "2N power redundancy design, powered by 100% renewable electricity suppliers; operator targets PUE below 1.4. [1]",
+      "power": "2N power redundancy design, powered by 100% renewable electricity suppliers. [1]",
       "timeline": [
         {
           "date": "2026-08",
@@ -2127,17 +2127,17 @@
       "name": "Chorus EdgeCentre colocation network",
       "operator": "Chorus",
       "operator_group": "Chorus",
-      "location": "Auckland, Wellington & Christchurch (exchanges)",
+      "location": "Auckland, Tauranga, Wellington & Christchurch (exchanges)",
       "region": "auckland",
       "type": "Edge colocation network",
       "capacity_mw": null,
       "capacity_label": "Not disclosed",
-      "status_note": "Operating edge colocation spaces inside upgraded Chorus exchange buildings in Auckland (Mt Eden), Wellington and Christchurch.",
+      "status_note": "Operating edge colocation spaces inside upgraded Chorus exchange buildings; Chorus lists EdgeCentres in Auckland, Tauranga, Wellington and Christchurch.",
       "source_name": "Chorus NZ",
       "source_url": "https://www.chorus.co.nz/enterprise/data-centre-connectivity",
-      "h1": "Chorus EdgeCentre colocation network: Auckland, Wellington and Christchurch",
+      "h1": "Chorus EdgeCentre colocation network: Auckland, Tauranga, Wellington and Christchurch",
       "seo_title": "Chorus EdgeCentre NZ: Edge Colocation Network",
-      "summary": "Chorus operates EdgeCentre colocation facilities inside upgraded telecommunications exchange buildings in Auckland, Wellington and Christchurch, backed by New Zealand's largest open-access fibre network connecting 77% of NZ data centres. [1] [2]",
+      "summary": "Chorus operates EdgeCentre colocation facilities inside upgraded telecommunications exchange buildings in Auckland, Tauranga, Wellington and Christchurch, backed by New Zealand's largest open-access fibre network connecting 77% of NZ data centres. [1] [2]",
       "sources": [
         {
           "name": "Chorus NZ: Data centre connectivity & EdgeCentre colocation",
@@ -2156,7 +2156,7 @@
         },
         {
           "stage": "Colocation footprint",
-          "value": "EdgeCentre deployments in Auckland, Wellington and Christchurch exchanges [2]"
+          "value": "EdgeCentre colocation in Auckland, Tauranga, Wellington and Christchurch [1]"
         }
       ],
       "consent": null,
@@ -2383,7 +2383,7 @@
       "name": "Chorus",
       "group": "Chorus",
       "website": "https://www.chorus.co.nz/enterprise/data-centre-connectivity",
-      "about": "Chorus is New Zealand's largest open-access fibre network operator, connecting 77% of New Zealand data centres and offering EdgeCentre colocation inside upgraded telephone exchange buildings in Auckland, Wellington and Christchurch. [1] [2]",
+      "about": "Chorus is New Zealand's largest open-access fibre network operator, connecting 77% of New Zealand data centres and offering EdgeCentre colocation inside upgraded telephone exchange buildings in Auckland, Tauranga, Wellington and Christchurch. [1] [2]",
       "sources": [
         {
           "name": "Chorus NZ: Data centre connectivity & EdgeCentre",
@@ -3259,7 +3259,7 @@
             "Large wholesale & government-grade campuses: {{op:cdc-data-centres|CDC Data Centres}} (Hobsonville and Silverdale, approved on the NZ Government Marketplace) and {{op:dci-data-centers|DCI Data Centers}} (AKL01 and staged 40 MW AKL02 in Albany). [1]",
             "Multi-region enterprise & sovereign colocation: {{op:datacom|Datacom}} (five NZ facilities across Auckland, Hamilton, Wellington and Christchurch) and {{op:tenpeaks-data-centres|TenPeaks Data Centres}} (23 MW+ across 11 nationwide sites). [2]",
             "Carrier-neutral CBD & interconnection hubs: {{op:datacentre220|Datacentre220}} at 220 Queen Street in Auckland CBD (90+ carriers and internet exchanges) and {{op:data-vault|Data Vault}} (Grafton, Hamilton, Wellington, plus a planned 3 MW North Shore build). [3]",
-            "Regional edge colocation: {{op:chorus|Chorus}} EdgeCentre colocation hosted inside upgraded exchanges in Auckland, Wellington and Christchurch, directly integrated with Chorus's open-access fibre network. [4]"
+            "Regional edge colocation: {{op:chorus|Chorus}} EdgeCentre colocation hosted inside upgraded exchanges in Auckland, Tauranga, Wellington and Christchurch, directly integrated with Chorus's open-access fibre network. [4]"
           ]
         },
         {
@@ -3399,11 +3399,10 @@
   "updates": [
     {
       "date": "2026-12-23",
-      "title": "Added NZ MW Scale Calculator, Community Pulse poll, instant search, and Public Debate page",
+      "title": "Added NZ MW Scale Calculator, instant search, and Public Debate page",
       "items": [
-        "Added interactive NZ MW Scale Calculator on the dashboard comparing announced campus sizes against New Zealand household electricity use, Tiwai Point aluminium smelter (~572 MW), and national demand (~40,000 GWh/yr).",
-        "Added 10-second anonymous NZ Community Pulse micro-poll on the dashboard, region pages, project pages and Community Debate page to gather local perspectives via anonymous PostHog events.",
-        "Added instant client-side search across projects and operating facilities, plus an anonymous question/update suggestion box.",
+        "Added interactive NZ MW Scale Calculator on the dashboard comparing announced campus sizes against New Zealand household electricity use, Tiwai Point aluminium smelter (~572 MW), and national demand (~40,000 GWh/yr). The calculator runs in the browser and sends no data.",
+        "Added instant client-side search across projects and operating facilities.",
         "Published the neutral Public Debate & Community Views page (/nz-data-centres/community/) summarising public submissions, petitions and policy commentary with primary source links.",
         "Added news: Bell Gully post-election policy & social-licence briefing (17 Dec 2026) and Transpower formal application breakdown showing 12 of 14 formal applications in Auckland (15 Dec 2026)."
       ]
@@ -3413,7 +3412,7 @@
       "title": "Added Datacentre220, Chorus EdgeCentre, 4 new Q&A guides, capacity charts and 2026 report",
       "items": [
         "Added {{rec:datacentre220-queen-street|Datacentre220 (220 Queen Street, Auckland CBD)}} and {{op:datacentre220|Datacentre220}} operator page (carrier-neutral colocation; MW not publicly disclosed).",
-        "Added {{rec:chorus-edgecentre-network|Chorus EdgeCentre colocation network}} and {{op:chorus|Chorus}} operator page covering exchange-based edge colocation in Auckland, Wellington and Christchurch.",
+        "Added {{rec:chorus-edgecentre-network|Chorus EdgeCentre colocation network}} and {{op:chorus|Chorus}} operator page covering exchange-based edge colocation in Auckland, Tauranga, Wellington and Christchurch.",
         "Published four new sourced Q&A guides: {{q:ai-data-centres-new-zealand|AI data centres in New Zealand}}, {{q:colocation-data-centres-new-zealand|colocation providers}}, {{q:data-centre-electricity-demand-new-zealand|electricity demand forecasts}} and {{q:data-centre-water-use-cooling-new-zealand|water use and cooling}}.",
         "Added inline SVG capacity and regional charts to the main tracker dashboard and published the 2026 New Zealand Data Centre Market & Pipeline Report."
       ]

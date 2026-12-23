@@ -651,10 +651,12 @@ def render_scale_calculator(data):
         if first is None:
             first = r
         mw = int(round(r["capacity_mw"]))
-        has_con = "1" if r.get("consent") else "0"
-        has_bld = "1" if r.get("contractor") else "0"
-        has_pwr = "1" if r.get("power") else "0"
-        has_tl = "1" if r.get("timeline") else "0"
+        def known(v):
+            return bool(v) and not str(v).strip().lower().startswith(("not publicly disclosed", "n/a", "not disclosed"))
+        has_con = "1" if known(r.get("consent")) else "0"
+        has_bld = "1" if known(r.get("contractor")) else "0"
+        has_pwr = "1" if known(r.get("power")) else "0"
+        has_tl = "1" if known(r.get("timeline")) else "0"
         active = " is-active" if idx == 0 else ""
         pressed = "true" if idx == 0 else "false"
         btns.append(
@@ -674,7 +676,7 @@ def render_scale_calculator(data):
         '  <div class="tool-head">'
         '<div><p class="eyebrow" style="margin-bottom:4px">Interactive tool &middot; NZ context</p>'
         '<h3>What does X megawatts (MW) actually mean in New Zealand?</h3></div>'
-        '<span class="tool-badge">Zero-tracking &middot; Client-side</span></div>\n'
+        '<span class="tool-badge">Runs in your browser</span></div>\n'
         '  <p class="tool-lede">Pick a tracked New Zealand campus or slide to any MW value to compare full-build scale against familiar New Zealand electricity benchmarks. '
         'Headline MW figures are usually ultimate design capacity, not immediate live draw, and substation MVA ratings are excluded.</p>\n'
         '  <div class="calc-presets" role="group" aria-label="Select a New Zealand data centre">' + "".join(btns) + '</div>\n'
@@ -689,25 +691,16 @@ def render_scale_calculator(data):
         '</div>\n'
         '  </div>\n'
         '  <div class="calc-grid" aria-live="polite">\n'
-        f'    <div class="calc-metric"><strong id="calc-homes">~{init_homes:,}</strong><span>Equivalent NZ households/yr</span><small>At ~7,500 kWh/yr avg NZ home (MBIE)</small></div>\n'
+        f'    <div class="calc-metric"><strong id="calc-homes">~{init_homes:,}</strong><span>Equivalent NZ households/yr</span><small>Assumes 7,500 kWh/yr per household</small></div>\n'
         f'    <div class="calc-metric"><strong id="calc-gwh">{init_gwh:,} GWh/yr</strong><span>Estimated annual electricity</span><small>MW &times; 8,760 hrs &times; load factor</small></div>\n'
         f'    <div class="calc-metric"><strong id="calc-tiwai">{init_tiwai}%</strong><span>Of Tiwai Point smelter (~572 MW)</span><small>NZ&rsquo;s largest single industrial load</small></div>\n'
         f'    <div class="calc-metric"><strong id="calc-nz">{init_nz}%</strong><span>Of NZ annual demand (~40,000 GWh)</span><small>Transpower Market Indicators</small></div>\n'
         '  </div>\n'
         '  <div class="calc-disclosure" id="calc-disclosure">\n'
-        '    <span class="cd-lbl">Public-source disclosures for <a id="calc-proj-link" href="/nz-data-centres/datagrid-makarewa/">Datagrid — Makarewa AI data centre campus</a>:</span>\n'
+        '    <span class="cd-lbl">Details on the project page for <a id="calc-proj-link" href="/nz-data-centres/datagrid-makarewa/">Datagrid — Makarewa AI data centre campus</a>:</span>\n'
         '    <span class="cd-badges" id="calc-badges">'
-        '<span class="cd-tag is-ok">Consent</span><span class="cd-tag is-ok">Builder</span>'
+        '<span class="cd-tag is-ok">Consent notes</span><span class="cd-tag is-ok">Builder</span>'
         '<span class="cd-tag is-ok">Power / Grid</span><span class="cd-tag is-ok">Timeline</span></span>\n'
-        '  </div>\n'
-        '  <div class="calc-react" id="calc-react">\n'
-        '    <span>After seeing this scale comparison, how do you view this size of project?</span>\n'
-        '    <div class="react-btns">'
-        '<button type="button" class="react-btn" data-react="more_comfortable">More comfortable</button>'
-        '<button type="button" class="react-btn" data-react="mixed">Still mixed</button>'
-        '<button type="button" class="react-btn" data-react="more_concerned">More concerned</button>'
-        '</div>\n'
-        '    <span class="react-msg" id="calc-react-msg" aria-live="polite"></span>\n'
         '  </div>\n'
         '</div>'
     )
@@ -790,7 +783,7 @@ def render_explore(data):
     n = len(data["projects"]) + len(data.get("facilities", []))
     tiles = [
         (BASE + "report/", "2026 Market & Pipeline Report", "Full NZ data centre snapshot: live vs planned MW, AI builds, grid and consent bottlenecks"),
-        (BASE + "community/", "Public Debate & Community Views", "Balanced summary of NZ power, water and consent concerns, plus our anonymous local poll"),
+        (BASE + "community/", "Public Debate & Community Views", "Balanced summary of NZ power, water and consent concerns alongside economic arguments"),
         (BASE + "questions/", "Questions answered", f'{len(data.get("faqs", []))} sourced guides covering AI campuses, colocation, power, water, consents and rules'),
         (BASE + "operators/", "Operators", f'{len(data.get("operators", []))} operators and developers, with every site they run or plan'),
         (BASE + "regions/", "Regions", f'Auckland, Hamilton, Wellington, Christchurch, Southland and more ({len(data.get("regions", []))} regions)'),
@@ -1101,14 +1094,6 @@ DASH_CSS = r"""
 TOOLS_JS = r"""(function () {
   'use strict';
 
-  function track(event, props) {
-    try {
-      if (window.posthog && typeof window.posthog.capture === 'function') {
-        window.posthog.capture(event, props);
-      }
-    } catch (e) {}
-  }
-
   // 1. Dashboard filters + instant search across projects & operating facilities
   var board = document.getElementById('board');
   if (board) {
@@ -1119,7 +1104,6 @@ TOOLS_JS = r"""(function () {
     var sh = document.getElementById('showing');
     var searchInput = document.getElementById('dc-search');
     var facRows = Array.prototype.slice.call(document.querySelectorAll('#facilities tbody tr'));
-    var searchTimer = null;
 
     function applyFilters() {
       var q = state.q.trim().toLowerCase();
@@ -1167,19 +1151,7 @@ TOOLS_JS = r"""(function () {
     if (searchInput) {
       searchInput.addEventListener('input', function () {
         state.q = searchInput.value || '';
-        var res = applyFilters();
-        clearTimeout(searchTimer);
-        var trimmed = state.q.trim();
-        if (trimmed.length >= 2) {
-          searchTimer = setTimeout(function () {
-            track('nz_dc_search', {
-              query: trimmed.slice(0, 80),
-              project_matches: res.projects,
-              facility_matches: res.facilities,
-              zero_results: (res.projects + res.facilities) === 0
-            });
-          }, 900);
-        }
+        applyFilters();
       });
     }
     applyFilters();
@@ -1197,16 +1169,14 @@ TOOLS_JS = r"""(function () {
     var discWrap = document.getElementById('calc-disclosure');
     var projLink = document.getElementById('calc-proj-link');
     var badgesEl = document.getElementById('calc-badges');
-    var reactMsg = document.getElementById('calc-react-msg');
     var presets = Array.prototype.slice.call(calc.querySelectorAll('.calc-preset'));
     var lfBtns = Array.prototype.slice.call(calc.querySelectorAll('.lf-btn'));
-    var reactBtns = Array.prototype.slice.call(calc.querySelectorAll('.react-btn'));
     var cState = { mw: parseInt(slider.value, 10) || 300, lf: 0.80, projectId: 'datagrid-makarewa' };
 
     function fmtNum(n) { return Math.round(n).toLocaleString('en-US'); }
 
     function updateCalc() {
-      var gwh = cState.mw * 8.76 * cState.lf;
+      var gwh = Math.round(cState.mw * 8.76 * cState.lf);
       var homes = (gwh * 1000000) / 7500;
       var tiwai = (cState.mw / 572) * 100;
       var nzPct = (gwh / 40000) * 100;
@@ -1227,7 +1197,7 @@ TOOLS_JS = r"""(function () {
       projLink.textContent = btn.getAttribute('data-name');
       projLink.setAttribute('href', btn.getAttribute('data-href'));
       var items = [
-        ['Consent', btn.getAttribute('data-consent') === '1'],
+        ['Consent notes', btn.getAttribute('data-consent') === '1'],
         ['Builder', btn.getAttribute('data-builder') === '1'],
         ['Power / Grid', btn.getAttribute('data-power') === '1'],
         ['Timeline', btn.getAttribute('data-timeline') === '1']
@@ -1245,8 +1215,6 @@ TOOLS_JS = r"""(function () {
         slider.value = cState.mw;
         setDisclosure(btn);
         updateCalc();
-        if (reactMsg) reactMsg.textContent = '';
-        reactBtns.forEach(function (r) { r.classList.remove('is-active'); });
       });
     });
 
@@ -1266,121 +1234,10 @@ TOOLS_JS = r"""(function () {
       });
     });
 
-    reactBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-react');
-        reactBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
-        track('nz_dc_scale_reaction', { project_id: cState.projectId, mw: cState.mw, load_factor: cState.lf, reaction: val });
-        if (reactMsg) reactMsg.textContent = 'Thanks — anonymous reaction recorded.';
-      });
-    });
-
     if (presets[0]) setDisclosure(presets[0]);
     updateCalc();
   }
 
-  // 3. 10-second anonymous NZ Community Pulse polls
-  Array.prototype.slice.call(document.querySelectorAll('[data-pulse]')).forEach(function (root) {
-    var key = 'nz_dc_pulse_' + (root.getAttribute('data-pulse-key') || 'global');
-    var pageType = root.getAttribute('data-page-type') || 'page';
-    var subject = root.getAttribute('data-subject') || 'New Zealand';
-    var regSel = root.querySelector('[data-pulse-region]');
-    var stanceBtns = Array.prototype.slice.call(root.querySelectorAll('[data-stance]'));
-    var topicBtns = Array.prototype.slice.call(root.querySelectorAll('[data-topic]'));
-    var submitBtn = root.querySelector('.pulse-submit');
-    var statusEl = root.querySelector('.pulse-status');
-    var selectedStance = '';
-    var selectedTopics = [];
-
-    try {
-      var saved = localStorage.getItem(key);
-      if (saved && statusEl) {
-        statusEl.textContent = 'You already shared an anonymous response on this page — thank you! (You can submit again to update.)';
-      }
-    } catch (e) {}
-
-    stanceBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        selectedStance = btn.getAttribute('data-stance');
-        stanceBtns.forEach(function (b) {
-          var on = b === btn;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-      });
-    });
-
-    topicBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-topic');
-        var idx = selectedTopics.indexOf(val);
-        if (idx !== -1) {
-          selectedTopics.splice(idx, 1);
-          btn.classList.remove('is-active');
-          btn.setAttribute('aria-pressed', 'false');
-        } else {
-          if (selectedTopics.length >= 2) {
-            var oldest = selectedTopics.shift();
-            topicBtns.forEach(function (b) {
-              if (b.getAttribute('data-topic') === oldest) {
-                b.classList.remove('is-active');
-                b.setAttribute('aria-pressed', 'false');
-              }
-            });
-          }
-          selectedTopics.push(val);
-          btn.classList.add('is-active');
-          btn.setAttribute('aria-pressed', 'true');
-        }
-      });
-    });
-
-    if (submitBtn) {
-      submitBtn.addEventListener('click', function () {
-        var region = regSel ? regSel.value : '';
-        if (!region || !selectedStance) {
-          if (statusEl) statusEl.textContent = 'Please select your region and overall view first.';
-          return;
-        }
-        track('nz_dc_community_pulse', {
-          page_path: window.location.pathname,
-          page_type: pageType,
-          subject: subject,
-          user_region: region,
-          stance: selectedStance,
-          priorities: selectedTopics.slice()
-        });
-        try { localStorage.setItem(key, '1'); } catch (e) {}
-        if (statusEl) {
-          statusEl.textContent = 'Thank you — your anonymous response has been recorded. Aggregated results will be published on the Community Views page.';
-        }
-      });
-    }
-  });
-
-  // 4. Anonymous 1-line Question / Update Suggestion Box
-  Array.prototype.slice.call(document.querySelectorAll('[data-ask-form]')).forEach(function (wrap) {
-    var form = wrap.querySelector('form');
-    var input = wrap.querySelector('.ask-input');
-    var msg = wrap.querySelector('.ask-msg');
-    var ctx = wrap.getAttribute('data-ask-context') || 'page';
-    if (!form || !input) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var txt = (input.value || '').trim();
-      if (txt.length < 4) {
-        if (msg) msg.textContent = 'Please enter a short question or site name (at least 4 characters).';
-        return;
-      }
-      track('nz_dc_question_suggestion', {
-        page_path: window.location.pathname,
-        context: ctx,
-        prompt: txt.slice(0, 240)
-      });
-      input.value = '';
-      if (msg) msg.textContent = 'Thanks — your anonymous suggestion has been logged for future updates.';
-    });
-  });
 })();
 """
 
@@ -1420,12 +1277,12 @@ class Shell:
     def sidebar(self):
         items = [
             (BASE, "Dashboard"),
-            (BASE + "report/", "2026 Report"),
-            (BASE + "community/", "Public Debate"),
             (BASE + "questions/", "Questions"),
             (BASE + "operators/", "Operators"),
             (BASE + "regions/", "Regions"),
             (BASE + "updates/", "Updates"),
+            (BASE + "report/", "2026 Report"),
+            (BASE + "community/", "Public Debate"),
             (BASE + CSV_NAME, "Download CSV"),
             (BASE + JSON_NAME, "Download JSON"),
         ]
@@ -1607,7 +1464,6 @@ def build_record(ctx, shell, r):
         rel.append('<h3 class="relh">Related questions</h3><ul class="blist">' + "".join(
             f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a></li>' for q in qs) + "</ul>")
     body.append('        <section id="related"><h2>Related</h2>' + "".join(rel) + "</section>")
-    body.append("        " + render_pulse_widget("record", r["name"], compact=True))
     body.append(f'        <p class="notes">Compiled from the public sources listed above. Where a fact is not in a public source it is marked &ldquo;not publicly disclosed&rdquo; rather than estimated. The full dataset is available as <a href="{BASE}{CSV_NAME}" download>CSV</a> or <a href="{BASE}{JSON_NAME}" download>JSON</a>.</p>')
     path = rec_url(r["id"])
     raw_desc = r.get("meta_description") or (r.get("summary") or r["status_note"])
@@ -1747,7 +1603,6 @@ def build_region(ctx, shell, g):
         if part:
             body.append(f'        <section><h2>{esc(status_label(ctx.data, sid))}</h2>' + plist(ctx, part) + '</section>')
     body.append(glance_html(ctx, recs, g["name"], kind="region", slug=g["slug"]))
-    body.append("        " + render_pulse_widget("region", g["name"], compact=True))
     if g.get("sources"):
         body.append("        " + sources_html(g["sources"]))
     path = reg_url(g["slug"])
@@ -1861,8 +1716,7 @@ def build_hub_questions(ctx, shell):
         lis.append(f'<li><a href="{esc(q_url(q["slug"]))}">{esc(q["question"])}</a><p>{esc(short)}</p></li>')
     body = ['        <header><p class="eyebrow">Questions</p><h1 class="page-title">New Zealand data centres: questions answered</h1>',
             '        <p class="lede">Short, sourced answers to common questions about data centres in New Zealand. Each answer links to the projects and sources behind it.</p></header>',
-            '        <section><ul class="qlist">' + "".join(lis) + '</ul></section>',
-            '        <section>' + render_ask_box("questions_hub") + '</section>']
+            '        <section><ul class="qlist">' + "".join(lis) + '</ul></section>']
     path = BASE + "questions/"
     title = "New Zealand Data Centres: Questions Answered"
     desc = "Sourced answers on New Zealand data centres: how many there are, the largest, Microsoft and AWS locations, construction in Auckland, power, consents and rules."
@@ -2085,7 +1939,7 @@ def build_community(ctx, shell):
         '        <header>',
         '            <p class="eyebrow">Public debate &middot; Local perspectives</p>',
         '            <h1 class="page-title">New Zealand data centres: public debate &amp; community views</h1>',
-        '            <p class="lede">As hyperscale and AI data centre (data center) proposals grow across New Zealand, public discussion has sharpened around electricity supply, water use, non-notified consenting and regional economic benefits. This page summarises both sides from public sources and invites anonymous local feedback.</p>',
+        '            <p class="lede">As hyperscale and AI data centre (data center) proposals grow across New Zealand, public discussion has sharpened around electricity supply, water use, non-notified consenting and regional economic benefits. This page summarises both sides from public sources.</p>',
         f'            <p class="checked">Updated {esc(s["last_updated_fmt"])} &middot; Independent public-source summary</p>',
         '            <p class="disclaimer">This page presents arguments raised in public media, council documents and policy briefings without taking a political position. This is a personal project and does not represent any employer.</p>',
         '        </header>',
@@ -2114,8 +1968,6 @@ def build_community(ctx, shell):
         '            <p>For factual background on the underlying numbers, see the <a href="/nz-data-centres/report/">2026 Market &amp; Pipeline Report</a>, <a href="/nz-data-centres/questions/data-centre-electricity-demand-new-zealand/">electricity demand forecasts</a>, <a href="/nz-data-centres/questions/data-centre-water-use-cooling-new-zealand/">water &amp; cooling guide</a>, and <a href="/nz-data-centres/questions/data-centre-rules-new-zealand/">NZ data centre rules</a>.</p>',
         '        </section>',
 
-        '        ' + render_pulse_widget("community", "New Zealand data centres", compact=False),
-        '        <section>' + render_ask_box("community_page") + '</section>',
         '        ' + sources_html(sources),
     ]
     path = BASE + "community/"
@@ -2152,13 +2004,13 @@ Spelling note: pages use New Zealand spelling "data centre"; the same topic is a
 - [Data Centres' Development Risk in New Zealand](https://fiolafan.com/research/nz-data-centre-development-risk/): Master's research summary on what slows data centre projects in New Zealand: planning and consenting, grid connection, and a critical-path comparison of grid upgrades with data centre delivery.
 - [New Zealand Data Centres: projects and news tracker](https://fiolafan.com/nz-data-centres/): Independent public-source tracker of {s["n_facilities"]} operating facility entries ({fmt_mw(s["op_mw"])} MW disclosed operating capacity) and {s["n_projects"]} new-build or expansion projects ({fmt_mw(s["uc_mw"])} MW disclosed design capacity under construction, {fmt_mw(s["con_mw"])} MW consenting, {fmt_mw(s["plan_mw"])} MW planned disclosed). Last updated: {s["last_updated"]}.
 - [New Zealand Data Centre Market & Pipeline Report (2026)](https://fiolafan.com/nz-data-centres/report/): Annual synthesis combining live tracker capacity, regional tables, AI campus pipeline, consenting and Transpower grid bottlenecks.
-- [Public Debate & Community Views](https://fiolafan.com/nz-data-centres/community/): Balanced, sourced overview of NZ community concerns (power, water, consenting) alongside economic arguments, plus an anonymous NZ Community Pulse poll.
+- [Public Debate & Community Views](https://fiolafan.com/nz-data-centres/community/): Balanced, sourced overview of NZ community concerns (power, water, consenting) alongside economic arguments.
 
 ## New Zealand Data Centres Tracker — hubs and datasets (updated {s["last_updated"]})
 
 - [Tracker dashboard](https://fiolafan.com/nz-data-centres/): Main board of projects by status, operating facilities table, SVG capacity/regional charts, NZ MW Scale Calculator, instant search, "In short" summary, core Q&As and recent news.
 - [2026 Market & Pipeline Report](https://fiolafan.com/nz-data-centres/report/): Full 2026 overview of live vs announced MW, regional split, operators and grid/consent bottlenecks.
-- [Public Debate & Community Views](https://fiolafan.com/nz-data-centres/community/): Sourced summary of NZ public debate and anonymous local pulse poll.
+- [Public Debate & Community Views](https://fiolafan.com/nz-data-centres/community/): Sourced summary of NZ public debate on power, water and consenting.
 - [Questions answered](https://fiolafan.com/nz-data-centres/questions/): {len(data.get("faqs", []))} sourced answers on NZ data centre counts, total MW capacity, AI data centres, colocation providers, electricity demand, water & cooling, Auckland construction, consenting and Transpower connections.
 - [Operators directory](https://fiolafan.com/nz-data-centres/operators/): {len(data.get("operators", []))} operators and developers ({op_names}) with every operating and planned site.
 - [Regions directory](https://fiolafan.com/nz-data-centres/regions/): Breakdown across {len(data.get("regions", []))} New Zealand regions including Auckland, Hamilton and Waikato, Wellington, Christchurch and Canterbury, Southland, Taranaki and Manawatū-Whanganui.
@@ -2203,7 +2055,7 @@ def main():
     page = replace_block(page, "inshort", render_answer_summary(data))
     page = replace_block(page, "summary", render_summary(data))
     page = replace_block(page, "charts", render_charts(data))
-    page = replace_block(page, "tools", render_scale_calculator(data) + "\n" + render_pulse_widget("dashboard", "New Zealand data centres", compact=False) + "\n" + render_ask_box("dashboard"))
+    page = replace_block(page, "tools", render_scale_calculator(data))
     page = replace_block(page, "mainfaq", render_main_faq(data))
     page = replace_block(page, "filters", render_filters(data))
     page = replace_block(page, "board", render_board(data))
